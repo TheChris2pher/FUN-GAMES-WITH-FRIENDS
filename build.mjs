@@ -11,6 +11,7 @@ const base = site.url.endsWith('/') ? site.url : site.url + '/';
 const client = (site.adsense?.client || '').trim();
 const slots = site.adsense?.slots || {};
 const year = new Date().getFullYear();
+const brand = site.brand ? ` | ${site.brand}` : '';
 
 function adUnit(name, root) {
   const slot = (slots[name] || '').trim();
@@ -118,8 +119,8 @@ ${guides.length ? `<section class="sec wrap" aria-labelledby="gd-h"><h2 id="gd-h
 
 const out = {};
 out['index.html'] = page({
-  root: '', path: '', title: `${site.name} | Free browser games to play with friends`, desc: site.description, body: home, current: 'games', scene: true,
-  jsonld: { '@context': 'https://schema.org', '@type': 'WebSite', name: site.name, url: base, description: site.description },
+  root: '', path: '', title: `${site.name} – Free browser games to play with friends${brand}`, desc: site.description, body: home, current: 'games', scene: true,
+  jsonld: { '@context': 'https://schema.org', '@type': 'WebSite', name: site.name, alternateName: site.brand ? `${site.name} by ${site.brand}` : undefined, url: base, description: site.description },
 });
 
 // ---------- game pages ----------
@@ -158,7 +159,7 @@ ${others.length ? '' : '<p class="pill">More games coming soon</p>'}
 </div></aside>
 </div></div>`;
   out[`games/${g.slug}/index.html`] = page({
-    root, path: `games/${g.slug}/`, title: `${g.title}: play free online | ${site.name}`, desc: `${g.short} Play ${g.title} free in your browser on ${site.name}.`, image: g.og, body, current: 'games', scene: true,
+    root, path: `games/${g.slug}/`, title: `${g.title} – ${site.name}${brand}`, desc: `${g.short} Play ${g.title} free in your browser on ${site.name}.`, image: g.og, body, current: 'games', scene: true,
     jsonld: { '@context': 'https://schema.org', '@type': 'VideoGame', name: g.title, description: g.short, genre: g.genre, url: base + `games/${g.slug}/`, image: base + 'assets/img/' + g.og, playMode: 'MultiPlayer', gamePlatform: 'Web browser', applicationCategory: 'Game', operatingSystem: 'Any', author: { '@type': 'Person', name: site.owner }, offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' } },
   });
 }
@@ -166,17 +167,17 @@ ${others.length ? '' : '<p class="pill">More games coming soon</p>'}
 // ---------- text pages ----------
 const doc = (h, inner) => `<article class="doc wrap"><h1>${h}</h1>${inner}</article>`;
 const updated = '21 December 2026';
-out['about.html'] = page({ root: '', path: 'about.html', title: `About | ${site.name}`, desc: `About ${site.name} and its creator ${site.owner}.`, current: 'about', body: doc('About', `
+out['about.html'] = page({ root: '', path: 'about.html', title: `About – ${site.name}${brand}`, desc: `About ${site.name} and its creator ${site.owner}.`, current: 'about', body: doc('About', `
 <p>${esc(site.name)} is a home for free browser games made by <b>${esc(site.owner)}</b>, a self-taught game and web developer from ${esc(site.country)}.</p>
 <p>The idea is simple: games you can open in a browser and play with your friends straight away. No downloads, no installs and no accounts needed to start. Multiplayer games use room codes, so you can play with friends on any phone or computer.</p>
 <h2>The games</h2><ul>${games.map((g) => `<li><a href="games/${g.slug}/index.html">${esc(g.title)}</a>: ${esc(g.short)}</li>`).join('')}</ul>
 <p>New games are added as they are made. Have an idea for a game, or found a bug? <a href="contact.html">Get in touch</a>.</p>
 <h2>How the site is funded</h2><p>The games are free to play. The site may show ads to cover server costs and support new games. Ads are kept outside the game area so they do not get in the way of playing.</p>`) });
-out['contact.html'] = page({ root: '', path: 'contact.html', title: `Contact | ${site.name}`, desc: `Contact ${site.name}.`, current: 'contact', body: doc('Contact', `
+out['contact.html'] = page({ root: '', path: 'contact.html', title: `Contact – ${site.name}${brand}`, desc: `Contact ${site.name}.`, current: 'contact', body: doc('Contact', `
 <p>Questions, bug reports, game ideas or business enquiries are all welcome.</p>
 <p><b>Email:</b> <a href="mailto:${esc(site.email)}">${esc(site.email)}</a></p>
 <p>When you report a bug, please include the game name, your device and browser, and what happened. A screenshot helps a lot.</p>`) });
-out['privacy.html'] = page({ root: '', path: 'privacy.html', title: `Privacy Policy | ${site.name}`, desc: `Privacy Policy of ${site.name}.`, body: doc('Privacy Policy', `
+out['privacy.html'] = page({ root: '', path: 'privacy.html', title: `Privacy Policy – ${site.name}${brand}`, desc: `Privacy Policy of ${site.name}.`, body: doc('Privacy Policy', `
 <p class="upd">Last updated: ${updated}</p>
 <p>This Privacy Policy explains what information is collected when you visit ${esc(site.name)} (the "Site") and play the games on it, and how it is used. The Site is run by ${esc(site.owner)} (${esc(site.country)}). Contact: <a href="mailto:${esc(site.email)}">${esc(site.email)}</a>.</p>
 <h2>Information you give</h2>
@@ -193,22 +194,22 @@ out['privacy.html'] = page({ root: '', path: 'privacy.html', title: `Privacy Pol
 <p>Each game runs on its own game server and may open in a frame on this Site. Links to other websites are covered by those websites' own privacy policies.</p>
 <h2>Changes</h2>
 <p>This policy may be updated from time to time. The date at the top shows the latest version.</p>`) });
-out['terms.html'] = page({ root: '', path: 'terms.html', title: `Terms of Use | ${site.name}`, desc: `Terms of Use of ${site.name}.`, body: doc('Terms of Use', `
+out['terms.html'] = page({ root: '', path: 'terms.html', title: `Terms of Use – ${site.name}${brand}`, desc: `Terms of Use of ${site.name}.`, body: doc('Terms of Use', `
 <p class="upd">Last updated: ${updated}</p>
 <p>By using ${esc(site.name)} you agree to these terms.</p>
 <h2>Playing the games</h2><p>The games are free to play for personal, non-commercial use. They are provided "as is", without warranties. Game servers can be offline or restart, and progress or rooms may be lost.</p>
 <h2>Fair play</h2><p>Do not cheat, attack the servers, or use offensive nicknames. Players who break these rules may be removed from games.</p>
 <h2>Content</h2><p>The games, artwork and text on this Site belong to ${esc(site.owner)} unless stated otherwise. Do not copy or re-upload the games elsewhere without permission.</p>
 <h2>Contact</h2><p><a href="mailto:${esc(site.email)}">${esc(site.email)}</a></p>`) });
-out['404.html'] = page({ root: (site.url.match(/github\.io\/([^/]+)\//) ? '/' + site.url.match(/github\.io\/([^/]+)\//)[1] + '/' : '/'), path: '404.html', title: `Page not found | ${site.name}`, desc: 'Page not found.', body: doc('Page not found', `<p>That page does not exist. <a href="${base}">Go to all games</a>.</p>`) });
+out['404.html'] = page({ root: (site.url.match(/github\.io\/([^/]+)\//) ? '/' + site.url.match(/github\.io\/([^/]+)\//)[1] + '/' : '/'), path: '404.html', title: `Page not found – ${site.name}${brand}`, desc: 'Page not found.', body: doc('Page not found', `<p>That page does not exist. <a href="${base}">Go to all games</a>.</p>`) });
 
 // ---------- guides ----------
-out['guides/index.html'] = page({ root: '../', path: 'guides/index.html', title: `Game guides and tips | ${site.name}`, desc: `Guides, tips and how-tos for ${games.map((g) => g.title).join(' and ')}.`, current: 'guides', scene: false,
+out['guides/index.html'] = page({ root: '../', path: 'guides/index.html', title: `Game guides and tips – ${site.name}${brand}`, desc: `Guides, tips and how-tos for ${games.map((g) => g.title).join(' and ')}.`, current: 'guides', scene: false,
   body: `<section class="doc wrap" style="max-width:1100px"><h1>Guides and tips</h1><p style="color:var(--mut);max-width:640px">Learn the controls, scoring and strategies for every game on ${esc(site.name)}, and how to set up a game night with friends.</p><div class="glist" style="margin-top:26px">${guides.map((d) => guideCard(d, '../')).join('')}</div></section>` });
 for (const d of guides) {
   const g = gameOf(d), root = '../', half = Math.ceil(d.body.length / 2);
   const others = guides.filter((x) => x.slug !== d.slug).slice(0, 3);
-  out[`guides/${d.slug}.html`] = page({ root, path: `guides/${d.slug}.html`, title: `${d.title} | ${site.name}`, desc: d.desc, image: g?.og, current: 'guides',
+  out[`guides/${d.slug}.html`] = page({ root, path: `guides/${d.slug}.html`, title: `${d.title} – ${site.name}${brand}`, desc: d.desc, image: g?.og, current: 'guides',
     jsonld: { '@context': 'https://schema.org', '@type': 'Article', headline: d.title, description: d.desc, datePublished: d.date, dateModified: d.date, author: { '@type': 'Person', name: site.owner }, publisher: { '@type': 'Organization', name: site.name }, image: g ? base + 'assets/img/' + g.og : undefined, mainEntityOfPage: base + `guides/${d.slug}.html` },
     body: `<article class="doc wrap" style="--acc:${g?.accent || 'var(--b)'}">
 <p class="crumbs"><a href="${root}index.html">Home</a> › <a href="${root}guides/index.html">Guides</a></p>
@@ -234,7 +235,7 @@ const faqs = [
   ['Why are there ads?', 'Ads help pay for the game servers and the time it takes to make new games, so the games can stay free. Ads are kept outside the game area.'],
   ['I found a bug or have an idea for a game. How do I tell you?', `Send an email to ${site.email}. Please include the game name, your device and browser, and what happened.`],
 ];
-out['faq.html'] = page({ root: '', path: 'faq.html', title: `FAQ | ${site.name}`, desc: `Answers to common questions about ${site.name}: playing with friends, devices, loading and more.`,
+out['faq.html'] = page({ root: '', path: 'faq.html', title: `FAQ – ${site.name}${brand}`, desc: `Answers to common questions about ${site.name}: playing with friends, devices, loading and more.`,
   jsonld: { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
   body: doc('Frequently asked questions', faqs.map(([q, a]) => `<h2>${esc(q)}</h2><p>${esc(a)}</p>`).join('') + `<p style="margin-top:28px">Still have a question? <a href="contact.html">Contact us</a>.</p>`) });
 
