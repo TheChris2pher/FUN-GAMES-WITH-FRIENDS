@@ -1,0 +1,334 @@
+[
+  {
+    "slug": "achota-drives",
+    "title": "ACHOTA DRIVES",
+    "genre": "Racing",
+    "tags": [
+      "3D",
+      "Racing",
+      "Car combat",
+      "Multiplayer"
+    ],
+    "accent": "#ff6a2b",
+    "short": "Arcade 3D racing with drifts, nitro and car combat on 8 tracks, from sunset beaches to neon city streets.",
+    "description": [
+      "Floor it on 8 hand-built tracks: Sunset Coast, Canyon Run, Neon City, Mountain Rush, Coastal Run, Snow Valley, Desert Storm and Industrial Zone, plus a Battle Arena.",
+      "Race AI rivals in Classic Racing, or turn on the weapons in Combat Racing, Team Battle, Survival and Arena: hit rivals with EMP and shockwaves, block with shields and repair on the move. Online races support up to 5 players.",
+      "Pick a driver with a special ability, tune your car's paint, rims and spoiler in the Garage, and earn XP to unlock faster cars, new drivers and rare helmets. Play Career events, beat your best times in Time Trial, or cruise in Free Roam with rain, snow, fog, sandstorms and night driving."
+    ],
+    "features": [
+      "Online races for 1–5 players",
+      "6 vehicles and 6 characters",
+      "8 tracks plus a battle arena",
+      "Dynamic weather and time of day",
+      "Career, Time Trial and Free Roam",
+      "Keyboard, gamepad and touch controls"
+    ],
+    "controls": [
+      [
+        "Drive",
+        "W A S D or arrow keys"
+      ],
+      [
+        "Nitro",
+        "Space"
+      ],
+      [
+        "Drift",
+        "Shift"
+      ],
+      [
+        "Driver ability",
+        "E"
+      ],
+      [
+        "Combat (EMP, Shockwave, Shield, Repair)",
+        "Q, F, R, C or 1–4"
+      ],
+      [
+        "Camera / Pause",
+        "V / Esc"
+      ],
+      [
+        "Phone and tablet",
+        "On-screen buttons"
+      ]
+    ],
+    "tips": [
+      "Hold Shift through tight corners to drift and charge your boost.",
+      "Save nitro for long straights, not for corners.",
+      "In combat modes, keep the Shield for when a rival is right behind you."
+    ],
+    "playUrl": "https://achota-drives-1.onrender.com/",
+    "orientation": "landscape",
+    "cover": "achota-cover.webp",
+    "og": "achota-og.jpg",
+    "screenshots": [
+      [
+        "achota-sunset.webp",
+        "Sunset Coast"
+      ],
+      [
+        "achota-mountain.webp",
+        "Mountain Rush"
+      ],
+      [
+        "achota-neon-rain.webp",
+        "Neon City in heavy rain"
+      ]
+    ],
+    "added": "2026-12-16",
+    "icon": "🏎️",
+    "thumb": "achota-thumb.webp"
+  },
+  {
+    "slug": "quizrush",
+    "title": "QuizRush",
+    "genre": "Trivia",
+    "tags": [
+      "Multiplayer",
+      "Trivia",
+      "Quiz",
+      "Party"
+    ],
+    "accent": "#57e7de",
+    "short": "Real-time multiplayer trivia. Create a room, share the code and race your friends through 20 questions.",
+    "description": [
+      "QuizRush is a fast trivia game for 1 to 12 players. One player creates a room and shares the six-letter code; everyone else joins from their own phone or computer, and the match starts when the host is ready.",
+      "Each match has 20 questions with four choices. Pick from 19 categories, including Space, Science, History, Countries, Football, Movies, Music, Gaming, Technology and Nepal, or mix them all, and choose 10, 15, 20 or 30 seconds per question.",
+      "A correct answer is worth 500 points, answering quickly adds up to 500 speed points, and a streak of correct answers adds up to 200 more. The live leaderboard updates after every round, and the host can start a rematch with new questions. No friends online? Train in solo practice mode."
+    ],
+    "features": [
+      "Rooms for 1–12 players with a share code",
+      "19 categories, 1,900+ questions",
+      "Speed and streak bonus points",
+      "Live leaderboard and instant rematch",
+      "Solo practice mode",
+      "Works on phones and computers"
+    ],
+    "controls": [
+      [
+        "Answer",
+        "Click or tap a choice"
+      ],
+      [
+        "Keyboard",
+        "A B C D or 1 2 3 4"
+      ],
+      [
+        "Host a game",
+        "Enter a nickname, choose a category, Create room"
+      ],
+      [
+        "Join a game",
+        "Enter a nickname and the room code"
+      ]
+    ],
+    "tips": [
+      "Answer fast: the speed bonus is worth as much as the answer itself.",
+      "Keep a streak going for up to 200 bonus points per question.",
+      "Use solo practice to learn a category before a match."
+    ],
+    "playUrl": "https://quizrush-o9hg.onrender.com/",
+    "orientation": "any",
+    "cover": "quizrush-question.webp",
+    "og": "quizrush-og.jpg",
+    "screenshots": [
+      [
+        "quizrush-question.webp",
+        "A live round with the leaderboard"
+      ],
+      [
+        "quizrush-reveal.webp",
+        "Answer reveal and points"
+      ],
+      [
+        "quizrush-lobby.webp",
+        "Room lobby with the share code"
+      ],
+      [
+        "quizrush-home.webp",
+        "Host or join a game"
+      ]
+    ],
+    "added": "2026-12-21",
+    "icon": "🧠",
+    "thumb": "quizrush-thumb.webp"
+  },
+  {
+    "slug": "cart-rush",
+    "title": "CART RUSH",
+    "genre": "Racing",
+    "tags": [
+      "3D",
+      "Racing",
+      "Stunts",
+      "Multiplayer"
+    ],
+    "accent": "#dafe40",
+    "short": "Downhill shopping-cart racing with nitro, shoves and backflips on 6 mountain tracks. Race 3 bots or up to 3 friends.",
+    "description": [
+      "Cart Rush is a downhill race in a shopping cart. Steer around rocks, swinging hammers and bins, grab gold coins for nitro, and hit blue pads for a burst of speed on the way to the finish line.",
+      "There are 6 tracks. Summit Run, Ember Ridge and Frost Drop are fast road courses from Easy to Expert. Mustang Scree, Kali Gorge and Khumbu Icefall are rocky stunt courses where turquoise ramps launch you into a backflip, or a frontflip if you hold Front at takeoff. Land straight to earn up to 12 nitro.",
+      "Race 3 bots in solo mode, or create a private room and share the seven-character code so 2 to 4 friends can join. Get close to a rival and press Push to shove them off line. Coins you earn unlock new drivers and carts in the Garage, and your best time on every track is saved in your browser."
+    ],
+    "features": [
+      "Online rooms for 2–4 players",
+      "Solo races against 3 bots",
+      "6 tracks, including 3 stunt courses",
+      "Backflips, frontflips and shoves",
+      "3 drivers and 3 carts to unlock",
+      "Keyboard, gamepad and touch controls"
+    ],
+    "controls": [
+      [
+        "Steer",
+        "A D or ← →"
+      ],
+      [
+        "Brake",
+        "S or ↓"
+      ],
+      [
+        "Nitro",
+        "Space"
+      ],
+      [
+        "Shove a nearby rival",
+        "E"
+      ],
+      [
+        "Frontflip (stunt tracks)",
+        "Hold F at takeoff"
+      ],
+      [
+        "Restart a solo race",
+        "R"
+      ],
+      [
+        "Xbox controller",
+        "Left stick, LT brake, A nitro, X push, Y front"
+      ],
+      [
+        "Phone and tablet",
+        "On-screen buttons"
+      ]
+    ],
+    "tips": [
+      "Follow the line of gold coins: it leads you onto the ramps and refills your nitro.",
+      "Ease off steering before you land a flip, or it becomes a rough landing.",
+      "Save Push for when a rival is right beside you. It has a few seconds of cooldown."
+    ],
+    "playUrl": "https://cart-race.onrender.com/",
+    "orientation": "landscape",
+    "cover": "cartrush-cover.webp",
+    "og": "cartrush-og.jpg",
+    "screenshots": [
+      [
+        "cartrush-gorge.webp",
+        "Kali Gorge with coins and a turbo pad"
+      ],
+      [
+        "cartrush-flip.webp",
+        "A backflip off a ramp on Mustang Scree"
+      ],
+      [
+        "cartrush-khumbu.webp",
+        "Landing a backflip on Khumbu Icefall"
+      ],
+      [
+        "cartrush-summit.webp",
+        "Air time on Summit Run"
+      ],
+      [
+        "cartrush-home.webp",
+        "Pick a track, race solo or create a room"
+      ]
+    ],
+    "added": "2026-12-22",
+    "icon": "🛒",
+    "thumb": "cartrush-thumb.webp"
+  },
+  {
+    "slug": "flashlight-hide-and-seek",
+    "title": "FLASHLIGHT HIDE & SEEK",
+    "genre": "Party",
+    "tags": [
+      "Multiplayer",
+      "Hide and seek",
+      "Party",
+      "2D"
+    ],
+    "accent": "#ffd166",
+    "short": "Hide and seek in the dark. One seeker with a flashlight, everyone else hides. 20 maps from a small backyard to a huge maze.",
+    "description": [
+      "Flashlight Hide & Seek is classic hide and seek, played at night. One player is the seeker and carries a flashlight. Everyone else gets 15 seconds to run and hide behind walls, cars, trees and furniture, or to slip inside a bush, while the seeker keeps their eyes closed.",
+      "Then the hunt begins. The flashlight is the seeker's only light, and walls block the beam. Stay in the light for a moment and you are found. Hiders can see the seeker's beam coming and run, but a hider in a bush is only found if the seeker walks right up to it. Hiders who are still hidden when the time runs out get 2 points, and the seeker gets 1 point for every player found.",
+      "Choose from 20 maps in four sizes, from Backyard and Playground to Castle, Space Station, Haunted Mansion and The Maze. Harder maps are darker, give the seeker a shorter and narrower flashlight and add more hiding spots. Create a room, share the code with up to 23 friends, or practise as the seeker against bots."
+    ],
+    "features": [
+      "Rooms with a share code, up to 24 players",
+      "20 maps in 4 sizes",
+      "Easy, Medium, Hard and Expert maps",
+      "Hide inside bushes",
+      "Bot practice mode",
+      "Keyboard, mouse and touch controls"
+    ],
+    "controls": [
+      [
+        "Move",
+        "W A S D or arrow keys"
+      ],
+      [
+        "Aim the flashlight (seeker)",
+        "Mouse"
+      ],
+      [
+        "Hide in a bush / come out",
+        "Space or E"
+      ],
+      [
+        "Phone and tablet",
+        "Touch and drag to move, Hide button"
+      ],
+      [
+        "Play with friends",
+        "Enter a name and the same room code"
+      ]
+    ],
+    "tips": [
+      "Hide in a bush, but leave before the seeker gets close: they only find you there from right next to it.",
+      "Watch the yellow beam. If it is heading your way, move behind a wall.",
+      "As the seeker, sweep the beam slowly. Hiders have to stay in the light for a moment to be found."
+    ],
+    "playUrl": "https://flashlight-hide-and-seek-ssa7.onrender.com/",
+    "orientation": "landscape",
+    "cover": "fhs-cover.webp",
+    "og": "fhs-og.jpg",
+    "screenshots": [
+      [
+        "fhs-hide.webp",
+        "Hiding in a bush while the seeker sweeps past on Jungle River"
+      ],
+      [
+        "fhs-seek.webp",
+        "The flashlight finds a hider in the Castle"
+      ],
+      [
+        "fhs-maze.webp",
+        "Searching The Maze on Expert"
+      ],
+      [
+        "fhs-lobby.webp",
+        "Room lobby with the share code and map picker"
+      ],
+      [
+        "fhs-menu.webp",
+        "Pick from 20 maps, from Easy to Expert"
+      ]
+    ],
+    "added": "2026-12-22",
+    "icon": "🔦",
+    "thumb": "fhs-thumb.webp"
+  }
+]

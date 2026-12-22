@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://thechris2pher.github.io/fun-games-with-friends/sitemap.xml
