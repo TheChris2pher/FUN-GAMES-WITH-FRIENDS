@@ -16,8 +16,11 @@ const brand = site.brand ? ` | ${site.brand}` : '';
 function adUnit(name, root) {
   const slot = (slots[name] || '').trim();
   if (!client || !slot) return '';
-  const size = name === 'article' ? `style="display:block;text-align:center" data-ad-layout="in-article" data-ad-format="fluid"` : name === 'side'
-    ? `style="display:inline-block;width:300px;height:600px"`
+  // Every banner sits at least 150px away from the game player (AdSense game-page policy).
+  // No banner in the game page sidebar: it sits right next to the player.
+  const size = name === 'article' ? `style="display:block;text-align:center" data-ad-layout="in-article" data-ad-format="fluid"`
+    : name === 'multiplex' ? `style="display:block" data-ad-format="autorelaxed"`
+    : name === 'side' ? `style="display:inline-block;width:300px;height:600px"`
     : `style="display:block" data-ad-format="auto" data-full-width-responsive="true"`;
   return `<div class="ad"><span class="lbl">Advertisement</span><ins class="adsbygoogle" ${size} data-ad-client="${esc(client)}" data-ad-slot="${esc(slot)}"></ins></div>`;
 }
@@ -128,12 +131,11 @@ for (const g of games) {
   const root = '../../';
   const others = games.filter((o) => o.slug !== g.slug);
   const tall = g.orientation !== 'landscape';
-  const body = `<div class="wrap" style="--acc:${g.accent}">
+  const body = `<div class="wrap" style="--acc:${g.accent}">${adUnit('top')}
 </div><section class="gband" style="--acc:${g.accent}"><canvas class="scene3d" data-lite="1" data-accent="${g.accent}" aria-hidden="true"></canvas><div class="shade" aria-hidden="true"></div>
 <div class="wrap"><p class="crumbs"><a href="${root}index.html">Home</a> › <a href="${root}index.html#games">Games</a> › ${esc(g.title)}</p>
 <div class="gh"><div><span class="genre">${esc(g.genre)}</span><h1>${esc(g.title)}</h1><p>${esc(g.short)}</p></div><div class="tags">${g.tags.map((t) => `<span class="tag">${esc(t)}</span>`).join('')}</div></div></div></section>
 <div class="wrap" style="--acc:${g.accent}">
-${adUnit('top')}
 <div class="layout"><div>
 <div class="pframe"><div class="player${tall ? ' tall' : ''}" id="player" data-src="${esc(g.playUrl)}" data-title="${esc(g.title)}">
 <button class="start" type="button" aria-label="Play ${esc(g.title)}"><img src="${root}assets/img/${g.cover}" alt="" width="1280" height="720">
@@ -141,8 +143,8 @@ ${adUnit('top')}
 </div></div>
 <div class="bar"><span id="status" role="status">Press Play to start. The first load can take up to a minute.</span>
 <span class="acts"><button class="btn ghost" id="fullscreen" type="button">⛶ Fullscreen</button><a class="btn ghost" href="${esc(g.playUrl)}" target="_blank" rel="noopener">Open in new tab ↗</a></span></div>
-${adUnit('bottom')}
 <section class="panel rv" aria-labelledby="about-h"><h2 id="about-h">About ${esc(g.title)}</h2>${g.description.map((p) => `<p>${esc(p)}</p>`).join('')}</section>
+${adUnit('bottom')}
 <div class="cols">
 <section class="panel rv" aria-labelledby="feat-h"><h2 id="feat-h">Features</h2><ul class="list">${g.features.map((f) => `<li>${esc(f)}</li>`).join('')}</ul></section>
 <section class="panel rv" aria-labelledby="ctrl-h"><h2 id="ctrl-h">How to play</h2><table class="keys"><tbody>${g.controls.map(([a, b]) => `<tr><td>${esc(a)}</td><td><kbd>${esc(b)}</kbd></td></tr>`).join('')}</tbody></table></section>
@@ -150,9 +152,9 @@ ${adUnit('bottom')}
 <section class="panel rv" aria-labelledby="tips-h"><h2 id="tips-h">Tips</h2><ul class="list">${g.tips.map((t) => `<li>${esc(t)}</li>`).join('')}</ul></section>
 ${guides.filter((d) => d.game === g.slug).length ? `<section class="panel rv" aria-labelledby="gg-h"><h2 id="gg-h">${esc(g.title)} guides</h2><ul class="list">${guides.filter((d) => d.game === g.slug).map((d) => `<li><a href="${root}guides/${d.slug}.html">${esc(d.title)}</a></li>`).join('')}</ul></section>` : ''}
 <section class="panel rv" aria-labelledby="shots-h"><h2 id="shots-h">Screenshots</h2><div class="shots">${g.screenshots.map(([s, c]) => `<figure><img src="${root}assets/img/${s}" alt="${esc(g.title)}: ${esc(c)}" width="1280" height="720" loading="lazy"><figcaption>${esc(c)}</figcaption></figure>`).join('')}</div></section>
+${adUnit('multiplex')}
 </div>
 <aside class="side" aria-label="More games"><div class="sticky">
-${adUnit('side')}
 <h2 style="font-size:1.1rem;margin:0">More games</h2>
 ${others.map((o) => `<a class="mini" href="${root}games/${o.slug}/index.html" style="--acc:${o.accent}">${o.thumb ? `<img src="${root}assets/img/${o.thumb}" alt="" width="1280" height="720" loading="lazy">` : `<span class="mart" aria-hidden="true">${o.icon || '🎮'}</span>`}<span><b>${esc(o.title)}</b><small>${esc(o.genre)}</small></span></a>`).join('\n')}
 ${others.length ? '' : '<p class="pill">More games coming soon</p>'}
@@ -165,7 +167,7 @@ ${others.length ? '' : '<p class="pill">More games coming soon</p>'}
 }
 
 // ---------- text pages ----------
-const doc = (h, inner) => `<article class="doc wrap"><h1>${h}</h1>${inner}</article>`;
+const doc = (h, inner, ads = true) => `<article class="doc wrap"><h1>${h}</h1>${inner}${ads ? adUnit('bottom') : ''}</article>`; // no ads on error/contact pages
 const updated = '21 December 2026';
 out['about.html'] = page({ root: '', path: 'about.html', title: `About – ${site.name}${brand}`, desc: `About ${site.name} and its creator ${site.owner}.`, current: 'about', body: doc('About', `
 <p>${esc(site.name)} is a home for free browser games made by <b>${esc(site.owner)}</b>, a self-taught game and web developer from ${esc(site.country)}.</p>
@@ -176,7 +178,7 @@ out['about.html'] = page({ root: '', path: 'about.html', title: `About – ${sit
 out['contact.html'] = page({ root: '', path: 'contact.html', title: `Contact – ${site.name}${brand}`, desc: `Contact ${site.name}.`, current: 'contact', body: doc('Contact', `
 <p>Questions, bug reports, game ideas or business enquiries are all welcome.</p>
 <p><b>Email:</b> <a href="mailto:${esc(site.email)}">${esc(site.email)}</a></p>
-<p>When you report a bug, please include the game name, your device and browser, and what happened. A screenshot helps a lot.</p>`) });
+<p>When you report a bug, please include the game name, your device and browser, and what happened. A screenshot helps a lot.</p>`, false) });
 out['privacy.html'] = page({ root: '', path: 'privacy.html', title: `Privacy Policy – ${site.name}${brand}`, desc: `Privacy Policy of ${site.name}.`, body: doc('Privacy Policy', `
 <p class="upd">Last updated: ${updated}</p>
 <p>This Privacy Policy explains what information is collected when you visit ${esc(site.name)} (the "Site") and play the games on it, and how it is used. The Site is run by ${esc(site.owner)} (${esc(site.country)}). Contact: <a href="mailto:${esc(site.email)}">${esc(site.email)}</a>.</p>
@@ -201,7 +203,7 @@ out['terms.html'] = page({ root: '', path: 'terms.html', title: `Terms of Use �
 <h2>Fair play</h2><p>Do not cheat, attack the servers, or use offensive nicknames. Players who break these rules may be removed from games.</p>
 <h2>Content</h2><p>The games, artwork and text on this Site belong to ${esc(site.owner)} unless stated otherwise. Do not copy or re-upload the games elsewhere without permission.</p>
 <h2>Contact</h2><p><a href="mailto:${esc(site.email)}">${esc(site.email)}</a></p>`) });
-out['404.html'] = page({ root: (site.url.match(/github\.io\/([^/]+)\//) ? '/' + site.url.match(/github\.io\/([^/]+)\//)[1] + '/' : '/'), path: '404.html', title: `Page not found – ${site.name}${brand}`, desc: 'Page not found.', body: doc('Page not found', `<p>That page does not exist. <a href="${base}">Go to all games</a>.</p>`) });
+out['404.html'] = page({ root: (site.url.match(/github\.io\/([^/]+)\//) ? '/' + site.url.match(/github\.io\/([^/]+)\//)[1] + '/' : '/'), path: '404.html', title: `Page not found – ${site.name}${brand}`, desc: 'Page not found.', body: doc('Page not found', `<p>That page does not exist. <a href="${base}">Go to all games</a>.</p>`, false) });
 
 // ---------- guides ----------
 out['guides/index.html'] = page({ root: '../', path: 'guides/index.html', title: `Game guides and tips – ${site.name}${brand}`, desc: `Guides, tips and how-tos for ${games.map((g) => g.title).join(' and ')}.`, current: 'guides', scene: false,
@@ -220,6 +222,7 @@ ${adUnit('article')}
 ${d.body.slice(half).map(block).join('')}
 ${g ? `<div class="cta-box"><div><b>Ready to play ${esc(g.title)}?</b><br><span>${esc(g.short)}</span></div><a class="btn" href="${root}games/${g.slug}/index.html">▶ Play ${esc(g.title)}</a></div>` : ''}
 ${others.length ? `<h2>More guides</h2><ul>${others.map((o) => `<li><a href="${o.slug}.html">${esc(o.title)}</a></li>`).join('')}</ul>` : ''}
+${adUnit('multiplex')}
 </article>` });
 }
 

@@ -12,8 +12,11 @@
     "slots": {
       "top": "",
       "bottom": "",
-      "side": ""
-    }
+      "side": "",
+      "article": "",
+      "multiplex": ""
+    },
+    "_help": "Put your ca-pub-... id in client and each ad unit's slot id below, then run node build.mjs. Banners: top, bottom, article (in-article in guides), multiplex (related-content grid); side (300x600) is kept for future pages but is not used next to the game player. Anchor and vignette ads: turn on Auto ads for the site in AdSense. Games: the same client id goes into each game's ads.js (H5 Games Ads)."
   },
   "searchConsole": "",
   "brand": "chris2pr"
