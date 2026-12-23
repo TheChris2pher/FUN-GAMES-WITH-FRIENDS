@@ -330,5 +330,91 @@
     "added": "2026-12-22",
     "icon": "🔦",
     "thumb": "fhs-thumb.webp"
+  },
+  {
+    "slug": "chess",
+    "title": "CHESS",
+    "genre": "Board game",
+    "tags": [
+      "Multiplayer",
+      "Board game",
+      "Strategy",
+      "Bots"
+    ],
+    "accent": "#3d9bff",
+    "short": "Classic chess on a wooden board. Play bots from 100 to 3000, a friend with a room code, a random player, or two players on one screen.",
+    "description": [
+      "Play classic chess on a walnut and maple board, with every rule included: castling, en passant, promotion, check, checkmate, stalemate and draws by repetition, the fifty-move rule or too few pieces.",
+      "Practise against computer bots rated from 100 to 3000. The beginner bots make the mistakes new players make, the club bots punish loose pieces, and the 2500 to 3000 bots think for a few seconds a move. The ratings are approximate.",
+      "To play a friend, create a room and send the six-letter code or the invite link; your friend joins from their own phone or computer. Quick match pairs you with the next player who picks the same time control. Online games have chess clocks, draw offers, resign and rematch, and you can also pass one device between two players."
+    ],
+    "features": [
+      "Bots rated from 100 to 3000",
+      "Friend rooms with a share code and invite link",
+      "Quick match with random players",
+      "Chess clocks: 3+2, 5, 10, 15+10 or no clock",
+      "Same-screen mode for two players",
+      "Move list and PGN copy"
+    ],
+    "controls": [
+      [
+        "Move a piece",
+        "Drag it, or tap the piece and then the square"
+      ],
+      [
+        "Promote a pawn",
+        "Pick the new piece in the box"
+      ],
+      [
+        "Cancel a selection",
+        "Esc or tap the piece again"
+      ],
+      [
+        "Play a friend",
+        "Create room, then send the code or link"
+      ],
+      [
+        "Join a friend",
+        "Enter the 6-letter room code and press Join"
+      ],
+      [
+        "Keyboard",
+        "Tab to a square, Enter to pick it"
+      ]
+    ],
+    "tips": [
+      "Develop your knights and bishops before moving the queen out.",
+      "Castle early to keep your king safe.",
+      "Before every move, check what your opponent's last move attacks."
+    ],
+    "playUrl": "https://chris2pr.com/play/chess/",
+    "orientation": "any",
+    "cover": "chess-cover.webp",
+    "og": "chess-og.jpg",
+    "screenshots": [
+      [
+        "chess-cover.webp",
+        "Playing the 1800 bot, with the knight's moves shown"
+      ],
+      [
+        "chess-online.webp",
+        "An online game with a friend, with chess clocks"
+      ],
+      [
+        "chess-room.webp",
+        "Create a room and share the code"
+      ],
+      [
+        "chess-bots.webp",
+        "Pick a bot from 100 to 3000"
+      ],
+      [
+        "chess-mate.webp",
+        "Checkmate"
+      ]
+    ],
+    "added": "2026-12-24",
+    "icon": "♟️",
+    "thumb": "chess-thumb.webp"
   }
 ]
