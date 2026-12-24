@@ -1,6 +1,9 @@
 // Builds every page of the site from content/site.json and content/games.json.
 // Run:  node build.mjs      (Node 18+, no packages needed)
 import { readFileSync, writeFileSync, mkdirSync, rmSync, existsSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+// Version tag for CSS/JS links, so browsers load the new files right after an update.
+const ver = (f) => createHash('sha1').update(readFileSync(f)).digest('hex').slice(0, 8);
 
 const site = JSON.parse(readFileSync('content/site.json', 'utf8'));
 const games = JSON.parse(readFileSync('content/games.json', 'utf8'));
@@ -50,7 +53,7 @@ ${site.searchConsole ? `<meta name="google-site-verification" content="${esc(sit
 <link rel="icon" href="${root}favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="${root}assets/css/site.css">
+<link rel="stylesheet" href="${root}assets/css/site.css?v=${ver('assets/css/site.css')}">
 ${client ? `<meta name="google-adsense-account" content="${esc(client)}">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${esc(client)}" crossorigin="anonymous"></script>` : '<!-- AdSense: set "client" in content/site.json and run node build.mjs -->'}
 ${jsonld ? `<script type="application/ld+json">${JSON.stringify(jsonld)}</script>` : ''}
@@ -90,8 +93,8 @@ ${body}
 </div></footer>
 </div></div>
 ${scene ? `<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
-<script src="${root}assets/js/scene.js" defer></script>
-` : ''}<script src="${root}assets/js/site.js" defer></script>
+<script src="${root}assets/js/scene.js?v=${ver('assets/js/scene.js')}" defer></script>
+` : ''}<script src="${root}assets/js/site.js?v=${ver('assets/js/site.js')}" defer></script>
 </body>
 </html>
 `;
