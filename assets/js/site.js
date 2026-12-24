@@ -43,6 +43,65 @@
     }); o.observe(el);
   });
 
+  // ---------- home: search games by name or genre ----------
+  var grid = document.getElementById('ggrid');
+  if (grid) (function () {
+    var q = document.getElementById('gq'), clr = document.getElementById('gclr'), sort = document.getElementById('gsort');
+    var chips = [].slice.call(document.querySelectorAll('#gchips .chip'));
+    var cards = [].slice.call(grid.querySelectorAll('.gcard2'));
+    var soon = document.getElementById('gsoon'), empty = document.getElementById('gempty'), emptyQ = document.getElementById('gemptyq');
+    var count = document.getElementById('gcount'), total = cards.length, genre = '';
+    var norm = function (s) { return String(s || '').toLowerCase().replace(/&/g, ' and ').replace(/[^a-z0-9\u0900-\u097f]+/g, ' ').trim(); };
+
+    function setGenre(g) {
+      genre = g;
+      chips.forEach(function (c) { var on = c.getAttribute('data-genre') === g; c.classList.toggle('on', on); c.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+    }
+    function apply(push) {
+      var words = norm(q.value).split(' ').filter(Boolean), shown = 0;
+      cards.forEach(function (c) {
+        var hay = c.getAttribute('data-find');
+        var ok = (!genre || c.getAttribute('data-genre') === genre) && words.every(function (w) { return hay.indexOf(w) !== -1; });
+        c.hidden = !ok; if (ok) { shown++; c.classList.add('in'); }
+      });
+      var filtering = words.length || genre;
+      if (soon) soon.hidden = !!filtering;
+      clr.hidden = !q.value;
+      empty.hidden = shown > 0;
+      emptyQ.textContent = [q.value.trim() ? '“' + q.value.trim() + '”' : '', genre ? 'in ' + genre : ''].filter(Boolean).join(' ');
+      count.textContent = filtering ? shown + ' of ' + total + ' games' : total + ' games';
+      if (push !== false) try {
+        var u = new URL(location.href);
+        q.value.trim() ? u.searchParams.set('q', q.value.trim()) : u.searchParams.delete('q');
+        genre ? u.searchParams.set('genre', genre) : u.searchParams.delete('genre');
+        history.replaceState(null, '', u.pathname + u.search + u.hash);
+      } catch (e) {}
+    }
+    function order() {
+      var az = sort.value === 'az';
+      cards.slice().sort(function (a, b) {
+        return az ? a.getAttribute('data-name').localeCompare(b.getAttribute('data-name')) : (+a.getAttribute('data-order')) - (+b.getAttribute('data-order'));
+      }).forEach(function (c) { grid.insertBefore(c, soon); });
+    }
+
+    q.addEventListener('input', function () { apply(); });
+    q.addEventListener('keydown', function (e) { if (e.key === 'Escape') { q.value = ''; apply(); } });
+    clr.addEventListener('click', function () { q.value = ''; apply(); q.focus(); });
+    sort.addEventListener('change', order);
+    chips.forEach(function (c) { c.addEventListener('click', function () { setGenre(c.getAttribute('data-genre')); apply(); }); });
+    document.getElementById('greset').addEventListener('click', function () { q.value = ''; setGenre(''); apply(); q.focus(); });
+    document.querySelectorAll('[data-focus]').forEach(function (a) {
+      a.addEventListener('click', function () { var t = document.getElementById(a.getAttribute('data-focus')); setTimeout(function () { t && t.focus({ preventScroll: true }); }, reduce ? 0 : 450); });
+    });
+
+    try {
+      var p = new URLSearchParams(location.search), pg = p.get('genre') || '';
+      if (p.get('q')) q.value = p.get('q');
+      if (pg && chips.some(function (c) { return c.getAttribute('data-genre') === pg; })) setGenre(pg);
+      if (q.value || genre) apply(false);
+    } catch (e) {}
+  })();
+
   var player = document.getElementById('player');
   if (!player) return;
   var url = player.getAttribute('data-src');
