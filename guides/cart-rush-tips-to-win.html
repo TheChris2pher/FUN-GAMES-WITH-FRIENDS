@@ -27,14 +27,34 @@
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="top"><div class="wrap">
+<header class="top"><div class="tbar">
+<button class="menu" type="button" id="menu" aria-label="Open menu" aria-controls="side" aria-expanded="false"><span></span><span></span><span></span></button>
 <a class="logo" href="../index.html"><i aria-hidden="true">▶</i><span>Fun Games <b>With Friends</b></span></a>
+<form class="tsearch" action="../index.html" method="get" role="search"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><input type="search" name="q" id="gq" placeholder="Search games by name or genre" aria-label="Search games by name or genre" autocomplete="off" enterkeyhint="search"><button type="button" class="clr" id="gclr" aria-label="Clear search" hidden>✕</button></form>
 <nav class="nav" aria-label="Main">
-<a class="opt" href="../index.html#games">Games</a>
 <a href="../guides/index.html" aria-current="page">Guides</a>
 <a class="opt" href="../about.html">About</a>
-<a href="../contact.html">Contact</a>
 </nav></div></header>
+<div class="shell">
+<aside class="sidenav" id="side" aria-label="Games menu"><nav>
+<a href="../index.html"><span class="ic" aria-hidden="true">🏠</span>Home</a>
+<a href="../index.html#row-new"><span class="ic" aria-hidden="true">✨</span>New games</a>
+<a href="../index.html?tag=Multiplayer#games"><span class="ic" aria-hidden="true">👥</span>Multiplayer</a>
+<a href="../index.html#games"><span class="ic" aria-hidden="true">🎮</span>All games<small>6</small></a>
+<p class="sh">Genres</p>
+<a href="../index.html?genre=Racing#games" data-genre-link="Racing"><span class="ic" aria-hidden="true">🏎️</span>Racing<small>2</small></a>
+<a href="../index.html?genre=Board%20game#games" data-genre-link="Board game"><span class="ic" aria-hidden="true">♟️</span>Board game<small>1</small></a>
+<a href="../index.html?genre=Drawing%20and%20guessing#games" data-genre-link="Drawing and guessing"><span class="ic" aria-hidden="true">✏️</span>Drawing and guessing<small>1</small></a>
+<a href="../index.html?genre=Party#games" data-genre-link="Party"><span class="ic" aria-hidden="true">🎉</span>Party<small>1</small></a>
+<a href="../index.html?genre=Trivia#games" data-genre-link="Trivia"><span class="ic" aria-hidden="true">🧠</span>Trivia<small>1</small></a>
+<p class="sh">More</p>
+<a href="../guides/index.html" aria-current="page"><span class="ic" aria-hidden="true">📖</span>Guides</a>
+<a href="../faq.html"><span class="ic" aria-hidden="true">❓</span>FAQ</a>
+<a href="../about.html"><span class="ic" aria-hidden="true">👋</span>About</a>
+<a href="../contact.html"><span class="ic" aria-hidden="true">✉️</span>Contact</a>
+</nav></aside>
+<div class="scrim" id="scrim" hidden></div>
+<div class="content">
 <main id="main">
 <article class="doc wrap" style="--acc:#dafe40">
 <p class="crumbs"><a href="../index.html">Home</a> › <a href="../guides/index.html">Guides</a></p>
@@ -52,6 +72,7 @@
 <span>© 2026 Fun Games With Friends · Games made by Krishna Sapkota</span>
 <nav aria-label="Footer"><a href="../guides/index.html">Guides</a><a href="../faq.html">FAQ</a><a href="../about.html">About</a><a href="../contact.html">Contact</a><a href="../privacy.html">Privacy Policy</a><a href="../terms.html">Terms of Use</a></nav>
 </div></footer>
+</div></div>
 <script src="../assets/js/site.js" defer></script>
 </body>
 </html>

@@ -27,14 +27,34 @@
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="top"><div class="wrap">
+<header class="top"><div class="tbar">
+<button class="menu" type="button" id="menu" aria-label="Open menu" aria-controls="side" aria-expanded="false"><span></span><span></span><span></span></button>
 <a class="logo" href="index.html"><i aria-hidden="true">▶</i><span>Fun Games <b>With Friends</b></span></a>
+<form class="tsearch" action="index.html" method="get" role="search"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><input type="search" name="q" id="gq" placeholder="Search games by name or genre" aria-label="Search games by name or genre" autocomplete="off" enterkeyhint="search"><button type="button" class="clr" id="gclr" aria-label="Clear search" hidden>✕</button></form>
 <nav class="nav" aria-label="Main">
-<a class="opt" href="index.html#games">Games</a>
 <a href="guides/index.html">Guides</a>
 <a class="opt" href="about.html">About</a>
-<a href="contact.html">Contact</a>
 </nav></div></header>
+<div class="shell">
+<aside class="sidenav" id="side" aria-label="Games menu"><nav>
+<a href="index.html"><span class="ic" aria-hidden="true">🏠</span>Home</a>
+<a href="index.html#row-new"><span class="ic" aria-hidden="true">✨</span>New games</a>
+<a href="index.html?tag=Multiplayer#games"><span class="ic" aria-hidden="true">👥</span>Multiplayer</a>
+<a href="index.html#games"><span class="ic" aria-hidden="true">🎮</span>All games<small>6</small></a>
+<p class="sh">Genres</p>
+<a href="index.html?genre=Racing#games" data-genre-link="Racing"><span class="ic" aria-hidden="true">🏎️</span>Racing<small>2</small></a>
+<a href="index.html?genre=Board%20game#games" data-genre-link="Board game"><span class="ic" aria-hidden="true">♟️</span>Board game<small>1</small></a>
+<a href="index.html?genre=Drawing%20and%20guessing#games" data-genre-link="Drawing and guessing"><span class="ic" aria-hidden="true">✏️</span>Drawing and guessing<small>1</small></a>
+<a href="index.html?genre=Party#games" data-genre-link="Party"><span class="ic" aria-hidden="true">🎉</span>Party<small>1</small></a>
+<a href="index.html?genre=Trivia#games" data-genre-link="Trivia"><span class="ic" aria-hidden="true">🧠</span>Trivia<small>1</small></a>
+<p class="sh">More</p>
+<a href="guides/index.html"><span class="ic" aria-hidden="true">📖</span>Guides</a>
+<a href="faq.html"><span class="ic" aria-hidden="true">❓</span>FAQ</a>
+<a href="about.html"><span class="ic" aria-hidden="true">👋</span>About</a>
+<a href="contact.html"><span class="ic" aria-hidden="true">✉️</span>Contact</a>
+</nav></aside>
+<div class="scrim" id="scrim" hidden></div>
+<div class="content">
 <main id="main">
 <article class="doc wrap"><h1>Frequently asked questions</h1><h2>Are the games free?</h2><p>Yes. Every game on Fun Games With Friends is free to play in your browser. There is nothing to buy.</p><h2>Do I need to download or install anything?</h2><p>No. The games run in your web browser on a phone, tablet or computer. Chrome, Edge, Firefox and Safari all work.</p><h2>Do I need an account?</h2><p>No account is needed to start playing. In multiplayer games you only type a nickname.</p><h2>How do I play with friends?</h2><p>Open a multiplayer game such as QuizRush, create a room and send the room code to your friends. They open the same game on their own device, type the code and join your room.</p><h2>How many people can play together?</h2><p>QuizRush rooms hold up to 12 players. ACHOTA DRIVES online races hold up to 5 players, and you can also race against AI rivals.</p><h2>Why does a game take a while to load the first time?</h2><p>The game servers go to sleep when nobody is playing. The first player wakes them up, which can take up to a minute. After that the game loads quickly.</p><h2>Can I play on my phone?</h2><p>Yes. ACHOTA DRIVES shows on-screen buttons on phones and tablets, and QuizRush works with taps. For racing, turn your phone sideways.</p><h2>Why are there ads?</h2><p>Ads help pay for the game servers and the time it takes to make new games, so the games can stay free. Ads are kept outside the game area.</p><h2>I found a bug or have an idea for a game. How do I tell you?</h2><p>Send an email to sapkotakrishna005@gmail.com. Please include the game name, your device and browser, and what happened.</p><p style="margin-top:28px">Still have a question? <a href="contact.html">Contact us</a>.</p></article>
 </main>
@@ -42,6 +62,7 @@
 <span>© 2026 Fun Games With Friends · Games made by Krishna Sapkota</span>
 <nav aria-label="Footer"><a href="guides/index.html">Guides</a><a href="faq.html">FAQ</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Use</a></nav>
 </div></footer>
+</div></div>
 <script src="assets/js/site.js" defer></script>
 </body>
 </html>

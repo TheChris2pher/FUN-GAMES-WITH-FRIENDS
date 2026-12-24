@@ -57,14 +57,30 @@ ${jsonld ? `<script type="application/ld+json">${JSON.stringify(jsonld)}</script
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="top"><div class="wrap">
+<header class="top"><div class="tbar">
+<button class="menu" type="button" id="menu" aria-label="Open menu" aria-controls="side" aria-expanded="false"><span></span><span></span><span></span></button>
 <a class="logo" href="${root}index.html"><i aria-hidden="true">▶</i><span>Fun Games <b>With Friends</b></span></a>
+<form class="tsearch" action="${root}index.html" method="get" role="search"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><input type="search" name="q" id="gq" placeholder="Search games by name or genre" aria-label="Search games by name or genre" autocomplete="off" enterkeyhint="search"><button type="button" class="clr" id="gclr" aria-label="Clear search" hidden>✕</button></form>
 <nav class="nav" aria-label="Main">
-<a class="opt" href="${root}index.html#games"${current === 'games' ? ' aria-current="page"' : ''}>Games</a>
 <a href="${root}guides/index.html"${current === 'guides' ? ' aria-current="page"' : ''}>Guides</a>
 <a class="opt" href="${root}about.html"${current === 'about' ? ' aria-current="page"' : ''}>About</a>
-<a href="${root}contact.html"${current === 'contact' ? ' aria-current="page"' : ''}>Contact</a>
 </nav></div></header>
+<div class="shell">
+<aside class="sidenav" id="side" aria-label="Games menu"><nav>
+<a href="${root}index.html"${current === 'games' && !path ? ' aria-current="page"' : ''}><span class="ic" aria-hidden="true">🏠</span>Home</a>
+<a href="${root}index.html#row-new"><span class="ic" aria-hidden="true">✨</span>New games</a>
+<a href="${root}index.html?tag=Multiplayer#games"><span class="ic" aria-hidden="true">👥</span>Multiplayer</a>
+<a href="${root}index.html#games"><span class="ic" aria-hidden="true">🎮</span>All games<small>${games.length}</small></a>
+<p class="sh">Genres</p>
+${genres.map(([n, c]) => `<a href="${genreUrl(n, root)}" data-genre-link="${esc(n)}"><span class="ic" aria-hidden="true">${genreIcon(n)}</span>${esc(n)}<small>${c}</small></a>`).join('\n')}
+<p class="sh">More</p>
+<a href="${root}guides/index.html"${current === 'guides' ? ' aria-current="page"' : ''}><span class="ic" aria-hidden="true">📖</span>Guides</a>
+<a href="${root}faq.html"><span class="ic" aria-hidden="true">❓</span>FAQ</a>
+<a href="${root}about.html"${current === 'about' ? ' aria-current="page"' : ''}><span class="ic" aria-hidden="true">👋</span>About</a>
+<a href="${root}contact.html"${current === 'contact' ? ' aria-current="page"' : ''}><span class="ic" aria-hidden="true">✉️</span>Contact</a>
+</nav></aside>
+<div class="scrim" id="scrim" hidden></div>
+<div class="content">
 <main id="main">
 ${body}
 </main>
@@ -72,6 +88,7 @@ ${body}
 <span>© ${year} ${esc(site.name)} · Games made by ${esc(site.owner)}</span>
 <nav aria-label="Footer"><a href="${root}guides/index.html">Guides</a><a href="${root}faq.html">FAQ</a><a href="${root}about.html">About</a><a href="${root}contact.html">Contact</a><a href="${root}privacy.html">Privacy Policy</a><a href="${root}terms.html">Terms of Use</a></nav>
 </div></footer>
+</div></div>
 ${scene ? `<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
 <script src="${root}assets/js/scene.js" defer></script>
 ` : ''}<script src="${root}assets/js/site.js" defer></script>
@@ -87,22 +104,23 @@ const byNew = games.map((g, i) => ({ g, i })).sort((a, b) => (b.g.added || '').l
 const latest = byNew[0]?.added;
 const isNew = (g) => latest && g.added && (new Date(latest) - new Date(g.added)) / dayMs <= 1;
 const genres = [...games.reduce((m, g) => m.set(g.genre, (m.get(g.genre) || 0) + 1), new Map())].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+const GICON = { 'Racing': '🏎️', 'Trivia': '🧠', 'Party': '🎉', 'Board game': '♟️', 'Drawing and guessing': '✏️', 'Puzzle': '🧩', 'Action': '💥', 'Sports': '⚽', 'Shooting': '🎯', 'Strategy': '🏰', 'Word': '🔤' };
+const genreIcon = (n) => GICON[n] || '🎮';
 const genreUrl = (genre, root) => `${root}index.html?genre=${encodeURIComponent(genre)}#games`;
 const thumbOf = (g, root, cls = 'thumb') => g.thumb ? `<img class="${cls}" src="${root}assets/img/${g.thumb}" alt="${esc(g.title)} poster" width="1280" height="720" loading="lazy">` : `<span class="art" aria-hidden="true"><span class="ico">${g.icon || '🎮'}</span><span class="nm">${esc(g.title)}</span></span>`;
 
 // Compact card for the searchable "All games" grid.
-const card = (g, root) => `<a class="card gcard2 tilt rv" data-tilt="8" href="${root}games/${g.slug}/index.html" style="--acc:${g.accent}" data-name="${esc(norm(g.title))}" data-genre="${esc(g.genre)}" data-find="${esc(norm([g.title, g.genre, ...g.tags].join(' ')))}" data-added="${esc(g.added || '')}" data-order="${byNew.indexOf(g)}">
+const card = (g, root) => `<a class="card gcard2 tilt" data-tilt="8" href="${root}games/${g.slug}/index.html" style="--acc:${g.accent}" data-name="${esc(norm(g.title))}" data-genre="${esc(g.genre)}" data-find="${esc(norm([g.title, g.genre, ...g.tags].join(' ')))}" data-added="${esc(g.added || '')}" data-order="${byNew.indexOf(g)}">
 <span class="tw">${thumbOf(g, root)}<span class="glare" aria-hidden="true"></span><span class="badge genre-b">${esc(g.genre)}</span>${isNew(g) ? '<span class="badge new-b">New</span>' : ''}</span>
 <div class="body"><h3>${esc(g.title)}</h3><p>${esc(g.short)}</p><div class="tags">${g.tags.filter((t) => t !== g.genre).slice(0, 3).map((t) => `<span class="tag">${esc(t)}</span>`).join('')}</div><span class="play">▶ Play</span></div></a>`;
 
-// Spotlight: newest game big, the next two beside it.
-const spotBig = (g) => `<a class="spot-big tilt rv" data-tilt="5" href="games/${g.slug}/index.html" style="--acc:${g.accent}">
-${g.cover || g.thumb ? `<img src="assets/img/${g.cover || g.thumb}" alt="" width="1280" height="720">` : ''}<span class="glare" aria-hidden="true"></span>
-<span class="in"><span class="badges"><span class="badge new-b">${isNew(g) ? 'New' : 'Latest'}</span><span class="badge genre-b">${esc(g.genre)}</span></span>
-<strong>${esc(g.title)}</strong><span class="sh">${esc(g.short)}</span><span class="btn">▶ Play now</span></span></a>`;
-const spotSmall = (g) => `<a class="spot-sm tilt rv" data-tilt="6" href="games/${g.slug}/index.html" style="--acc:${g.accent}">
-<span class="tw">${thumbOf(g, '')}<span class="glare" aria-hidden="true"></span>${isNew(g) ? '<span class="badge new-b">New</span>' : ''}</span>
-<span class="txt"><span class="genre">${esc(g.genre)}</span><b>${esc(g.title)}</b><small>${esc(g.short)}</small></span></a>`;
+// Portal tiles: big featured tiles and small tiles in scrolling rows.
+const tile = (g, big = false) => `<a class="tile${big ? ' big' : ''}" href="games/${g.slug}/index.html" style="--acc:${g.accent}">
+<span class="tim">${big && g.cover ? `<img src="assets/img/${g.cover}" alt="" width="1280" height="720"${big ? '' : ' loading="lazy"'}>` : thumbOf(g, '')}${isNew(g) ? '<span class="badge new-b">New</span>' : ''}<span class="tov"><b>${esc(g.title)}</b>${big ? `<small>${esc(g.short)}</small>` : ''}<span class="tplay">▶ Play</span></span></span>
+${big ? '' : `<span class="tcap"><b>${esc(g.title)}</b><small>${esc(g.genre)}</small></span>`}</a>`;
+const row = (id, title, list, more) => list.length ? `<section class="prow" id="${id}" aria-labelledby="${id}-h">
+<div class="shead"><h2 id="${id}-h">${title}</h2><span class="rctl">${more ? `<a class="more" href="${more}">View all</a>` : ''}<button type="button" class="arr" data-dir="-1" aria-label="Scroll ${esc(title.replace(/<[^>]+>/g, ''))} left" hidden>‹</button><button type="button" class="arr" data-dir="1" aria-label="Scroll ${esc(title.replace(/<[^>]+>/g, ''))} right" hidden>›</button></span></div>
+<div class="track">${list.map((g) => tile(g)).join('')}</div></section>` : '';
 
 // ---------- guides helpers ----------
 const gameOf = (d) => games.find((g) => g.slug === d.game);
@@ -110,37 +128,29 @@ const guideCard = (d, root) => { const g = gameOf(d); return `<a class="gcard ti
 const block = ([t, v]) => t === 'h2' ? `<h2>${esc(v)}</h2>` : t === 'ul' ? `<ul>${v.map((i) => `<li>${esc(i)}</li>`).join('')}</ul>` : `<p>${esc(v)}</p>`;
 
 // ---------- home ----------
-const home = `<section class="hero3d">
-<canvas class="scene3d" aria-hidden="true"></canvas>
-<div class="shade" aria-hidden="true"></div>
-<div class="wrap hin">
-<span class="kicker">Free · No download · No sign-up</span>
-<h1>Fun Games <em>With Friends</em></h1>
-<p>${esc(site.tagline)}. Race through neon cities, battle your friends in live trivia, flip shopping carts down mountains, and play right in your browser on a phone or computer.</p>
-<div class="pills"><span class="pill">🎮 ${games.length} games</span><span class="pill">👥 Multiplayer</span><span class="pill">📱 Phone & computer</span></div>
-<div class="ctas"><a class="btn big" href="#games">▶ Start playing</a><a class="btn big ghost" href="#games" data-focus="gq">🔍 Find a game</a></div>
+const multi = byNew.filter((g) => g.tags.includes('Multiplayer'));
+const home = `<div class="wrap home">
+<section class="intro"><h1>Fun Games <em>With Friends</em></h1><p>${esc(site.tagline)}. Free, no download, no sign-up, on a phone or computer.</p></section>
+<section class="feat" aria-label="Featured games">${byNew.slice(0, 3).map((g) => tile(g, true)).join('')}</section>
+${adUnit('top')}
+<div id="rows">
+${row('row-new', 'New games', byNew, '#games')}
+${multi.length && multi.length < games.length ? row('row-multi', '👥 Play with friends', multi, '?tag=Multiplayer#games') : ''}
+${genres.filter(([, c]) => c >= 2).map(([n]) => row('row-' + norm(n).replace(/ /g, '-'), `${genreIcon(n)} ${esc(n)} games`, byNew.filter((g) => g.genre === n), genreUrl(n, ''))).join('')}
 </div>
-</section>
-<div class="wrap">${adUnit('top')}</div>
-${games.length > 3 ? `<section class="sec wrap" aria-labelledby="new-h">
-<div class="shead"><h2 id="new-h">New games</h2><a class="more" href="#games">See all ${games.length} games →</a></div>
-<div class="spot">${spotBig(byNew[0])}<div class="spot-side">${byNew.slice(1, 3).map(spotSmall).join('')}</div></div>
-</section>` : ''}
-<section class="sec wrap" id="games" aria-labelledby="games-h">
-<div class="shead"><h2 id="games-h">All games</h2><span class="count" id="gcount" aria-live="polite">${games.length} games</span></div>
-<div class="finder" role="search">
-<label class="srch"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
-<input type="search" id="gq" placeholder="Search games by name or genre…" aria-label="Search games by name or genre" autocomplete="off" enterkeyhint="search"><button type="button" class="clr" id="gclr" aria-label="Clear search" hidden>✕</button></label>
+<section class="sec" id="games" aria-labelledby="games-h">
+<div class="shead"><h2 id="games-h">All games</h2><span class="rctl"><span class="count" id="gcount" aria-live="polite">${games.length} games</span><button type="button" class="more linkish" id="gback" hidden>✕ Clear filters</button></span></div>
+<div class="finder">
+<div class="chips" id="gchips" role="group" aria-label="Filter games by genre"><button type="button" class="chip on" data-genre="" aria-pressed="true">All <span>${games.length}</span></button>${genres.map(([n, c]) => `<button type="button" class="chip" data-genre="${esc(n)}" aria-pressed="false">${genreIcon(n)} ${esc(n)} <span>${c}</span></button>`).join('')}</div>
 <label class="sort"><span>Sort</span><select id="gsort" aria-label="Sort games"><option value="new">Newest first</option><option value="az">Name A–Z</option></select></label>
 </div>
-<div class="chips" id="gchips" role="group" aria-label="Filter games by genre"><button type="button" class="chip on" data-genre="" aria-pressed="true">All <span>${games.length}</span></button>${genres.map(([n, c]) => `<button type="button" class="chip" data-genre="${esc(n)}" aria-pressed="false">${esc(n)} <span>${c}</span></button>`).join('')}</div>
 <div class="grid games" id="ggrid">${byNew.map((g) => card(g, '')).join('\n')}
-<div class="card soon rv" id="gsoon"><p><b style="color:var(--tx)">More games coming soon</b><br>New games are added here as they are made.</p></div></div>
+<div class="card soon" id="gsoon"><p><b style="color:var(--tx)">More games coming soon</b><br>New games are added here as they are made.</p></div></div>
 <div class="empty" id="gempty" hidden><p>No games found for <b id="gemptyq"></b>.</p><button type="button" class="btn ghost" id="greset">Show all games</button></div>
 </section>
-${guides.length ? `<section class="sec wrap" aria-labelledby="gd-h"><div class="shead"><h2 id="gd-h">Guides and tips</h2>${guides.length > 4 ? `<a class="more" href="guides/index.html">All ${guides.length} guides →</a>` : ''}</div><div class="glist">${guides.slice(-4).reverse().map((d) => guideCard(d, '')).join('')}</div></section>` : ''}
-<section class="sec wrap" aria-labelledby="how-h">
-<div class="panel rv"><h2 id="how-h">How to play with friends</h2>
+${guides.length ? `<section class="prow" id="row-guides" aria-labelledby="gd-h"><div class="shead"><h2 id="gd-h">📖 Guides and tips</h2><span class="rctl"><a class="more" href="guides/index.html">View all</a><button type="button" class="arr" data-dir="-1" aria-label="Scroll guides left" hidden>‹</button><button type="button" class="arr" data-dir="1" aria-label="Scroll guides right" hidden>›</button></span></div><div class="track gtrack">${guides.slice().reverse().map((d) => guideCard(d, '')).join('')}</div></section>` : ''}
+<section class="sec" aria-labelledby="how-h">
+<div class="panel"><h2 id="how-h">How to play with friends</h2>
 <div class="cols"><ul class="list" style="--acc:var(--a)">
 <li>Open a game and press Play. Every game runs in your browser, so there is nothing to install.</li>
 <li>In multiplayer games, one player creates a room and shares the room code. Friends type the code on their own phone or computer to join.</li>
@@ -148,11 +158,12 @@ ${guides.length ? `<section class="sec wrap" aria-labelledby="gd-h"><div class="
 <div><p>Fun Games With Friends is a small home for games made by ${esc(site.owner)}, a self-taught game developer from ${esc(site.country)}. Each game page has the controls, tips and screenshots, so you know what to expect before you press Play.</p>
 <a class="btn ghost" href="about.html">About the creator</a></div></div></div>
 </section>
-<div class="wrap">${adUnit('bottom')}</div>`;
+${adUnit('bottom')}
+</div>`;
 
 const out = {};
 out['index.html'] = page({
-  root: '', path: '', title: `${site.name} – Free browser games to play with friends${brand}`, desc: site.description, body: home, current: 'games', scene: true,
+  root: '', path: '', title: `${site.name} – Free browser games to play with friends${brand}`, desc: site.description, body: home, current: 'games', scene: false,
   jsonld: { '@context': 'https://schema.org', '@type': 'WebSite', name: site.name, alternateName: site.brand ? `${site.name} by ${site.brand}` : undefined, url: base, description: site.description },
 });
 
