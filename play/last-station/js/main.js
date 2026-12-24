@@ -67,6 +67,8 @@ const sfx = k => ({
 let toastT = 0;
 function toast(t, ms = 2600) { const e = $('toast'); e.textContent = t; e.classList.remove('hide'); clearTimeout(toastT); toastT = setTimeout(() => e.classList.add('hide'), ms); }
 const show = (id, on) => $(id).classList.toggle('hide', !on);
+// Redraw an element only when its HTML really changed, so buttons are not replaced under the player's finger.
+const setHTML = (el, html) => { if (el._h !== html) { el._h = html; el.innerHTML = html; } };
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
 // ---------------- local player ----------------
@@ -480,7 +482,7 @@ function renderSabMenu() {
   show('sabMenu', sabOpen && mySab() && G?.ph === 'play');
   if (!sabOpen) return;
   const wait = G.sab ? 'Another sabotage is running' : G.scd > 0 ? Math.ceil(G.scd) + 's cooldown' : '';
-  $('sabMenu').innerHTML = `<div class="lbl">Sabotage ${wait ? '· ' + wait : ''}</div>` + SABS.map(([k, t]) => `<button data-s="${k}" ${wait || (k === 'cpl' && G.dc <= 3) ? 'disabled' : ''}>${t}</button>`).join('');
+  setHTML($('sabMenu'), `<div class="lbl">Sabotage ${wait ? '· ' + wait : ''}</div>` + SABS.map(([k, t]) => `<button data-s="${k}" ${wait || (k === 'cpl' && G.dc <= 3) ? 'disabled' : ''}>${t}</button>`).join(''));
 }
 $('sabMenu').addEventListener('click', e => { const b = e.target.closest('button[data-s]'); if (!b) return; act('s', b.dataset.s); sabOpen = false; renderSabMenu(); });
 $('muteBtn').onclick = () => { muted = !muted; store.set('mute', muted); $('muteBtn').textContent = muted ? 'Sound off' : 'Sound'; audio(); };
@@ -495,10 +497,10 @@ function renderLobby(ps) {
   $('plCount').textContent = `Passengers (${n}/10)`;
   const hp = hostPeer();
   const html = ps.map(p => { const nm = names[p.peer]; return `<div class="pl"><span class="dot" style="background:${TOP[nm.lk[3]]}"></span><span style="flex:1">${esc(nm.n)}${p.me ? ' (you)' : ''}</span>${p.peer === hp || (solo && p.me) ? '<span class="note">Host</span>' : ''}</div>`; }).join('');
-  if ($('plist').innerHTML !== html) $('plist').innerHTML = html;
+  setHTML($('plist'), html);
   const cfg = { m: 'auto', len: 10, kc: 25, mt: 60, tp: 8, ...(G?.cfg || {}) };
   const sh = CFG.map(([k, t, opts]) => { const cur = opts.find(o => o[0] === cfg[k]) || opts[0]; return `<div class="set"><span>${t}</span><button data-k="${k}" ${hostMe ? '' : 'disabled'}>${cur[1]}</button></div>`; }).join('');
-  if ($('hostSet').innerHTML !== sh) $('hostSet').innerHTML = sh;
+  setHTML($('hostSet'), sh);
   const m = cfg.m === 'auto' ? (n >= 4 ? 'sab' : 'coop') : cfg.m;
   $('modeNote').textContent = m === 'sab' ? `Saboteur mode: ${n >= 7 ? 2 : 1} hidden saboteur${n >= 7 ? 's' : ''}. Do missions and vote out whoever seems suspicious.` : 'Co-op mode: everyone is on one team. Fix disasters and finish every mission.';
   $('startBtn').disabled = !hostMe; $('startBtn').textContent = hostMe ? 'Start the train!' : 'Waiting for the host…';
@@ -605,7 +607,7 @@ function renderMeeting() {
     const nm = names[p] || { n: '?', lk: [0, 0, 0, 0, 0, 0] }, d = dead.has(p), hv = !!G.mt.votes[p];
     return `<button class="vote ${d ? 'dead' : ''} ${voteSel === p ? 'sel' : ''}" data-p="${esc(p)}" ${d || iDead || voted ? 'disabled' : ''}><span class="face" style="background:${['#f6d2b5', '#e8b48f', '#c98e62', '#9a6542', '#6b4429'][nm.lk[0]]}"><u style="background:${TOP[nm.lk[3]]}"></u></span>${esc(nm.n)}${p === myPeer ? ' (you)' : ''}${hv && !d ? '<span class="vd">vote</span>' : ''}</button>`;
   }).join('');
-  if ($('meetGrid').innerHTML !== grid) $('meetGrid').innerHTML = grid;
+  setHTML($('meetGrid'), grid);
   $('voteBtn').disabled = !voteSel || iDead || voted;
   $('skipBtn').disabled = iDead || voted;
   $('voteBtn').textContent = voted ? 'Voted' : 'Vote (' + Math.ceil(G.mt.left) + 's)';
@@ -638,20 +640,20 @@ function renderHud() {
     d.classList.toggle('gone', i >= G.dc);
     d.classList.toggle('alarm', G.ph === 'play' && ((!!G.sab && ((G.sab.t === 'boil' && i === 1) || (G.sab.t === 'fire' && i === G.sab.car) || (G.sab.t === 'cpl' && (i === G.sab.j || i === G.sab.j + 1)))) || (!!G.fin && i === 0)));
     const dots = mine.filter(t => !taskDone(t) && taskSpot(t).car === i).map((t, k) => `<i class="tk" style="left:${6 + k * 11}px"></i>`).join('') + (myCar === i ? `<i class="me" style="left:calc(50% - 5px)"></i>` : '');
-    const html = `${CARS[i].name}${dots}`; if (d.innerHTML !== html) d.innerHTML = html;
+    setHTML(d, `${CARS[i].name}${dots}`);
   });
   // task list
   const lst = mine.map(i => { const st = STATIONS[i], sp = taskSpot(i), stage = st.to ? (carried(i) ? ' (2/2: deliver)' : ' (1/2: pick up)') : ''; return `<li class="${taskDone(i) ? 'done' : ''} ${sab ? 'fake' : ''}">${CARS[sp.car].name}: ${taskDone(i) ? st.label : st.to && carried(i) ? st.to.label : st.label}${taskDone(i) ? '' : stage}</li>`; }).join('')
     + (G.team ? '<li style="margin-top:4px;color:#8fb6ff;font-weight:800">Team missions (2 people)</li>' + TEAM.map((t, k) => { const ok = ((G.tm | 0) & (1 << k)) !== 0, tt = G.tt?.[k] || [0, 0, 0]; return `<li class="${ok ? 'done' : ''}" style="color:#bcd3ff">${t.label}${ok ? '' : ` ${tt[0] ? '✓' : '○'}${tt[1] ? '✓' : '○'}`}</li>`; }).join('') : '');
-  if ($('taskList').innerHTML !== lst) $('taskList').innerHTML = lst;
+  setHTML($('taskList'), lst);
   $('tasksN').textContent = sab ? 'Fake' : `${mine.filter(taskDone).length}/${mine.length}`;
   // sabotage alert
   const s = G.ph === 'play' ? G.sab : null;
   if (s && (s.t !== 'dark' || true)) {
     const M = { dark: () => ['Tunnel! Lights out!', 'Dark for ' + Math.ceil(s.left) + ' s'], boil: () => ['Boiler overheating! ' + Math.ceil(s.left) + ' s', 'Go to the Boiler car and turn the red valve'], cpl: () => [`${CARS[s.j].name}–${CARS[s.j + 1].name} coupling breaking! ${Math.ceil(s.left)} s`, `Needs two people: hold both levers at the same time ${s.hA ? '✓' : '○'} ${s.hB ? '✓' : '○'}`], door: () => ['A door is locked!', 'Opens in ' + Math.ceil(s.left) + ' s'], spd: () => ['The train is speeding up!', Math.ceil(s.left) + ' s'], fire: () => [`FIRE in the ${CARS[s.car].name}! ${Math.ceil(s.left)} s`, `Use both extinguishers ${s.f[0] ? '✓' : '○'} ${s.f[1] ? '✓' : '○'}`] }, msg = M[s.t] ? M[s.t]() : ['Sabotage!', ''];
-    $('alert').innerHTML = `${esc(msg[0])}<small>${esc(msg[1])}</small>`;
+    setHTML($('alert'), `${esc(msg[0])}<small>${esc(msg[1])}</small>`);
   }
-  if (!s && G.ph === 'play' && G.fin) $('alert').innerHTML = `FINAL BRAKE! Everyone to the Engine!<small>${G.fin.n || 0}/${G.fin.of || 0} passengers there · ${Math.max(0, 6 - G.fin.t).toFixed(1)} s to stop</small>`;
+  if (!s && G.ph === 'play' && G.fin) setHTML($('alert'), `FINAL BRAKE! Everyone to the Engine!<small>${G.fin.n || 0}/${G.fin.of || 0} passengers there · ${Math.max(0, 6 - G.fin.t).toFixed(1)} s to stop</small>`);
   show('alert', !!s || (G.ph === 'play' && !!G.fin));
   $('alert').style.background = !s && G.fin ? 'rgba(30,110,60,.92)' : '';
   const danger = s && (s.t === 'boil' || s.t === 'cpl' || s.t === 'fire');
