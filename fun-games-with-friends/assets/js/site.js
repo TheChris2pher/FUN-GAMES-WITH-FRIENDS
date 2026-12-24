@@ -135,7 +135,7 @@
       var u = new URL(a.href); e.preventDefault(); q.value = ''; tag = u.searchParams.get('tag') || ''; setGenre(u.searchParams.get('genre') || ''); apply(true, true); }); });
     back.addEventListener('click', reset);
     document.getElementById('greset').addEventListener('click', function () { reset(); q.focus(); });
-    document.querySelectorAll('.sidenav a[href$="index.html"], .sidenav a[href$="#games"], .sidenav a[href$="#row-new"]').forEach(function (a) { a.addEventListener('click', function () { if (document.body.classList.contains('filtering')) reset(); }); });
+    document.querySelectorAll('.sidenav a[data-home], .sidenav a[href="./#games"], .sidenav a[href$="#row-new"]').forEach(function (a) { a.addEventListener('click', function () { if (document.body.classList.contains('filtering')) reset(); }); });
 
     try {
       var p = new URLSearchParams(location.search), pg = p.get('genre') || '';

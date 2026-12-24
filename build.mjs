@@ -3,7 +3,9 @@
 import { readFileSync, writeFileSync, mkdirSync, rmSync, existsSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 // Version tag for CSS/JS links, so browsers load the new files right after an update.
-const ver = (f) => createHash('sha1').update(readFileSync(f)).digest('hex').slice(0, 8);
+const ver = (f) => createHash('sha1').update(readFileSync(OUT + f)).digest('hex').slice(0, 8);
+// The site lives in this folder: chris2pr.com/fun-games-with-friends/. Old addresses at the top level redirect there.
+const OUT = 'fun-games-with-friends/';
 
 const site = JSON.parse(readFileSync('content/site.json', 'utf8'));
 const games = JSON.parse(readFileSync('content/games.json', 'utf8'));
@@ -62,22 +64,22 @@ ${jsonld ? `<script type="application/ld+json">${JSON.stringify(jsonld)}</script
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="tbar">
 <button class="menu" type="button" id="menu" aria-label="Open menu" aria-controls="side" aria-expanded="false"><span></span><span></span><span></span></button>
-<a class="logo" href="${root}index.html"><i aria-hidden="true">▶</i><span>Fun Games <b>With Friends</b></span></a>
-<form class="tsearch" action="${root}index.html" method="get" role="search"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><input type="search" name="q" id="gq" placeholder="Search games by name or genre" aria-label="Search games by name or genre" autocomplete="off" enterkeyhint="search"><button type="button" class="clr" id="gclr" aria-label="Clear search" hidden>✕</button></form>
+<a class="logo" href="${root || './'}"><i aria-hidden="true">▶</i><span>Fun Games <b>With Friends</b></span></a>
+<form class="tsearch" action="${root || './'}" method="get" role="search"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><input type="search" name="q" id="gq" placeholder="Search games by name or genre" aria-label="Search games by name or genre" autocomplete="off" enterkeyhint="search"><button type="button" class="clr" id="gclr" aria-label="Clear search" hidden>✕</button></form>
 <nav class="nav" aria-label="Main">
-<a href="${root}guides/index.html"${current === 'guides' ? ' aria-current="page"' : ''}>Guides</a>
+<a href="${root}guides/"${current === 'guides' ? ' aria-current="page"' : ''}>Guides</a>
 <a class="opt" href="${root}about.html"${current === 'about' ? ' aria-current="page"' : ''}>About</a>
 </nav></div></header>
 <div class="shell">
 <aside class="sidenav" id="side" aria-label="Games menu"><nav>
-<a href="${root}index.html"${current === 'games' && !path ? ' aria-current="page"' : ''}><span class="ic" aria-hidden="true">🏠</span>Home</a>
-<a href="${root}index.html#row-new"><span class="ic" aria-hidden="true">✨</span>New games</a>
-<a href="${root}index.html?tag=Multiplayer#games"><span class="ic" aria-hidden="true">👥</span>Multiplayer</a>
-<a href="${root}index.html#games"><span class="ic" aria-hidden="true">🎮</span>All games<small>${games.length}</small></a>
+<a href="${root || './'}" data-home${current === 'games' && !path ? ' aria-current="page"' : ''}><span class="ic" aria-hidden="true">🏠</span>Home</a>
+<a href="${root || './'}#row-new"><span class="ic" aria-hidden="true">✨</span>New games</a>
+<a href="${root || './'}?tag=Multiplayer#games"><span class="ic" aria-hidden="true">👥</span>Multiplayer</a>
+<a href="${root || './'}#games"><span class="ic" aria-hidden="true">🎮</span>All games<small>${games.length}</small></a>
 <p class="sh">Genres</p>
 ${genres.map(([n, c]) => `<a href="${genreUrl(n, root)}" data-genre-link="${esc(n)}"><span class="ic" aria-hidden="true">${genreIcon(n)}</span>${esc(n)}<small>${c}</small></a>`).join('\n')}
 <p class="sh">More</p>
-<a href="${root}guides/index.html"${current === 'guides' ? ' aria-current="page"' : ''}><span class="ic" aria-hidden="true">📖</span>Guides</a>
+<a href="${root}guides/"${current === 'guides' ? ' aria-current="page"' : ''}><span class="ic" aria-hidden="true">📖</span>Guides</a>
 <a href="${root}faq.html"><span class="ic" aria-hidden="true">❓</span>FAQ</a>
 <a href="${root}about.html"${current === 'about' ? ' aria-current="page"' : ''}><span class="ic" aria-hidden="true">👋</span>About</a>
 <a href="${root}contact.html"${current === 'contact' ? ' aria-current="page"' : ''}><span class="ic" aria-hidden="true">✉️</span>Contact</a>
@@ -89,7 +91,7 @@ ${body}
 </main>
 <footer class="foot"><div class="wrap">
 <span>© ${year} ${esc(site.name)} · Games made by ${esc(site.owner)}</span>
-<nav aria-label="Footer"><a href="${root}guides/index.html">Guides</a><a href="${root}faq.html">FAQ</a><a href="${root}about.html">About</a><a href="${root}contact.html">Contact</a><a href="${root}privacy.html">Privacy Policy</a><a href="${root}terms.html">Terms of Use</a></nav>
+<nav aria-label="Footer"><a href="${root}guides/">Guides</a><a href="${root}faq.html">FAQ</a><a href="${root}about.html">About</a><a href="${root}contact.html">Contact</a><a href="${root}privacy.html">Privacy Policy</a><a href="${root}terms.html">Terms of Use</a></nav>
 </div></footer>
 </div></div>
 ${scene ? `<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
@@ -109,16 +111,16 @@ const isNew = (g) => latest && g.added && (new Date(latest) - new Date(g.added))
 const genres = [...games.reduce((m, g) => m.set(g.genre, (m.get(g.genre) || 0) + 1), new Map())].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
 const GICON = { 'Racing': '🏎️', 'Trivia': '🧠', 'Party': '🎉', 'Board game': '♟️', 'Drawing and guessing': '✏️', 'Puzzle': '🧩', 'Action': '💥', 'Sports': '⚽', 'Shooting': '🎯', 'Strategy': '🏰', 'Word': '🔤' };
 const genreIcon = (n) => GICON[n] || '🎮';
-const genreUrl = (genre, root) => `${root}index.html?genre=${encodeURIComponent(genre)}#games`;
+const genreUrl = (genre, root) => `${root || './'}?genre=${encodeURIComponent(genre)}#games`;
 const thumbOf = (g, root, cls = 'thumb') => g.thumb ? `<img class="${cls}" src="${root}assets/img/${g.thumb}" alt="${esc(g.title)} poster" width="1280" height="720" loading="lazy">` : `<span class="art" aria-hidden="true"><span class="ico">${g.icon || '🎮'}</span><span class="nm">${esc(g.title)}</span></span>`;
 
 // Compact card for the searchable "All games" grid.
-const card = (g, root) => `<a class="card gcard2 tilt" data-tilt="8" href="${root}games/${g.slug}/index.html" style="--acc:${g.accent}" data-name="${esc(norm(g.title))}" data-genre="${esc(g.genre)}" data-find="${esc(norm([g.title, g.genre, ...g.tags].join(' ')))}" data-added="${esc(g.added || '')}" data-order="${byNew.indexOf(g)}">
+const card = (g, root) => `<a class="card gcard2 tilt" data-tilt="8" href="${root}games/${g.slug}/" style="--acc:${g.accent}" data-name="${esc(norm(g.title))}" data-genre="${esc(g.genre)}" data-find="${esc(norm([g.title, g.genre, ...g.tags].join(' ')))}" data-added="${esc(g.added || '')}" data-order="${byNew.indexOf(g)}">
 <span class="tw">${thumbOf(g, root)}<span class="glare" aria-hidden="true"></span><span class="badge genre-b">${esc(g.genre)}</span>${isNew(g) ? '<span class="badge new-b">New</span>' : ''}</span>
 <div class="body"><h3>${esc(g.title)}</h3><p>${esc(g.short)}</p><div class="tags">${g.tags.filter((t) => t !== g.genre).slice(0, 3).map((t) => `<span class="tag">${esc(t)}</span>`).join('')}</div><span class="play">▶ Play</span></div></a>`;
 
 // Portal tiles: big featured tiles and small tiles in scrolling rows.
-const tile = (g, big = false) => `<a class="tile${big ? ' big' : ''}" href="games/${g.slug}/index.html" style="--acc:${g.accent}">
+const tile = (g, big = false) => `<a class="tile${big ? ' big' : ''}" href="games/${g.slug}/" style="--acc:${g.accent}">
 <span class="tim">${big && g.cover ? `<img src="assets/img/${g.cover}" alt="" width="1280" height="720"${big ? '' : ' loading="lazy"'}>` : thumbOf(g, '')}${isNew(g) ? '<span class="badge new-b">New</span>' : ''}<span class="tov"><b>${esc(g.title)}</b>${big ? `<small>${esc(g.short)}</small>` : ''}<span class="tplay">▶ Play</span></span></span>
 ${big ? '' : `<span class="tcap"><b>${esc(g.title)}</b><small>${esc(g.genre)}</small></span>`}</a>`;
 const row = (id, title, list, more) => list.length ? `<section class="prow" id="${id}" aria-labelledby="${id}-h">
@@ -151,7 +153,7 @@ ${genres.filter(([, c]) => c >= 2).map(([n]) => row('row-' + norm(n).replace(/ /
 <div class="card soon" id="gsoon"><p><b style="color:var(--tx)">More games coming soon</b><br>New games are added here as they are made.</p></div></div>
 <div class="empty" id="gempty" hidden><p>No games found for <b id="gemptyq"></b>.</p><button type="button" class="btn ghost" id="greset">Show all games</button></div>
 </section>
-${guides.length ? `<section class="prow" id="row-guides" aria-labelledby="gd-h"><div class="shead"><h2 id="gd-h">📖 Guides and tips</h2><span class="rctl"><a class="more" href="guides/index.html">View all</a><button type="button" class="arr" data-dir="-1" aria-label="Scroll guides left" hidden>‹</button><button type="button" class="arr" data-dir="1" aria-label="Scroll guides right" hidden>›</button></span></div><div class="track gtrack">${guides.slice().reverse().map((d) => guideCard(d, '')).join('')}</div></section>` : ''}
+${guides.length ? `<section class="prow" id="row-guides" aria-labelledby="gd-h"><div class="shead"><h2 id="gd-h">📖 Guides and tips</h2><span class="rctl"><a class="more" href="guides/">View all</a><button type="button" class="arr" data-dir="-1" aria-label="Scroll guides left" hidden>‹</button><button type="button" class="arr" data-dir="1" aria-label="Scroll guides right" hidden>›</button></span></div><div class="track gtrack">${guides.slice().reverse().map((d) => guideCard(d, '')).join('')}</div></section>` : ''}
 <section class="sec" aria-labelledby="how-h">
 <div class="panel"><h2 id="how-h">How to play with friends</h2>
 <div class="cols"><ul class="list" style="--acc:var(--a)">
@@ -177,7 +179,7 @@ for (const g of games) {
   const tall = g.orientation !== 'landscape';
   const body = `<div class="wrap" style="--acc:${g.accent}">${adUnit('top')}
 </div><section class="gband" style="--acc:${g.accent}"><canvas class="scene3d" data-lite="1" data-accent="${g.accent}" aria-hidden="true"></canvas><div class="shade" aria-hidden="true"></div>
-<div class="wrap"><p class="crumbs"><a href="${root}index.html">Home</a> › <a href="${root}index.html#games">Games</a> › ${esc(g.title)}</p>
+<div class="wrap"><p class="crumbs"><a href="${root || './'}">Home</a> › <a href="${root || './'}#games">Games</a> › ${esc(g.title)}</p>
 <div class="gh"><div><a class="genre" href="${genreUrl(g.genre, root)}" title="More ${esc(g.genre)} games">${esc(g.genre)}</a><h1>${esc(g.title)}</h1><p>${esc(g.short)}</p></div><div class="tags">${g.tags.map((t) => `<span class="tag">${esc(t)}</span>`).join('')}</div></div></div></section>
 <div class="wrap" style="--acc:${g.accent}">
 <div class="layout"><div>
@@ -200,7 +202,7 @@ ${adUnit('multiplex')}
 </div>
 <aside class="side" aria-label="More games"><div class="sticky">
 <h2 style="font-size:1.1rem;margin:0">More games</h2>
-${others.map((o) => `<a class="mini" href="${root}games/${o.slug}/index.html" style="--acc:${o.accent}">${o.thumb ? `<img src="${root}assets/img/${o.thumb}" alt="" width="1280" height="720" loading="lazy">` : `<span class="mart" aria-hidden="true">${o.icon || '🎮'}</span>`}<span><b>${esc(o.title)}</b><small>${esc(o.genre)}</small></span></a>`).join('\n')}
+${others.map((o) => `<a class="mini" href="${root}games/${o.slug}/" style="--acc:${o.accent}">${o.thumb ? `<img src="${root}assets/img/${o.thumb}" alt="" width="1280" height="720" loading="lazy">` : `<span class="mart" aria-hidden="true">${o.icon || '🎮'}</span>`}<span><b>${esc(o.title)}</b><small>${esc(o.genre)}</small></span></a>`).join('\n')}
 ${others.length ? '' : '<p class="pill">More games coming soon</p>'}
 </div></aside>
 </div></div>`;
@@ -216,7 +218,7 @@ const updated = '21 December 2026';
 out['about.html'] = page({ root: '', path: 'about.html', title: `About – ${site.name}${brand}`, desc: `About ${site.name} and its creator ${site.owner}.`, current: 'about', body: doc('About', `
 <p>${esc(site.name)} is a home for free browser games made by <b>${esc(site.owner)}</b>, a self-taught game and web developer from ${esc(site.country)}.</p>
 <p>The idea is simple: games you can open in a browser and play with your friends straight away. No downloads, no installs and no accounts needed to start. Multiplayer games use room codes, so you can play with friends on any phone or computer.</p>
-<h2>The games</h2><ul>${games.map((g) => `<li><a href="games/${g.slug}/index.html">${esc(g.title)}</a>: ${esc(g.short)}</li>`).join('')}</ul>
+<h2>The games</h2><ul>${games.map((g) => `<li><a href="games/${g.slug}/">${esc(g.title)}</a>: ${esc(g.short)}</li>`).join('')}</ul>
 <p>New games are added as they are made. Have an idea for a game, or found a bug? <a href="contact.html">Get in touch</a>.</p>
 <h2>How the site is funded</h2><p>The games are free to play. The site may show ads to cover server costs and support new games. Ads are kept outside the game area so they do not get in the way of playing.</p>`) });
 out['contact.html'] = page({ root: '', path: 'contact.html', title: `Contact – ${site.name}${brand}`, desc: `Contact ${site.name}.`, current: 'contact', body: doc('Contact', `
@@ -247,10 +249,10 @@ out['terms.html'] = page({ root: '', path: 'terms.html', title: `Terms of Use �
 <h2>Fair play</h2><p>Do not cheat, attack the servers, or use offensive nicknames. Players who break these rules may be removed from games.</p>
 <h2>Content</h2><p>The games, artwork and text on this Site belong to ${esc(site.owner)} unless stated otherwise. Do not copy or re-upload the games elsewhere without permission.</p>
 <h2>Contact</h2><p><a href="mailto:${esc(site.email)}">${esc(site.email)}</a></p>`) });
-out['404.html'] = page({ root: (site.url.match(/github\.io\/([^/]+)\//) ? '/' + site.url.match(/github\.io\/([^/]+)\//)[1] + '/' : '/'), path: '404.html', title: `Page not found – ${site.name}${brand}`, desc: 'Page not found.', body: doc('Page not found', `<p>That page does not exist. <a href="${base}">Go to all games</a>.</p>`, false) });
+out['404.html'] = page({ root: new URL(base).pathname, path: '404.html', title: `Page not found – ${site.name}${brand}`, desc: 'Page not found.', body: doc('Page not found', `<p>That page does not exist. <a href="${base}">Go to all games</a>.</p>`, false) });
 
 // ---------- guides ----------
-out['guides/index.html'] = page({ root: '../', path: 'guides/index.html', title: `Game guides and tips – ${site.name}${brand}`, desc: `Guides, tips and how-tos for ${games.map((g) => g.title).join(' and ')}.`, current: 'guides', scene: false,
+out['guides/index.html'] = page({ root: '../', path: 'guides/', title: `Game guides and tips – ${site.name}${brand}`, desc: `Guides, tips and how-tos for ${games.map((g) => g.title).join(' and ')}.`, current: 'guides', scene: false,
   body: `<section class="doc wrap" style="max-width:1100px"><h1>Guides and tips</h1><p style="color:var(--mut);max-width:640px">Learn the controls, scoring and strategies for every game on ${esc(site.name)}, and how to set up a game night with friends.</p><div class="glist" style="margin-top:26px">${guides.map((d) => guideCard(d, '../')).join('')}</div></section>` });
 for (const d of guides) {
   const g = gameOf(d), root = '../', half = Math.ceil(d.body.length / 2);
@@ -258,13 +260,13 @@ for (const d of guides) {
   out[`guides/${d.slug}.html`] = page({ root, path: `guides/${d.slug}.html`, title: `${d.title} – ${site.name}${brand}`, desc: d.desc, image: g?.og, current: 'guides',
     jsonld: { '@context': 'https://schema.org', '@type': 'Article', headline: d.title, description: d.desc, datePublished: d.date, dateModified: d.date, author: { '@type': 'Person', name: site.owner }, publisher: { '@type': 'Organization', name: site.name }, image: g ? base + 'assets/img/' + g.og : undefined, mainEntityOfPage: base + `guides/${d.slug}.html` },
     body: `<article class="doc wrap" style="--acc:${g?.accent || 'var(--b)'}">
-<p class="crumbs"><a href="${root}index.html">Home</a> › <a href="${root}guides/index.html">Guides</a></p>
+<p class="crumbs"><a href="${root || './'}">Home</a> › <a href="${root}guides/">Guides</a></p>
 <span class="genre">${esc(g?.title || 'Guide')}</span><h1>${esc(d.title)}</h1>
 <p class="upd">By ${esc(site.owner)} · ${fmtDate(d.date)} · ${d.read} min read</p>
 ${d.body.slice(0, half).map(block).join('')}
 ${adUnit('article')}
 ${d.body.slice(half).map(block).join('')}
-${g ? `<div class="cta-box"><div><b>Ready to play ${esc(g.title)}?</b><br><span>${esc(g.short)}</span></div><a class="btn" href="${root}games/${g.slug}/index.html">▶ Play ${esc(g.title)}</a></div>` : ''}
+${g ? `<div class="cta-box"><div><b>Ready to play ${esc(g.title)}?</b><br><span>${esc(g.short)}</span></div><a class="btn" href="${root}games/${g.slug}/">▶ Play ${esc(g.title)}</a></div>` : ''}
 ${others.length ? `<h2>More guides</h2><ul>${others.map((o) => `<li><a href="${o.slug}.html">${esc(o.title)}</a></li>`).join('')}</ul>` : ''}
 ${adUnit('multiplex')}
 </article>` });
@@ -288,13 +290,25 @@ out['faq.html'] = page({ root: '', path: 'faq.html', title: `FAQ – ${site.name
 
 // ---------- extras ----------
 out['ads.txt'] = client ? `google.com, ${client.replace(/^ca-/, '')}, DIRECT, f08c47fec0942fa0\n` : '# Add your AdSense line here once approved, e.g.\n# google.com, pub-0000000000000000, DIRECT, f08c47fec0942fa0\n';
-out['robots.txt'] = `User-agent: *\nAllow: /\nSitemap: ${base}sitemap.xml\n`;
-const urls = ['', ...games.map((g) => `games/${g.slug}/`), 'guides/index.html', ...guides.map((d) => `guides/${d.slug}.html`), 'faq.html', 'about.html', 'contact.html', 'privacy.html', 'terms.html'];
+out['robots.txt'] = `User-agent: *\nAllow: /\nSitemap: ${new URL(base).origin}/sitemap.xml\n`;
+const urls = ['', ...games.map((g) => `games/${g.slug}/`), 'guides/', ...guides.map((d) => `guides/${d.slug}.html`), 'faq.html', 'about.html', 'contact.html', 'privacy.html', 'terms.html'];
 out['sitemap.xml'] = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${base}${u}</loc></url>`).join('\n')}\n</urlset>\n`;
 out['.nojekyll'] = '';
 out['favicon.svg'] = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffcc4d"/><stop offset="1" stop-color="#ff5fa2"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="url(#g)"/><path d="M25 18l22 14-22 14z" fill="#1a0f2e"/></svg>\n`;
 
-if (existsSync('games')) rmSync('games', { recursive: true });
-if (existsSync('guides')) rmSync('guides', { recursive: true });
-for (const [p, c] of Object.entries(out)) { const d = p.split('/').slice(0, -1).join('/'); if (d) mkdirSync(d, { recursive: true }); writeFileSync(p, c); }
+// Files that must stay at the top of the domain.
+const TOP = ['ads.txt', 'robots.txt', 'sitemap.xml', '.nojekyll', 'favicon.svg', '404.html'];
+for (const d of ['games', 'guides']) { if (existsSync(OUT + d)) rmSync(OUT + d, { recursive: true }); if (existsSync(d)) rmSync(d, { recursive: true }); }
+const write = (p, c) => { const d = p.split('/').slice(0, -1).join('/'); if (d) mkdirSync(d, { recursive: true }); writeFileSync(p, c); };
+for (const [p, c] of Object.entries(out)) write(TOP.includes(p) ? p : OUT + p, c);
+if (OUT) write(OUT + 'favicon.svg', out['favicon.svg']);
+
+// Redirects from the old top-level addresses (chris2pr.com/, /games/x/, /about.html ...) to the new folder.
+const stub = (to) => `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>${esc(site.name)}</title><link rel="canonical" href="${esc(to)}"><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0;url=${esc(to)}"><script>location.replace(${JSON.stringify(to)}+location.search+location.hash)</script></head><body><p><a href="${esc(to)}">${esc(site.name)}</a></p></body></html>\n`;
+if (OUT) {
+  const oldPaths = { 'index.html': '', 'about.html': 'about.html', 'contact.html': 'contact.html', 'faq.html': 'faq.html', 'privacy.html': 'privacy.html', 'terms.html': 'terms.html', 'guides/index.html': 'guides/' };
+  for (const g of games) oldPaths[`games/${g.slug}/index.html`] = `games/${g.slug}/`;
+  for (const d of guides) oldPaths[`guides/${d.slug}.html`] = `guides/${d.slug}.html`;
+  for (const [from, to] of Object.entries(oldPaths)) write(from, stub(base + to));
+}
 console.log('Built', Object.keys(out).length, 'files for', games.length, 'games.');

@@ -8,7 +8,7 @@
 <meta name="description" content="Play chess free in your browser: bots from 100 to 3000 Elo, online games with friends by room code, quick match with random players, or two players on one screen.">
 <meta name="theme-color" content="#21140c">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="canonical" href="https://chris2pr.com/games/chess/">
+<link rel="canonical" href="https://chris2pr.com/fun-games-with-friends/games/chess/">
 <style>
 @font-face{font-family:Cinzel;font-weight:700;font-display:swap;src:url(fonts/cinzel-700.woff2) format("woff2")}
 @font-face{font-family:Inter;font-weight:400;font-display:swap;src:url(fonts/inter-400.woff2) format("woff2")}
@@ -538,7 +538,7 @@ $('pgn').addEventListener('click', e => {
   const res = r ? (r.w === 'w' ? '1-0' : r.w === 'b' ? '0-1' : '1/2-1/2') : '*';
   let t = ''; game.moves.forEach((m, k) => { t += (k % 2 ? '' : (k / 2 + 1) + '. ') + m.san + ' '; });
   const tag = (k, v) => `[${k} "${String(v).replace(/["\\]/g, '')}"]\n`;
-  copy(tag('Event', 'Fun Games With Friends') + tag('Site', 'https://chris2pr.com/games/chess/') + tag('Date', `${d.getFullYear()}.${z(d.getMonth() + 1)}.${z(d.getDate())}`) + tag('White', nameOf('w')) + tag('Black', nameOf('b')) + tag('Result', res) + '\n' + t + res + '\n', e.currentTarget, 'Copy PGN');
+  copy(tag('Event', 'Fun Games With Friends') + tag('Site', 'https://chris2pr.com/fun-games-with-friends/games/chess/') + tag('Date', `${d.getFullYear()}.${z(d.getMonth() + 1)}.${z(d.getDate())}`) + tag('White', nameOf('w')) + tag('Black', nameOf('b')) + tag('Result', res) + '\n' + t + res + '\n', e.currentTarget, 'Copy PGN');
 });
 
 // in-game actions
