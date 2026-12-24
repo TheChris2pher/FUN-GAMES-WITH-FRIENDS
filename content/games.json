@@ -416,5 +416,83 @@
     "added": "2026-12-24",
     "icon": "♟️",
     "thumb": "chess-thumb.webp"
+  },
+  {
+    "slug": "doodlemat",
+    "title": "DOODLEMAT",
+    "genre": "Drawing and guessing",
+    "tags": [
+      "Multiplayer",
+      "Drawing",
+      "Party",
+      "Word game"
+    ],
+    "accent": "#ffc531",
+    "short": "One player draws a word and everyone else races to guess it. Make a room for up to 20 friends, or pass one phone around.",
+    "description": [
+      "Doodlemat is a drawing and guessing party game. When it is your turn, you pick a word and draw it. Everyone else types guesses, and the faster you get it, the more points you earn. The drawer scores too when people guess the drawing.",
+      "To play online, create a room and send the six-character code or the invite link. Friends join from their own phone or computer. The host sets the draw time, rounds, word choices, hints and language, and can add custom words that only the host can see.",
+      "In the same place? Choose Play on one screen. Pass the device to the drawer, shout your guesses, and tap whoever got it right. No connection is needed once the page is open."
+    ],
+    "features": [
+      "Online rooms for 2 to 20 players with a share code and invite link",
+      "One-screen mode for parties and family",
+      "Over 1,000 words in English and Korean, plus your own custom words",
+      "Three modes: Normal, Hidden and Combination",
+      "24 colors, five brush sizes, fill, eraser and undo",
+      "Build your own avatar"
+    ],
+    "controls": [
+      [
+        "Draw",
+        "Drag with a mouse, pen or finger"
+      ],
+      [
+        "Brush, eraser, fill",
+        "B, E, F or tap the tool"
+      ],
+      [
+        "Undo, clear",
+        "U, C or tap the tool"
+      ],
+      [
+        "Brush size",
+        "1 to 5 or tap a dot"
+      ],
+      [
+        "Guess",
+        "Type in the chat box and press Enter"
+      ],
+      [
+        "Play with friends",
+        "Create room, then send the code or link"
+      ]
+    ],
+    "tips": [
+      "Guess early and often. Wrong guesses cost nothing, and you are told when one is close.",
+      "When you draw, start with the big shape and add the detail that gives it away.",
+      "Use fill for large areas so you have more time for the important parts."
+    ],
+    "playUrl": "https://chris2pr.com/play/doodlemat/",
+    "orientation": "any",
+    "cover": "doodlemat-cover.webp",
+    "og": "doodlemat-og.jpg",
+    "screenshots": [
+      [
+        "doodlemat-guess.webp",
+        "Guessing a friend's drawing before the ruler runs out"
+      ],
+      [
+        "doodlemat-draw.webp",
+        "Your turn to draw"
+      ],
+      [
+        "doodlemat-room.webp",
+        "Set up a room and share the code"
+      ]
+    ],
+    "added": "2026-12-24",
+    "icon": "✏️",
+    "thumb": "doodlemat-thumb.webp"
   }
 ]
