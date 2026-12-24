@@ -590,16 +590,17 @@
     "description": [
       "Heist Crew 3D is a co-op stealth game seen through a third-person camera you can turn. Your crew has four roles: the Hacker shuts off lasers and cameras at a terminal, the Safecracker opens locked doors and vaults, the Lookout throws noisemakers to lure guards away, and the Runner is fastest and carries two bags of loot.",
       "There are four jobs that get harder and pay more: the Night Museum (Easy), the City Bank (Medium, double pay), the Royal Casino (Hard, 3.5 times) and the Crown Tower (Expert, 6 times). Each map has its own layout, guards, cameras, lasers and loot, and harder jobs have more guards, sharper eyes, shorter hacks and police who arrive faster.",
-      "Guards see in a cone of light. Stay out of it too long and the suspicion bar fills; fill it, trip a laser or get caught on camera and the alarm goes off, with the police on their way. Grab the main prize from the vault, bank it at the van and get the whole crew to the van to escape. Pull it off without a single alarm for a ghost bonus."
+      "Guards see in a cone of light. Stay out of it too long and the suspicion bar fills; fill it, trip a laser or get caught on camera and the alarm goes off, with the police on their way. A minimap, a glowing marker and a short how-to card show what to do next. Grab the main prize from the vault, bank it at the van, then everyone climbs into the van and you drive off through the garage. Pull it off without a single alarm for a ghost bonus."
     ],
     "features": [
       "Online crews of 1 to 4 players with a 4-letter code and invite link",
       "Four roles that need each other: Hacker, Safecracker, Lookout and Runner",
       "Four maps from Easy to Expert, with bigger rewards on harder jobs",
+      "Minimap, a glowing goal marker and a how-to card so you always know the next step",
       "Solo play: switch to any crew member with 1 to 4 or a tap",
-      "Guards with vision cones, sweeping cameras, laser grids and an alarm countdown",
-      "Third-person 3D camera you can turn, on keyboard and mouse, touch or a game controller",
-      "Pause menu with resume, restart, back to planning and quit"
+      "Free caught teammates, then climb into the van and drive away together",
+      "Pause menu with resume, restart, back to planning and quit",
+      "Third-person 3D camera you can turn, on keyboard and mouse, touch or a game controller"
     ],
     "controls": [
       [
@@ -612,7 +613,7 @@
       ],
       [
         "Interact (hold)",
-        "E, the E button, or A"
+        "E, the E button, or A: open doors, hack, grab loot, free teammates, get in the van"
       ],
       [
         "Role ability",
@@ -632,9 +633,9 @@
       ]
     ],
     "tips": [
-      "Watch the yellow cones on the floor. A guard only sees what is inside the cone, and walls block it.",
+      "Follow the glowing marker and the arrow at the edge of the screen. Its colour shows which role the next step needs.",
       "Hack the terminal only when your crew is ready to move. Lasers and cameras switch back on when the timer runs out, and standing in a laser then sets off the alarm.",
-      "Playing solo? Park crew members out of sight before you switch to someone else, because guards can spot them too."
+      "If a guard catches someone, they freeze in a blue ring. Stand next to them and hold E to free them before you escape."
     ],
     "playUrl": "https://chris2pr.com/play/heist-crew/",
     "orientation": "landscape",
