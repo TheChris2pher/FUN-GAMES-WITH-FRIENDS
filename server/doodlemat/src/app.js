@@ -524,8 +524,8 @@ function endLocalTurn(winner) {
   const { word, total } = S.state, d = drawerNow(), gain = new Map();
   if (winner) {
     const pts = Math.max(50, Math.round(500 * Math.max(0, deadline - performance.now()) / total));
-    gain.set(winner, pts); gain.set(d, Math.round(pts / 2));
-    for (const [p, n] of gain) p.score += n;
+    gain.set(winner, pts);
+    winner.score += pts;
   }
   const points = S.players.map(p => ({ id: p.id, gain: gain.get(p) || 0 })).sort((a, b) => b.gain - a.gain);
   localPhase({ phase: 'turnEnd', drawerId: d.id, result: { word, reason: winner ? `${winner.name} guessed it!` : "Time's up!", points } });
@@ -540,7 +540,7 @@ function renderLocalPanel() {
   const box = $('localPanel'), st = S.state;
   if (st.phase === 'drawing') box.replaceChildren(el('h2', { textContent: 'Who guessed it?' }), el('p', { textContent: 'Shout your guesses. Tap the first player to get it right.' }),
     ...S.players.filter(p => p.id !== st.drawerId).map(p => el('button', { type: 'button', className: 'btn', textContent: p.name, onclick: () => endLocalTurn(p) })));
-  else box.replaceChildren(el('h2', { textContent: 'How it works' }), el('p', { textContent: 'One player picks a word in secret and draws it here. Everyone else shouts guesses. Faster answers score more, and the drawer earns half.' }));
+  else box.replaceChildren(el('h2', { textContent: 'How it works' }), el('p', { textContent: 'One player picks a word in secret and draws it here. Everyone else shouts guesses. Only the player who guesses it scores, and faster answers score more.' }));
 }
 // The word stays covered because everyone can see this screen. The drawer holds it down to look again.
 function renderPeek(show) {

@@ -430,7 +430,7 @@
     "accent": "#ffc531",
     "short": "One player draws a word and everyone else races to guess it. Make a room for up to 20 friends, or pass one phone around.",
     "description": [
-      "Doodlemat is a drawing and guessing party game. When it is your turn, you pick a word and draw it. Everyone else types guesses, and the faster you get it, the more points you earn. The drawer scores too when people guess the drawing.",
+      "Doodlemat is a drawing and guessing party game. When it is your turn, you pick a word and draw it. Everyone else types guesses, and the faster you get it, the more points you earn. Only players who guess the word score.",
       "To play online, create a room and send the six-character code or the invite link. Friends join from their own phone or computer. The host sets the draw time, rounds, word choices, hints and language, and can add custom words that only the host can see.",
       "In the same place? Choose Play on one screen. Pass the device to the drawer, shout your guesses, and tap whoever got it right. No connection is needed once the page is open."
     ],

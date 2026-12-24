@@ -60,12 +60,12 @@ test('a full game: everyone draws once per round, then a podium, then the lobby'
   assert.ok(sent.some(m => m.event === 'phase' && m.data.phase === 'gameOver' && m.data.result.ranking.length === 3));
 });
 
-test('faster guesses earn more, and the drawer earns the average', () => {
+test('faster guesses earn more, and the drawer earns nothing', () => {
   const { room, ps } = setup(3);
   room.start(ps[0].id); toDrawing(room);
   wait(6_000); room.chat(ps[1].id, room.word);
   wait(24_000); room.chat(ps[2].id, room.word);
-  assert.deepEqual(ps.map(p => p.score), [350, 450, 250]);
+  assert.deepEqual(ps.map(p => p.score), [0, 450, 250]);
 });
 
 test('the word never reaches someone who has not guessed it', () => {

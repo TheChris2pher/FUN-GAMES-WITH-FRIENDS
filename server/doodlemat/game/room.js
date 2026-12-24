@@ -313,10 +313,7 @@ class Room {
   }
 
   endTurn(reason) {
-    const guessers = [...this.players.values()].filter(p => p.id !== this.drawerId);
-    const earned = guessers.reduce((sum, p) => sum + (this.turnPoints.get(p.id) || 0), 0);
-    // The drawer earns the average of what the guessers earned, so clear drawings pay off.
-    if (this.players.has(this.drawerId) && guessers.length) this.turnPoints.set(this.drawerId, Math.round(earned / guessers.length));
+    // Only players who guessed the word earn points; the drawer gets none.
     const points = [];
     for (const p of this.players.values()) {
       const gain = this.turnPoints.get(p.id) || 0;
