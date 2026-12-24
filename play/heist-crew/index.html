@@ -451,19 +451,20 @@ function hostTick(dt,demo){
   if(W.ph==='heist')own.forEach((o,k)=>{if(!o)return;const p=list.find(q=>q.peer===o),me=p&&p.pr.me;
    if(Array.isArray(me)&&me[0]===k&&!W.m[k].k&&!W.m[k].in){W.m[k].x=clamp(num(me[1]),1,WD-1);W.m[k].z=clamp(num(me[2]),1,H-1);W.m[k].a=num(me[3])}})}
  if(W.ph==='escape'){W.et+=dt;if(W.et>=5.6)W.ph='win';return}
+ if(W.al<=0&&W.g.some(g=>g.st===2))W.g.forEach(g=>{if(g.st===2)g.st=0});
  if(W.ph!=='heist')return;
  W.t+=dt;if(demo){W.g.forEach((g,i)=>patrol(g,i,LEVEL.gs,dt));return}
- W.se=Math.max(0,W.se-dt);W.ncd=Math.max(0,W.ncd-dt);if(W.nz){W.nz.t-=dt;if(W.nz.t<=0)W.nz=null}
+ W.grace=Math.max(0,(W.grace||0)-dt);W.se=Math.max(0,W.se-dt);W.ncd=Math.max(0,W.ncd-dt);if(W.nz){W.nz.t-=dt;if(W.nz.t<=0)W.nz=null}
  let seenAny=false;
  W.g.forEach((g,i)=>{const P=PATROLS[i];
-  let sm=null,sd=99;W.m.forEach(m=>{if(m.k||m.in||W.t<4)return;if(canSee(g.x,g.z,g.a,LEVEL.vr,LEVEL.fov,m.x,m.z)){const d=dist(g,m);if(d<sd){sd=d;sm=m}}});
+  let sm=null,sd=99;W.m.forEach(m=>{if(m.k||m.in||W.t<4||W.grace>0)return;if(canSee(g.x,g.z,g.a,LEVEL.vr,LEVEL.fov,m.x,m.z)){const d=dist(g,m);if(d<sd){sd=d;sm=m}}});
   if(W.al>0){g.st=2;g.rt-=dt;if(g.rt<=0){g.rt=.5;let tg=null,td=99;W.m.forEach((m,k)=>{if(!m.k&&!m.in&&W.own[k]){const d=dist(g,m);if(d<td){td=d;tg=m}}});g.route=tg?bfs(g.x,g.z,tg.x,tg.z):null;g.chase=!!tg}
-   if(g.chase)follow(g,LEVEL.cs,dt);else patrol(g,i,LEVEL.gs*1.3,dt);W.m.forEach((m,k)=>{if(!m.k&&!m.in&&dist(g,m)<.6){m.k=1;m.c.forEach(li=>W.lo[li]=0);m.c=[];ev(ROLES[k].n+' was caught! Free them with E')}});return}
+   if(g.chase)follow(g,LEVEL.cs,dt);else patrol(g,i,LEVEL.gs*1.3,dt);for(let k=0;k<4;k++){const m=W.m[k];if(!m.k&&!m.in&&dist(g,m)<.6){m.k=1;m.c.forEach(li=>W.lo[li]=0);m.c=[];calmDown();ev(ROLES[k].n+' was caught! The guards go back to their rounds. Sneak over and hold E to free them.');break}}return}
   if(sm){g.st=1;seenAny=true;g.a+=wrap(Math.atan2(sm.z-g.z,sm.x-g.x)-g.a)*Math.min(1,dt*6);W.sus+=dt*(1.5-sd/LEVEL.vr)*LEVEL.sr;return}
   g.st=0;
   if(g.mode===1){if(follow(g,LEVEL.gs*1.25,dt)){g.wait-=dt;g.a+=dt*1.6;if(g.wait<=0){g.mode=0;g.route=bfs(g.x,g.z,P[g.wi][0]+.5,P[g.wi][1]+.5)}}}
   else patrol(g,i,LEVEL.gs,dt)});
- if(W.se<=0&&W.al<=0)cams.forEach((c,i)=>{const a=c.base+Math.sin(W.t*.6+i)*1.1;W.m.forEach(m=>{if(!m.k&&!m.in&&W.t>=4&&canSee(c.x,c.z,a,5.5,.45,m.x,m.z)){seenAny=true;W.sus+=dt*LEVEL.sr}})});
+ if(W.se<=0&&W.al<=0)cams.forEach((c,i)=>{const a=c.base+Math.sin(W.t*.6+i)*1.1;W.m.forEach(m=>{if(!m.k&&!m.in&&W.t>=4&&!(W.grace>0)&&canSee(c.x,c.z,a,5.5,.45,m.x,m.z)){seenAny=true;W.sus+=dt*LEVEL.sr}})});
  if(!seenAny&&W.al<=0)W.sus=Math.max(0,W.sus-dt*.2);
  if(W.se<=0)W.m.forEach(m=>{if(!m.k&&!m.in&&tile(Math.floor(m.x),Math.floor(m.z))==='L')alarm('Laser tripped!')});
  if(W.sus>=1)alarm('You were spotted!');
@@ -471,6 +472,8 @@ function hostTick(dt,demo){
  if(W.al>0){W.al-=dt;if(W.al<=0)lose('The police arrived. Busted!')}
  const owned=W.own.map((o,k)=>o?k:-1).filter(k=>k>=0);
  if(owned.length&&owned.every(k=>W.m[k].k)&&!W.m.some((m,k)=>!W.own[k]&&!m.k))lose('The whole crew got caught.')}
+// After a catch the alarm ends and every guard walks back to its normal route.
+function calmDown(){W.al=0;W.sus=0;W.grace=3;W.g.forEach((g,i)=>{const P=PATROLS[i];g.chase=false;g.mode=0;g.st=0;g.rt=0;g.route=bfs(g.x,g.z,P[g.wi][0]+.5,P[g.wi][1]+.5)})}
 function becomeHost(){W.g.forEach(g=>{g.route=null;g.mode=0;g.rt=0});for(const k in seen)delete seen[k]}
 
 // ================= three.js =================
@@ -845,7 +848,7 @@ function renderScene(dt,now){const w=W||demoW||freshWorld('heist'),t=now/1000,le
  else arrow.style.display='none';
  const al=playing&&w.al>0;$('alarmfx').style.opacity=al?(.5+.5*Math.sin(t*8)):0;amb.color.setHex(al?0xc06070:LEVEL.th.amb);
  R.render(scene,cam)}
-if(/[?&]debug=1/.test(location.search))window.__hc={get W(){return W},L,van:()=>van,xi:()=>XI};
+if(/[?&]debug=1/.test(location.search))window.__hc={get W(){return W},L,van:()=>van,xi:()=>XI,alarm:w=>alarm(w)};
 requestAnimationFrame(frame);
 }
 </script>

@@ -635,7 +635,7 @@
     "tips": [
       "Follow the glowing marker and the arrow at the edge of the screen. Its colour shows which role the next step needs.",
       "Hack the terminal only when your crew is ready to move. Lasers and cameras switch back on when the timer runs out, and standing in a laser then sets off the alarm.",
-      "If a guard catches someone, they freeze in a blue ring. Stand next to them and hold E to free them before you escape."
+      "If a guard catches someone, the alarm stops and the guards go back to their rounds. The caught player freezes in a blue ring: sneak over and hold E next to them to free them."
     ],
     "playUrl": "https://chris2pr.com/play/heist-crew/",
     "orientation": "landscape",
