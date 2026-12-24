@@ -494,5 +494,84 @@
     "added": "2026-12-24",
     "icon": "✏️",
     "thumb": "doodlemat-thumb.webp"
+  },
+  {
+    "slug": "last-station",
+    "title": "LAST STATION",
+    "genre": "Social deduction",
+    "tags": [
+      "Multiplayer",
+      "3D",
+      "Mystery",
+      "Party",
+      "Co-op"
+    ],
+    "accent": "#ffc24a",
+    "short": "A runaway night train, a broken bridge ahead and a saboteur hiding among you. Do missions, vote out the traitor and stop the train with 2 to 10 friends.",
+    "description": [
+      "Last Station is a 3D mystery party game on a night train whose brakes have failed. Ten minutes from the station there is a broken bridge. Everyone runs through six carriages doing missions to slow the train down, but one or two players are secret saboteurs who want it to crash.",
+      "Saboteurs fake missions, knock passengers out, sneak through vents and cause chaos: lights-out tunnels, an overheating boiler, fires, locked doors and carriages that uncouple from the train. Report a knocked-out passenger or ring the emergency bell to call a meeting, talk it over in chat and vote someone off the train.",
+      "Missions need real teamwork. Some ask you to carry a fuel can or a first-aid kit from one carriage to another, and team missions need two players holding buttons in different carriages at the same time. When every mission is done, all surviving passengers must gather in the engine and pull the emergency brake together. With 2 or 3 players the game turns co-op: everyone is on one team against the clock and a string of disasters."
+    ],
+    "features": [
+      "Online rooms for 2 to 10 players with a 4-letter code and invite link",
+      "Saboteur mode for 4 or more, co-op mode for 2 or 3, or solo practice",
+      "26 missions and 14 kinds of mini-game, plus carry and two-person team missions",
+      "6 sabotages, meetings with chat and voting, and a final brake together",
+      "Make your own character: skin, hair, colours, hats and glasses",
+      "Plays with keyboard, touch (portrait or landscape) or a game controller"
+    ],
+    "controls": [
+      [
+        "Move",
+        "WASD or arrow keys, the on-screen stick, or the left stick"
+      ],
+      [
+        "Use, hold levers and buttons",
+        "E or Space, the Use button, or A"
+      ],
+      [
+        "Report a knocked-out passenger",
+        "R, the Report button, or X"
+      ],
+      [
+        "Knock out (saboteur)",
+        "Q, the Out button, or Y"
+      ],
+      [
+        "Sabotage and vents (saboteur)",
+        "F and V, or RB and LB"
+      ],
+      [
+        "Play with friends",
+        "Create room, then send the code or invite link"
+      ]
+    ],
+    "tips": [
+      "Remember who you saw in each carriage. In a meeting, the train map at the top helps you explain where you were.",
+      "Team missions and two-person sabotages are where saboteurs strike. Go in pairs you trust.",
+      "Saboteurs: start a fire at one end of the train and wait at the other. Nobody can be in two places at once."
+    ],
+    "playUrl": "https://chris2pr.com/play/last-station/",
+    "orientation": "any",
+    "cover": "last-station-cover.webp",
+    "og": "last-station-og.jpg",
+    "screenshots": [
+      [
+        "last-station-play.webp",
+        "Passengers meet in the dining car before the first mission"
+      ],
+      [
+        "last-station-mission.webp",
+        "A mission: repeat the light pattern to arm the alarm"
+      ],
+      [
+        "last-station-meeting.webp",
+        "An emergency meeting: chat and vote out the saboteur"
+      ]
+    ],
+    "added": "2026-12-25",
+    "icon": "🚂",
+    "thumb": "last-station-thumb.webp"
   }
 ]

@@ -1,0 +1,17 @@
+{
+  "name": "fgwf-last-station",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Room server for Last Station, a 3D night-train mystery for 2 to 10 friends",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node test.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "ws": "^8.18.0"
+  }
+}

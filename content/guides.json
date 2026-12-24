@@ -141,5 +141,30 @@
       ["h2", "Play with friends"],
       ["p", "Everyone opens the game, enters a name and types the same room code, then presses Play with friends. Anyone in the room can pick the next map and press Start round once at least two players are in. No friends online yet? Use bot practice to learn the maps as the seeker."]
     ]
+  },
+  {
+    "slug": "last-station-tips",
+    "game": "last-station",
+    "title": "Last Station tips: stop the train and catch the saboteur",
+    "desc": "How missions, sabotages, meetings and the final brake work in Last Station, with tips for passengers and saboteurs.",
+    "date": "2026-12-25",
+    "read": 5,
+    "body": [
+      ["p", "Last Station is a mystery on a runaway night train. The brakes have failed, a broken bridge is ahead, and one or two of your friends are secretly saboteurs. This guide explains how a round works and how to win on either side."],
+      ["h2", "How a round works"],
+      ["p", "Everyone starts in the dining car. Each passenger gets eight missions spread over the six carriages, and the bar at the top shows how close the train is to the bridge. Every finished mission slows the train down. When all missions are done, every passenger who is still standing has to reach the engine and stay there for six seconds to pull the emergency brake. If the train reaches the bridge first, the saboteurs win."],
+      ["h2", "Kinds of missions"],
+      ["p", "Most missions are short mini-games: wires, codes, switches, memory cards, light patterns, gauges and timing. Carry missions make you pick something up in one carriage and deliver it to another, and you can be seen carrying it. Team missions need two players holding buttons in two different carriages at the same time, so you have to plan who goes where."],
+      ["h2", "Sabotages"],
+      ["p", "Saboteurs can turn the lights out, speed the train up, lock a door, overheat the boiler, start a fire or uncouple carriages. The boiler, fire and coupling are emergencies with a countdown. The boiler needs one person at the red valve, a fire needs both extinguishers in that carriage, and a breaking coupling needs two people holding the levers on both sides at once. If a coupling breaks, everyone in the carriages behind it is left behind."],
+      ["h2", "Meetings and voting"],
+      ["p", "Find a knocked-out passenger and press Report, or ring the emergency bell in the dining car, to call a meeting. Everyone can chat and vote. The player with the most votes is thrown off the train and the game shows whether they were a saboteur. A tie or a majority for Skip throws nobody off."],
+      ["h2", "Tips for passengers"],
+      ["p", "Watch where people go and whether their missions really finish. A saboteur's task list is fake, so somebody who stands at a console and walks away without the mission bar moving is suspicious. Stick together for team missions and emergencies, because that is when saboteurs strike."],
+      ["h2", "Tips for saboteurs"],
+      ["p", "Pretend to do missions near other people and keep moving. Use vents to get away after knocking someone out, and start an emergency at one end of the train when the passengers are at the other. During the final brake, everyone has to come to the engine, so that is your last chance to cause trouble."],
+      ["h2", "Playing with two or three friends"],
+      ["p", "With fewer than four players the game switches to co-op. There is no saboteur, but disasters come more and more often as the bridge gets closer. You can also practise alone to learn the carriages and mini-games."]
+    ]
   }
 ]

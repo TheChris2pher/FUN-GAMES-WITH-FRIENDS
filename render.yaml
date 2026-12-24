@@ -8,3 +8,12 @@ services:
     startCommand: npm start
     healthCheckPath: /healthz
     numInstances: 1
+  - type: web
+    name: fgwf-last-station
+    runtime: node
+    plan: free
+    rootDir: server/last-station
+    buildCommand: npm install --omit=dev
+    startCommand: npm start
+    healthCheckPath: /healthz
+    numInstances: 1

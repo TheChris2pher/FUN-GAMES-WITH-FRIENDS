@@ -1,0 +1,6 @@
+Last Station
+
+Game code, train, props and mini-games: original, made for Fun Games With Friends.
+People model and animations: Quaternius, Universal Animation Library, CC0 1.0 (public domain). https://quaternius.com
+3D engine: three.js r160, MIT licence (vendor/three/LICENSE).
+Font: Baloo 2 from Google Fonts, SIL Open Font License.

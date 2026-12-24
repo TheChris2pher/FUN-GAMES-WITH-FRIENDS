@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="description" content="Last Station: a free 3D multiplayer mystery on a runaway night train for 2 to 10 friends. Do missions, find the saboteur and stop the train before the broken bridge.">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Last Station</title>
+<meta name="claude:search" content="Last Station is a 3D multiplayer social deduction game set on a runaway night train, for 2 to 10 friends. Players pick their own human character, join with a room code, do missions in the train's carriages to stop it before the broken bridge, and vote out the hidden saboteur in meetings. It plays like a party mystery game, with a co-op mode for small groups.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0b1226;--ink:#fff6e8;--panel:rgba(14,20,40,.86);--line:rgba(255,236,200,.16);--gold:#ffc24a;--red:#ff5a4e;--teal:#3fd0c0;--muted:#b9b2a4}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font:16px/1.4 "Baloo 2",system-ui,sans-serif;-webkit-user-select:none;user-select:none;touch-action:none}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+input{font:inherit;font-size:16px;color:var(--ink);background:rgba(255,255,255,.08);border:2px solid var(--line);border-radius:12px;padding:8px 12px;-webkit-user-select:text;user-select:text}
+.hide{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="tags"></div>
+
+<style>
+#boot{position:fixed;inset:0;display:grid;place-items:center;background:radial-gradient(circle at 50% 40%,#1b2a55,#070b18);z-index:50;text-align:center}
+#boot h1{font-size:52px;line-height:1.05;margin:0;color:var(--gold)}
+#boot p{color:var(--muted);margin:6px 0 0}
+</style>
+<div id="boot"><div><h1>Last Station</h1><p id="bootMsg">Getting the train ready…</p></div></div>
+
+<style>
+#menu{position:fixed;inset:0;display:flex;align-items:stretch;pointer-events:none;z-index:10}
+#menu .side{pointer-events:auto;width:min(440px,100%);background:linear-gradient(180deg,rgba(11,18,38,.95),rgba(11,18,38,.82));border-right:2px solid var(--line);padding:22px 22px 18px;overflow:auto;display:flex;flex-direction:column;gap:14px}
+#menu h1{font-size:46px;line-height:1;margin:0;color:var(--gold);letter-spacing:.5px}
+#menu .sub{color:var(--muted);margin:-6px 0 0}
+.lbl{font-weight:700;font-size:14px;color:var(--muted);margin-bottom:4px}
+.opt{display:grid;grid-template-columns:110px 44px minmax(0,1fr) 44px;align-items:center;gap:6px}
+.opt b{font-weight:600;font-size:15px;color:var(--muted)}
+.opt span{text-align:center;font-weight:700;background:rgba(255,255,255,.06);border-radius:10px;padding:8px 4px;display:flex;align-items:center;justify-content:center;gap:8px}
+.opt span i{display:inline-block;width:16px;height:16px;border-radius:50%;border:2px solid rgba(255,255,255,.4)}
+.arrow{height:40px;border-radius:10px;background:rgba(255,255,255,.1);font-size:20px;font-weight:800}
+.arrow:hover{background:rgba(255,255,255,.2)}
+.big{display:block;width:100%;padding:12px 16px;border-radius:14px;font-weight:800;font-size:19px;background:var(--gold);color:#2a1a00;box-shadow:0 4px 0 #b07d10}
+.big:active{transform:translateY(2px);box-shadow:0 2px 0 #b07d10}
+.big.alt{background:#2a3b6b;color:var(--ink);box-shadow:0 4px 0 #17224a}
+.big.red{background:var(--red);color:#fff;box-shadow:0 4px 0 #a8271e}
+.big:disabled{opacity:.45;cursor:not-allowed}
+.row{display:flex;gap:8px}
+.row>*{flex:1}
+.note{font-size:14px;color:var(--muted)}
+#menu .preview{flex:1}
+@media(max-height:500px){#menu .side{padding:12px 16px;gap:8px}#menu h1{font-size:30px}.opt{grid-template-columns:96px 40px minmax(0,1fr) 40px}.arrow{height:34px}.opt span{padding:5px 4px}.big{padding:9px 12px;font-size:16px}}
+@media(max-width:760px){#menu{flex-direction:column-reverse}#menu .side{width:100%;max-height:62vh;border-right:0;border-top:2px solid var(--line);padding:14px}#menu h1{font-size:34px}#menu .preview{min-height:38vh}}
+</style>
+<div id="menu" class="hide">
+  <div class="side">
+    <div><h1>Last Station</h1><p class="sub">A night train. The brakes have failed. Who did it?</p></div>
+    <div><div class="lbl">Your name</div><input id="nameIn" maxlength="14" placeholder="Type your name" autocomplete="off"></div>
+    <div><div class="lbl">Make your character</div><div id="opts" style="display:grid;gap:6px"></div></div>
+    <div class="row"><button class="big alt" id="randBtn" style="font-size:16px">Random</button></div>
+    <div style="display:grid;gap:10px">
+      <button class="big" id="createBtn">Create room</button>
+      <div class="row"><input id="codeIn" maxlength="4" placeholder="CODE" style="text-transform:uppercase;text-align:center;font-weight:800;letter-spacing:4px"><button class="big alt" id="joinBtn" style="flex:0 0 120px">Join</button></div>
+      <button class="big alt" id="soloBtn">Practise solo (co-op)</button>
+      <p class="note" id="netNote">Checking multiplayer…</p>
+      <p class="note" style="font-size:13px;opacity:.75">Controls: WASD or arrows to move, E to use. A game controller works too. People model and animations: Quaternius, free CC0 licence.</p>
+    </div>
+  </div>
+  <div class="preview"></div>
+</div>
+
+<style>
+.hud{position:fixed;z-index:5;pointer-events:none}
+.hud>*{pointer-events:auto}
+#topbar{top:10px;left:50%;transform:translateX(-50%);width:min(620px,calc(100% - 20px));display:grid;gap:6px}
+#prog{background:var(--panel);border:2px solid var(--line);border-radius:14px;padding:6px 12px}
+#prog .t{display:flex;justify-content:space-between;font-size:13px;font-weight:700;color:var(--muted)}
+#prog .bar{position:relative;height:12px;border-radius:8px;background:rgba(255,255,255,.1);margin-top:3px;overflow:visible}
+#prog .fill{position:absolute;inset:0 auto 0 0;border-radius:8px;background:linear-gradient(90deg,#ffb347,#ff5a4e);transition:width .25s linear}
+#prog .tk{position:absolute;inset:0 auto 0 0;border-radius:8px;background:var(--teal);height:4px;top:auto;bottom:-6px;transition:width .3s}
+#trainmap{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:3px}
+#trainmap div{position:relative;height:30px;border-radius:7px;background:var(--panel);border:2px solid var(--line);font-size:11px;font-weight:700;color:var(--muted);display:grid;place-items:center;overflow:hidden}
+#trainmap div.gone{opacity:.15}
+#trainmap div.alarm{border-color:var(--red);color:#fff;background:rgba(160,30,20,.8)}
+#trainmap i{position:absolute;width:8px;height:8px;border-radius:50%;top:3px}
+#trainmap i.me{background:#fff;box-shadow:0 0 6px #fff;top:auto;bottom:3px;width:10px;height:10px}
+#trainmap i.tk{background:var(--gold)}
+#tasks{top:10px;left:10px;width:230px;background:var(--panel);border:2px solid var(--line);border-radius:14px;padding:8px 12px;font-size:14px}
+#tasks h3{margin:0 0 4px;font-size:15px;display:flex;justify-content:space-between;cursor:pointer}
+#tasks li{list-style:none;padding:2px 0;color:var(--ink)}
+#tasks li.done{color:#7ee08a;text-decoration:line-through;opacity:.8}
+#tasks li.fake{color:#ff9d93}
+#tasks ul{margin:0;padding:0;max-height:46vh;overflow:auto}
+#tasks.min ul{display:none}
+#corner{top:10px;right:10px;display:flex;gap:6px;align-items:center}
+.chip{background:var(--panel);border:2px solid var(--line);border-radius:12px;padding:5px 10px;font-weight:800;font-size:14px}
+.chip.btn{min-width:44px;min-height:40px}
+#alert{top:96px;left:50%;transform:translateX(-50%);background:rgba(170,25,20,.92);border:2px solid #ff8a80;border-radius:14px;padding:8px 18px;font-weight:800;font-size:18px;text-align:center;animation:pulse 1s infinite;max-width:calc(100% - 20px)}
+#alert small{display:block;font-weight:600;font-size:14px;opacity:.9}
+@keyframes pulse{50%{box-shadow:0 0 0 8px rgba(255,90,78,.25)}}
+#actions{right:14px;bottom:14px;display:grid;grid-template-columns:repeat(2,auto);gap:10px;justify-items:end}
+.act{width:84px;height:84px;border-radius:50%;font-weight:800;font-size:15px;line-height:1.05;background:rgba(20,28,56,.85);border:3px solid var(--line);color:#fff;display:grid;place-items:center;text-align:center;opacity:.35;transition:opacity .15s,transform .1s}
+.act.on{opacity:1;border-color:var(--gold);box-shadow:0 0 18px rgba(255,194,74,.45)}
+.act.kill.on{border-color:var(--red);box-shadow:0 0 18px rgba(255,90,78,.5);background:rgba(110,20,20,.9)}
+.act:active{transform:scale(.94)}
+.act small{display:block;font-size:11px;opacity:.7}
+#joy{left:18px;bottom:18px;width:140px;height:140px;border-radius:50%;background:rgba(255,255,255,.06);border:2px solid var(--line);touch-action:none}
+#joy i{position:absolute;left:50%;top:50%;width:60px;height:60px;margin:-30px;border-radius:50%;background:rgba(255,255,255,.25)}
+#prompt{bottom:110px;left:50%;transform:translateX(-50%);background:var(--panel);border:2px solid var(--gold);border-radius:12px;padding:6px 14px;font-weight:700}
+#sabMenu{right:14px;bottom:210px;background:var(--panel);border:2px solid var(--red);border-radius:14px;padding:10px;display:grid;gap:6px;width:230px}
+#sabMenu button{text-align:left;padding:8px 10px;border-radius:10px;background:rgba(255,90,78,.15);font-weight:700}
+#sabMenu button:hover{background:rgba(255,90,78,.35)}
+#sabMenu button:disabled{opacity:.4}
+@media(max-width:700px){#tasks{width:170px;font-size:12px;top:auto;bottom:170px}#topbar{top:58px}.act{width:70px;height:70px;font-size:13px}}
+@media(max-height:500px) and (min-width:600px){#topbar{width:min(460px,calc(100% - 420px));top:6px;gap:3px}#prog{padding:3px 10px}#trainmap div{height:22px;font-size:10px}#tasks{top:6px;left:6px;width:200px;font-size:12px;padding:5px 10px}#corner{top:6px;right:6px}.chip{padding:3px 8px;font-size:13px}.chip.btn{min-height:34px}#actions{right:10px;bottom:10px;gap:6px}.act{width:64px;height:64px;font-size:12px}#joy{left:12px;bottom:12px;width:120px;height:120px}#alert{top:62px;font-size:15px;padding:5px 12px}#prompt{bottom:12px}#sabMenu{bottom:150px}}
+</style>
+<div id="hud" class="hide">
+  <div class="hud" id="topbar"><div id="prog"><div class="t"><span id="progL">Train</span><span id="progR">Broken bridge</span></div><div class="bar"><div class="fill" id="progFill" style="width:0"></div><div class="tk" id="tkFill" style="width:0"></div></div></div><div id="trainmap"></div></div>
+  <div class="hud" id="tasks"><h3 id="tasksH"><span>Mission</span><span id="tasksN"></span></h3><ul id="taskList"></ul></div>
+  <div class="hud" id="corner"><span class="chip" id="codeChip"></span><button class="chip btn" id="muteBtn">Sound</button><button class="chip btn" id="leaveBtn">Leave</button></div>
+  <div class="hud hide" id="alert"></div>
+  <div class="hud hide" id="prompt"></div>
+  <div class="hud hide" id="sabMenu"></div>
+  <div class="hud" id="actions">
+    <button class="act kill hide" id="ventBtn">Vent<small>V</small></button>
+    <button class="act kill hide" id="sabBtn">Sabotage<small>F</small></button>
+    <button class="act kill hide" id="killBtn">Out<small>Q</small></button>
+    <button class="act" id="repBtn">Report<small>R</small></button>
+    <button class="act" id="useBtn" style="grid-column:2">Use<small>E</small></button>
+  </div>
+  <div class="hud hide" id="joy"><i></i></div>
+</div>
+
+<style>
+.modal{position:fixed;inset:0;z-index:20;display:grid;place-items:center;background:rgba(4,8,20,.6);padding:12px}
+.card{background:linear-gradient(180deg,#18244a,#0f1733);border:2px solid var(--line);border-radius:20px;padding:18px;width:min(560px,100%);max-height:calc(100vh - 24px);overflow:auto;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.card h2{margin:0 0 8px;font-size:30px;line-height:1.05}
+.x{float:right;width:44px;height:44px;border-radius:12px;background:rgba(255,255,255,.1);font-size:20px;font-weight:800}
+</style>
+
+<style>
+#lobby{position:fixed;z-index:6;left:10px;top:10px;width:min(360px,calc(100% - 20px));max-height:calc(100% - 20px);overflow:auto;background:var(--panel);border:2px solid var(--line);border-radius:18px;padding:14px;display:grid;gap:10px}
+#lobby h2{margin:0;font-size:24px}
+#lobby .code{font-size:40px;font-weight:800;letter-spacing:8px;color:var(--gold);line-height:1}
+#plist{display:grid;gap:4px}
+.pl{display:flex;align-items:center;gap:8px;padding:4px 8px;border-radius:10px;background:rgba(255,255,255,.05);font-weight:700}
+.dot{width:16px;height:16px;border-radius:50%;flex:none;border:2px solid rgba(255,255,255,.5)}
+.set{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:6px;align-items:center;font-size:14px}
+.set button{background:rgba(255,255,255,.1);border-radius:10px;padding:6px;font-weight:700;min-height:40px}
+.chat{display:grid;gap:6px}
+.msgs{height:120px;overflow:auto;background:rgba(0,0,0,.25);border-radius:10px;padding:6px 8px;font-size:14px;-webkit-user-select:text;user-select:text}
+.msgs p{margin:0 0 2px}
+.msgs b{font-weight:800}
+.msgs .g{opacity:.6;font-style:italic}
+@media(max-width:700px){#lobby{top:auto;bottom:10px;max-height:52vh}}
+@media(max-height:500px){#lobby{top:6px;bottom:6px;max-height:none;width:min(330px,50%);padding:10px;gap:6px}#lobby .code{font-size:30px}.msgs{height:70px}.card{padding:12px}.card h2{font-size:22px}#meetGrid{grid-template-columns:repeat(auto-fill,minmax(130px,1fr))}#meet .msgs{height:110px!important}}
+</style>
+<div id="lobby" class="hide">
+  <div style="display:flex;justify-content:space-between;align-items:start;gap:8px"><div><h2>Waiting on the platform…</h2><div class="note">Give your friends this code</div></div><claude-share></claude-share></div>
+  <div class="row" style="align-items:center"><div class="code" id="lobCode">----</div><button class="big alt" id="copyBtn" style="flex:0 0 90px;font-size:15px">Copy</button></div>
+  <div><div class="lbl" id="plCount">Passengers</div><div id="plist"></div></div>
+  <button class="big" id="startBtn">Start the train!</button>
+  <div class="row"><button class="big alt" id="waveBtn" style="font-size:15px">Wave</button><button class="big alt" id="danceBtn" style="font-size:15px">Dance</button></div>
+  <div id="hostSet" style="display:grid;gap:6px"></div>
+  <div class="note" id="modeNote"></div>
+  <div class="chat"><div class="msgs" id="lobMsgs"></div><div class="row"><input id="lobChat" maxlength="80" placeholder="Say something…" autocomplete="off"><button class="big alt" id="lobSend" style="flex:0 0 80px;font-size:15px">Send</button></div></div>
+</div>
+
+<style>
+#role{position:fixed;inset:0;z-index:25;display:grid;place-items:center;text-align:center;background:radial-gradient(circle,rgba(10,16,36,.7),rgba(2,4,10,.95))}
+#role h1{font-size:64px;line-height:1;margin:0}
+#role p{font-size:20px;color:var(--muted);margin:8px 0 0}
+#meet .card{width:min(880px,100%)}
+#meetGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:10px 0}
+.vote{display:flex;align-items:center;gap:8px;padding:8px;border-radius:12px;background:rgba(255,255,255,.06);border:2px solid transparent;text-align:left;font-weight:700;min-height:52px;position:relative}
+.vote.sel{border-color:var(--gold);background:rgba(255,194,74,.15)}
+.vote.dead{opacity:.35;text-decoration:line-through;cursor:default}
+.vote .vd{position:absolute;right:6px;top:4px;font-size:11px;background:var(--teal);color:#032;border-radius:6px;padding:0 5px}
+.vote .face{width:34px;height:34px;border-radius:50%;flex:none;position:relative;overflow:hidden;border:2px solid rgba(255,255,255,.4)}
+.vote .face u{position:absolute;inset:auto 0 0 0;height:40%}
+.mcols{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:12px}
+@media(max-width:700px){.mcols{grid-template-columns:1fr}}
+#ejectOv h1,#endOv h1{font-size:46px;line-height:1.05;margin:0}
+</style>
+<div id="role" class="hide"><div><p id="roleSub">You are…</p><h1 id="roleTitle">PASSENGER</h1><p id="roleDesc"></p></div></div>
+<div id="meet" class="modal hide"><div class="card">
+  <h2 id="meetTitle">Meeting!</h2><div class="note" id="meetSub"></div>
+  <div class="mcols"><div><div id="meetGrid"></div><div class="row"><button class="big alt" id="skipBtn">Skip vote</button><button class="big" id="voteBtn" disabled>Vote</button></div></div>
+  <div class="chat"><div class="lbl">Chat</div><div class="msgs" id="meetMsgs" style="height:220px"></div><div class="row"><input id="meetChat" maxlength="80" placeholder="Who did it?" autocomplete="off"><button class="big alt" id="meetSend" style="flex:0 0 80px;font-size:15px">Send</button></div></div></div>
+</div></div>
+<div id="ejectOv" class="modal hide"><div class="card" style="text-align:center"><h1 id="ejT"></h1><p class="note" id="ejS" style="font-size:18px"></p></div></div>
+<div id="endOv" class="modal hide"><div class="card" style="text-align:center"><h1 id="endT"></h1><p id="endS" style="font-size:19px"></p><div id="endRoles" class="note" style="margin-bottom:12px"></div><button class="big" id="againBtn">Play again</button><p class="note" id="againNote"></p></div></div>
+
+<style>
+#task .card{width:min(520px,100%)}
+#tbody{margin-top:10px;display:grid;place-items:center;gap:10px}
+.tg{display:grid;gap:8px}
+.tb{min-width:64px;min-height:64px;border-radius:14px;font-size:24px;font-weight:800;background:#2a3b6b;box-shadow:0 4px 0 #17224a}
+.tb:active{transform:translateY(2px)}
+.tb.ok{background:#2e8b57;box-shadow:0 4px 0 #1d5c39}
+.tb.bad{background:#a8271e}
+.meter{width:100%;height:26px;border-radius:13px;background:rgba(255,255,255,.1);overflow:hidden;position:relative}
+.meter>i{position:absolute;inset:0 auto 0 0;background:var(--teal)}
+.meter>b{position:absolute;top:0;bottom:0;background:rgba(126,224,138,.35);border-left:2px solid #7ee08a;border-right:2px solid #7ee08a}
+#toast{position:fixed;left:50%;bottom:30px;transform:translateX(-50%);z-index:40;background:#000c;border:2px solid var(--line);border-radius:12px;padding:8px 16px;font-weight:700;max-width:calc(100% - 20px);text-align:center}
+#flash{position:fixed;inset:0;z-index:4;pointer-events:none;box-shadow:inset 0 0 160px 40px rgba(255,40,30,.55);opacity:0;transition:opacity .3s}
+</style>
+<div id="task" class="modal hide"><div class="card"><button class="x" id="taskX" aria-label="Close">✕</button><h2 id="tTitle"></h2><div class="note" id="tHint"></div><div id="tbody"></div></div></div>
+<div id="flash"></div>
+<div id="toast" class="hide"></div>
+
+<script src="js/net.js"></script>
+<script type="importmap">{"imports":{"three":"./vendor/three/three.module.min.js","three/addons/":"./vendor/three/addons/"}}</script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
