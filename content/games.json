@@ -596,9 +596,10 @@
       "Online crews of 1 to 4 players with a 4-letter code and invite link",
       "Four roles that need each other: Hacker, Safecracker, Lookout and Runner",
       "Four maps from Easy to Expert, with bigger rewards on harder jobs",
-      "Solo play: switch between all four crew members at any time",
+      "Solo play: switch to any crew member with 1 to 4 or a tap",
       "Guards with vision cones, sweeping cameras, laser grids and an alarm countdown",
-      "Third-person 3D camera you can turn, on keyboard and mouse, touch or a game controller"
+      "Third-person 3D camera you can turn, on keyboard and mouse, touch or a game controller",
+      "Pause menu with resume, restart, back to planning and quit"
     ],
     "controls": [
       [
@@ -619,7 +620,11 @@
       ],
       [
         "Switch crew member",
-        "Tab, the ⇄ button, or Y"
+        "1 to 4, Tab, click or tap a crew card, the ⇄ button, or Y and the D-pad"
+      ],
+      [
+        "Pause, restart or quit",
+        "Esc or P, the Pause button, or Start"
       ],
       [
         "Play with friends",

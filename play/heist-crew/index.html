@@ -72,9 +72,9 @@ input[type=text]{width:100%;min-height:44px;font-size:16px;padding:10px 12px;bor
   </div>
   <p class="note" id="mnote"></p>
   <div class="keys">
-   <div><b>Keyboard and mouse</b>WASD move · drag mouse or Z/C to turn the camera · wheel to zoom · hold E to interact · Q ability · Tab switch member</div>
-   <div><b>Phone or tablet</b>Left stick moves · drag the screen to turn the camera · E, Q and ⇄ buttons</div>
-   <div><b>Gamepad</b>Left stick moves · right stick camera · hold A interact · X or B ability · Y switch · Start to begin</div>
+   <div><b>Keyboard and mouse</b>WASD move · drag mouse or Z/C to turn the camera · wheel to zoom · hold E to interact · Q ability · 1–4 or Tab switch member · Esc pause</div>
+   <div><b>Phone or tablet</b>Left stick moves · drag the screen to turn the camera · E, Q and ⇄ buttons · tap a crew card to switch</div>
+   <div><b>Gamepad</b>Left stick moves · right stick camera · hold A interact · X or B ability · Y or D-pad switch · Start to begin or pause</div>
   </div>
  </div>
 </section>
@@ -109,6 +109,23 @@ input[type=text]{width:100%;min-height:44px;font-size:16px;padding:10px 12px;bor
  </div>
 </section>
 
+<section id="pause" class="screen" hidden>
+ <div class="card" style="width:min(560px,100%)">
+  <h2>Paused</h2>
+  <p class="lead" id="pnote"></p>
+  <div style="display:grid;gap:10px">
+   <button id="bResume" class="big">Resume</button>
+   <div class="row"><button id="bRestart">Restart this job</button><button id="bPlan">Back to planning</button></div>
+   <button id="bQuit">Quit to main menu</button>
+  </div>
+  <div class="keys">
+   <div><b>Keyboard and mouse</b>WASD move · drag or Z/C camera · hold E interact · Q ability · 1–4 or Tab switch member · Esc pause</div>
+   <div><b>Phone or tablet</b>Stick moves · drag the screen for the camera · tap a crew card or ⇄ to switch · ❚❚ to pause</div>
+   <div><b>Gamepad</b>Left stick move · right stick camera · A interact · X or B ability · Y or D-pad switch · Start pause</div>
+  </div>
+ </div>
+</section>
+
 <style>
 #hud{position:fixed;inset:0;pointer-events:none;z-index:3}
 #hud[hidden]{display:none}
@@ -122,8 +139,10 @@ input[type=text]{width:100%;min-height:44px;font-size:16px;padding:10px 12px;bor
 #sec{font-size:14px}#sec.off{color:#3ddc97}
 #obj{position:absolute;top:66px;left:10px;max-width:280px;font-size:13px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px 12px}
 #obj div{color:var(--dim)}#obj div.done{color:#3ddc97;text-decoration:line-through}#obj div.now{color:var(--ink);font-weight:600}
-#crew{position:absolute;top:66px;right:10px;display:flex;flex-direction:column;gap:6px;width:180px}
-.chip{background:var(--panel);border:1px solid var(--line);border-left:5px solid;border-radius:10px;padding:5px 10px;font-size:13px;line-height:1.3}
+#crew{position:absolute;top:66px;right:10px;display:flex;flex-direction:column;gap:6px;width:180px;pointer-events:auto}
+.chip{background:var(--panel);border:1px solid var(--line);border-left:5px solid;border-radius:10px;padding:5px 10px;font-size:13px;line-height:1.3;text-align:left;min-height:0;font-weight:400;width:100%}
+.chip.free:hover{background:rgba(244,201,93,.14)}
+#bPause{pointer-events:auto;min-height:40px;padding:6px 14px}
 .chip b{display:block}.chip.me{border-color:var(--gold)}
 #prompt{position:absolute;left:50%;bottom:110px;transform:translateX(-50%);text-align:center;min-width:220px;max-width:90vw;display:none}
 #prompt>div:first-child{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px 14px;font-weight:600}
@@ -154,6 +173,7 @@ input[type=text]{width:100%;min-height:44px;font-size:16px;padding:10px 12px;bor
   <div class="pill" id="loot">$0</div>
   <div class="pill" id="meter"><div id="bar"></div><span id="mtxt">Undetected</span></div>
   <div class="pill" id="sec">Security on</div>
+  <button class="pill" id="bPause" aria-label="Pause">❚❚ Pause</button>
  </div>
  <div id="obj"></div>
  <div id="crew"></div>
@@ -367,6 +387,8 @@ function doAct(peer,a){const t=String(a.t||'');
  if(t==='start'&&W.ph==='lobby'){startHeist();return}
  if(t==='level'&&W.ph==='lobby'){const i=a.i|0;if(i>=0&&i<LEVELS.length&&i!==W.lv)W=freshWorld('lobby',W.own,i);return}
  if(t==='lobby'&&(W.ph==='win'||W.ph==='lose')){W=freshWorld('lobby',W.own,W.lv);return}
+ if(t==='restart'&&W.ph!=='lobby'){startHeist();return}
+ if(t==='abort'&&W.ph==='heist'){W=freshWorld('lobby',W.own,W.lv);return}
  const k=W.own.indexOf(peer);if(W.ph!=='heist'||k<0)return;const m=W.m[k];if(m.k)return;const i=a.i|0;
  if(t==='take'){const L=lootDefs[i];if(L&&W.lo[i]===0&&dist(m,L)<1.7&&m.c.length<(k===3?2:1)){W.lo[i]=1;m.c.push(i);ev(L.k==='X'?'The '+L.name+' is ours!':'Grabbed a '+L.name)}}
  else if(t==='door'&&k===1){const d=doorDefs[i];if(d&&!W.dr[i]&&dist(m,d)<1.9){W.dr[i]=1;ev(d.k==='V'?'Vault cracked!':'Door unlocked')}}
@@ -534,9 +556,9 @@ addEventListener('resize',resize);resize();
 loadLevel(0);
 
 // ================= input =================
-const keys={};let qPressed=false,swapPressed=false;
+const keys={};let qPressed=false,swapPressed=false,pickMember=-1,paused=false,pauseToggle=false;
 const camS={yaw:-Math.PI/2,pitch:.55,dist:9};
-addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;keys[e.code]=true;if(e.code==='Tab'){e.preventDefault();if(!e.repeat)swapPressed=true}if((e.code==='KeyQ'||e.code==='Space')&&!e.repeat){qPressed=true;e.preventDefault()}if(e.code.startsWith('Arrow'))e.preventDefault()});
+addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;keys[e.code]=true;if(e.code==='Tab'){e.preventDefault();if(!e.repeat)swapPressed=true}if(/^Digit[1-4]$/.test(e.code)&&!e.repeat)pickMember=+e.code.slice(5)-1;if((e.code==='Escape'||e.code==='KeyP')&&!e.repeat){pauseToggle=true;e.preventDefault()}if((e.code==='KeyQ'||e.code==='Space')&&!e.repeat){qPressed=true;e.preventDefault()}if(e.code.startsWith('Arrow'))e.preventDefault()});
 addEventListener('keyup',e=>{keys[e.code]=false});
 addEventListener('blur',()=>{for(const k in keys)keys[k]=false});
 const isTouch=matchMedia('(pointer:coarse)').matches||'ontouchstart' in window;if(isTouch)document.body.classList.add('tc');
@@ -557,16 +579,17 @@ const joy={x:0,z:0,id:null};let touchE=false;
  document.getElementById('tQ').addEventListener('pointerdown',e=>{e.preventDefault();qPressed=true});
  document.getElementById('tS').addEventListener('pointerdown',e=>{e.preventDefault();swapPressed=true})}
 // gamepad
-const pad={lx:0,ly:0,rx:0,ry:0,a:false,prev:[],ok:false};let padStart=false,padUp=false,padDown=false,padL=false,padR=false;
+const pad={lx:0,ly:0,rx:0,ry:0,a:false,prev:[],ok:false};let padCycle=0,padStart=false,padUp=false,padDown=false,padL=false,padR=false;
 function pollPad(){let ps=[];try{ps=navigator.getGamepads?Array.from(navigator.getGamepads()):[]}catch(e){ps=[]}
  const p=ps.find(g=>g&&g.connected);if(!p){pad.ok=false;pad.lx=pad.ly=pad.rx=pad.ry=0;pad.a=false;return}pad.ok=true;
  const dz=v=>Math.abs(v)<.18?0:v,ax=p.axes||[];pad.lx=dz(ax[0]||0);pad.ly=dz(ax[1]||0);pad.rx=dz(ax[2]||0);pad.ry=dz(ax[3]||0);
  const b=i=>!!(p.buttons[i]&&p.buttons[i].pressed),edge=i=>b(i)&&!pad.prev[i];
- pad.a=b(0);if(edge(1)||edge(2))qPressed=true;if(edge(3)||edge(5))swapPressed=true;padStart=edge(9);padUp=edge(12);padDown=edge(13);padL=edge(14);padR=edge(15);
+ pad.a=b(0);if(edge(1)||edge(2))qPressed=true;if(edge(3)||edge(5))swapPressed=true;padStart=edge(9);padUp=edge(12);padDown=edge(13);padL=edge(14);padR=edge(15);if(edge(14)||edge(15))padCycle=edge(15)?1:-1;
  pad.prev=p.buttons.map(x=>x.pressed)}
 
 // ================= local player =================
-const L={k:-1,x:0,z:0,a:0,dash:0,dcd:0,qcd:0,hold:0,lock:false};
+const L={k:-1,x:0,z:0,a:0,dash:0,dcd:0,qcd:0,hold:0,lock:false,glide:0};
+function trySwitch(n){if(!W||W.ph!=='heist'||n<0||n>3||W.own[n]===myPeer)return;if(W.own[n]){toast('The '+ROLES[n].n+' is played by '+nameOf(W.own[n]));return}myPres.want=n}
 function myMember(){return W&&W.own?W.own.indexOf(myPeer):-1}
 function findInteract(){const k=L.k,m=W.m[k];if(m.k)return{txt:'Caught! A teammate can free you, or press Tab to switch'};
  let best=null,bd=9;const cand=(d,o)=>{if(d<bd){bd=d;best=o}};const cap=m.c.length<(k===3?2:1);
@@ -578,9 +601,11 @@ function findInteract(){const k=L.k,m=W.m[k];if(m.k)return{txt:'Caught! A teamma
  return best}
 function localTick(dt){if(!net)myPres.acts=myPres.acts.filter(a=>performance.now()-a.ts<1500);else myPres.acts=myPres.acts.filter(a=>performance.now()-a.ts<1500);
  const k=myMember();
- if(k!==L.k){L.k=k;if(k>=0){const m=W.m[k];L.x=m.x;L.z=m.z;L.a=m.a;camS.yaw=m.a}L.hold=0}
- if(swapPressed&&W.ph==='heist'){const cur=Math.max(0,myPres.want);for(let s=1;s<=4;s++){const n=(cur+s)%4;if(!W.own[n]){myPres.want=n;break}}}
- swapPressed=false;
+ if(k!==L.k){const was=L.k;L.k=k;if(k>=0){const m=W.m[k];L.x=m.x;L.z=m.z;L.a=m.a;if(W.ph==='heist'&&was>=0){L.glide=.7;toast('You are now the '+ROLES[k].n)}}L.hold=0}
+ if(W.ph==='heist'){
+  if(swapPressed||padCycle){const dir=padCycle<0?3:1,cur=Math.max(0,myPres.want);let found=false;for(let s=1;s<=4;s++){const n=(cur+s*dir)%4;if(!W.own[n]){myPres.want=n;found=true;break}}if(!found)toast('Every crew member is taken')}
+  if(pickMember>=0)trySwitch(pickMember)}
+ swapPressed=false;padCycle=0;pickMember=-1;
  if(k<0||W.ph!=='heist'){myPres.me=null;qPressed=false;return null}
  const m=W.m[k];
  const ix=(keys.KeyD||keys.ArrowRight?1:0)-(keys.KeyA||keys.ArrowLeft?1:0)+joy.x+pad.lx,iy=(keys.KeyW||keys.ArrowUp?1:0)-(keys.KeyS||keys.ArrowDown?1:0)-joy.z-pad.ly;
@@ -605,7 +630,7 @@ const store={get(k,d){try{const v=localStorage.getItem(k);return v===null?d:JSON
 $('name').value=store.get('heistName','');
 const MNOTE='1 to 4 players. Roles nobody picks stay on the team: switch into them any time with Tab, ⇄ or Y.';$('mnote').textContent=MNOTE;
 function getName(){const n=$('name').value.trim().slice(0,14)||'Crew '+Math.floor(Math.random()*90+10);store.set('heistName',n);return n}
-function show(id){['menu','lobby','end'].forEach(s=>$(s).hidden=s!==id)}
+function show(id){['menu','lobby','end','pause'].forEach(s=>$(s).hidden=s!==id)}
 function enterSolo(msg){solo=true;net=null;myPeer='solo';inGame=true;W=freshWorld('lobby',null,store.get('heistLv',0));myPres.want=store.get('heistRole',0);myPres.n=getName();crewCode='';if(msg)toast(msg)}
 $('bSolo').onclick=()=>enterSolo();
 async function joinNet(code){myPres.n=getName();$('mnote').textContent='Connecting to crew '+code+'…';
@@ -625,6 +650,11 @@ $('bStart').onclick=()=>pushAct({t:'start'});
 $('bAgain').onclick=()=>pushAct({t:'lobby'});
 function leave(){if(net)net.leave().catch(()=>{});net=null;inGame=false;W=null;myPres.want=-1;myPres.me=null;myPres.acts=[];L.k=-1;show('menu');$('hud').hidden=true}
 $('bLeave').onclick=leave;$('bMenu').onclick=leave;
+$('crew').addEventListener('click',e=>{const c=e.target.closest('.chip');if(c)trySwitch(+c.dataset.k)});
+$('bPause').onclick=()=>{paused=true};$('bResume').onclick=()=>{paused=false};
+$('bRestart').onclick=()=>{pushAct({t:'restart'});paused=false};
+$('bPlan').onclick=()=>{pushAct({t:'abort'});paused=false};
+$('bQuit').onclick=()=>{paused=false;leave()};
 let toastT=0;function toast(t){$('toast').textContent=t;$('toast').style.opacity=1;toastT=2.6}
 function renderLobby(){
  const cb=solo?'<div class="note" style="margin:0">Solo run</div>':'<div class="note" style="margin:0">Crew code</div><div class="cbig"></div>';
@@ -653,9 +683,9 @@ function renderHud(it){
  $('mtxt').textContent=al?'Alarm! Police in '+Math.ceil(W.al)+'s':W.sus>.02?'Suspicion '+Math.round(W.sus*100)+'%':'Undetected · '+mmss(W.t);
  $('sec').textContent=W.se>0?'Security off '+Math.ceil(W.se)+'s':'Security on';$('sec').className='pill'+(W.se>0?' off':'');
  const o=objectives();if(o!==lastObj){$('obj').innerHTML=o;lastObj=o}
- const ch=ROLES.map((r,k)=>{const m=W.m[k],ow=W.own[k];return`<div class="chip${ow===myPeer?' me':''}" style="border-left-color:${r.c}"><b style="color:${r.c}">${r.n}</b><span class="cn" data-k="${k}"></span>${m.c.length?' · carrying '+m.c.length:''}${m.k?' · <span style="color:var(--red)">caught</span>':''}</div>`}).join('')+W.own.join(',');
- if(ch!==crewH){crewH=ch;$('crew').innerHTML=ch.slice(0,ch.lastIndexOf('</div>')+6);$('crew').querySelectorAll('.cn').forEach(e=>{const ow=W.own[+e.dataset.k];e.textContent=ow?(ow===myPeer?'You':nameOf(ow)):'Free · Tab to switch'})}
- const k=L.k;$('role').textContent=k>=0?`You are the ${ROLES[k].n}. ${ROLES[k].d}`:'Watching. Press Tab, ⇄ or Y to take a free crew member.';
+ const ch=ROLES.map((r,k)=>{const m=W.m[k],ow=W.own[k];return`<button type="button" class="chip${ow===myPeer?' me':''}${ow?'':' free'}" data-k="${k}" style="border-left-color:${r.c}"><b style="color:${r.c}">${k+1} · ${r.n}</b><span class="cn" data-k="${k}"></span>${m.c.length?' · carrying '+m.c.length:''}${m.k?' · <span style="color:var(--red)">caught</span>':''}</button>`}).join('')+W.own.join(',');
+ if(ch!==crewH){crewH=ch;$('crew').innerHTML=ch.slice(0,ch.lastIndexOf('</button>')+9);$('crew').querySelectorAll('.cn').forEach(e=>{const ow=W.own[+e.dataset.k];e.textContent=ow?(ow===myPeer?'You':nameOf(ow)):(isTouch?'Free · tap to switch':'Free · press '+(+e.dataset.k+1)+' or click')})}
+ const k=L.k;$('role').textContent=k>=0?`You are the ${ROLES[k].n}. ${ROLES[k].d} Switch: 1–4 or Tab. Pause: Esc.`:'Watching. Press 1–4, Tab or ⇄, or tap a free crew card.';
  $('tQ').style.visibility=(k===2||k===3)?'visible':'hidden';
  if(it){$('prompt').style.display='block';$('ptxt').textContent=it.txt;$('pbar').style.display=it.t?'block':'none';$('pfill').style.width=(it.t?Math.min(100,L.hold/it.dur*100):0)+'%'}else $('prompt').style.display='none';
  if(W.ev.id!==lastEv){if(lastEv>=0&&W.ev.txt)toast(W.ev.txt);lastEv=W.ev.id}}
@@ -671,6 +701,7 @@ const camPos=new THREE.Vector3(),camLook=new THREE.Vector3(),tmp=new THREE.Vecto
 function frame(now){requestAnimationFrame(frame);const dt=Math.min(.05,(now-last)/1000);last=now;
  pollPad();
  let it=null;
+ if(inGame&&W&&W.ph==='heist'){if(pauseToggle||padStart)paused=!paused}else paused=false;pauseToggle=false;const freeze=paused&&!net;
  if(!inGame){if(!demoW||demoW.lv!==LV)demoW=freshWorld('heist');W=demoW;hostTick(dt,true);if(padStart)enterSolo()}
  else if(net){const me=net.peers().find(p=>p.sameTab);if(me)myPeer=me.peer;
   if(me&&now-joinedAt>1500){const list=peerList().filter(p=>p.me||p.pr.j);list.sort((a,b)=>(num(a.pr.j)-num(b.pr.j))||(a.peer<b.peer?-1:1));const hp=list[0];
@@ -679,13 +710,13 @@ function frame(now){requestAnimationFrame(frame);const dt=Math.min(.05,(now-last
    else{wasHost=false;if(W&&W.ph==='heist')W.t+=dt;if(hp.pr.w&&hp.pr.w!==lastW){lastW=hp.pr.w;unpack(hp.pr.w)}}}
   if(W&&myPres.want<0){const f=W.own.indexOf(null);myPres.want=f}
   sendPres(now)}
- else{amHost=true;hostTick(dt,false)}
- if(inGame&&W)it=localTick(dt);
+ else{amHost=true;if(!freeze)hostTick(dt,false)}
+ if(inGame&&W)it=paused?null:localTick(dt);
  if(inGame&&W){if(W.ph==='lobby'){if(padStart)pushAct({t:'start'});if(padUp||padDown)pushAct({t:'level',i:(W.lv+(padDown?1:LEVELS.length-1))%LEVELS.length});if(padL||padR){myPres.want=((Math.max(0,myPres.want))+(padR?1:3))%4}}
   else if((W.ph==='win'||W.ph==='lose')&&padStart)pushAct({t:'lobby'})}
  if(!inGame){show('menu');$('hud').hidden=true}
  else if(!W||W.ph==='lobby'){show('lobby');$('hud').hidden=true;renderLobby()}
- else if(W.ph==='heist'){show(null);$('hud').hidden=false;renderHud(it)}
+ else if(W.ph==='heist'){show(paused?'pause':null);$('hud').hidden=false;renderHud(it);if(paused)$('pnote').textContent=net?'Your crew is still playing: the heist does not stop while this menu is open. Restart and Back to planning change the job for the whole crew.':'The heist is paused. Guards, cameras and the alarm timer are frozen.'}
  else{show('end');$('hud').hidden=true;renderEnd()}
  if(toastT>0){toastT-=dt;if(toastT<=0)$('toast').style.opacity=0}
  renderScene(dt,now)}
@@ -696,7 +727,7 @@ function renderScene(dt,now){const w=W||demoW||freshWorld('heist'),t=now/1000,le
  // camera first, so labels line up with this frame
  if(playing&&L.k>=0){
   camS.yaw+=pad.rx*dt*2.6+((keys.KeyC?1:0)-(keys.KeyZ?1:0))*dt*2.2;camS.pitch=clamp(camS.pitch+pad.ry*dt*1.6,.12,1.3);
-  const tx=L.x*S,tz=L.z*S;camLook.lerp(tmp.set(tx,1.4,tz),Math.min(1,dt*12));
+  const tx=L.x*S,tz=L.z*S;L.glide=Math.max(0,L.glide-dt);camLook.lerp(tmp.set(tx,1.4,tz),Math.min(1,dt*(L.glide>0?5:12)));
   const cx=-Math.cos(camS.yaw),cz=-Math.sin(camS.yaw),tc=Math.floor(L.x),tr=Math.floor(L.z);
   const block=(hd,vh)=>{for(let d=.1;d*S<hd;d+=.1){const y=1.4+(vh-1.4)*(d*S/hd),c=Math.floor(L.x+cx*d),r=Math.floor(L.z+cz*d);if((c!==tc||r!==tr)&&y<WH+.2&&blocksView(c,r))return d}return 0};
   let pt=camS.pitch,hd=0,vh=0,b=0;
