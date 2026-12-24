@@ -132,7 +132,7 @@ export function openTask(def, onDone, sfx = () => {}) {
   // ---------- order: 1..9 shuffled, reshuffles on a mistake ----------
   if (def.type === 'order') {
     const ticket = def.theme === 'ticket';
-    hint(ticket ? 'Tap the tickets from 1 to 9. One mistake and the stack is shuffled!' : 'Open the valves from 1 to 9. One mistake and they all close again!');
+    hint(ticket ? 'Tap the tickets from 1 to 9. One mistake and the stack is shuffled!' : /bulb/i.test(def.label) ? 'Screw in the bulbs from 1 to 9. One mistake and they all pop out!' : 'Open the valves from 1 to 9. One mistake and they all close again!');
     const grid = el('div', 'tg', null, 'display:grid;grid-template-columns:repeat(3,76px);gap:10px'); body.append(grid);
     let next = 1;
     const build = () => {
