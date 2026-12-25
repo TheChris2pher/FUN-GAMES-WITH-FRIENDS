@@ -369,7 +369,14 @@ function canSee(x,z,a,range,half,tx,tz){const dx=tx-x,dz=tz-z,d=Math.hypot(dx,dz
  if(Math.abs(wrap(Math.atan2(dz,dx)-a))>half)return false;return los(x,z,tx,tz)}
 function rayDist(x,z,an,range){const sc=Math.floor(x),sr=Math.floor(z),cx=Math.cos(an),cz=Math.sin(an);
  for(let s=.15;s<range;s+=.12){const c=Math.floor(x+cx*s),r=Math.floor(z+cz*s);if(c===sc&&r===sr)continue;if(blocksView(c,r))return s}return range}
-function hit(x,z,r){return solid(Math.floor(x-r),Math.floor(z-r))||solid(Math.floor(x+r),Math.floor(z-r))||solid(Math.floor(x-r),Math.floor(z+r))||solid(Math.floor(x+r),Math.floor(z+r))}
+// Player collision: a square of half-size PR against solid tiles. The small epsilon lets a player stand flush
+// against a wall without counting as inside it.
+const PR=.27,EPS=1e-4;
+function hit(x,z,r){return solid(Math.floor(x-r+EPS),Math.floor(z-r+EPS))||solid(Math.floor(x+r-EPS),Math.floor(z-r+EPS))||solid(Math.floor(x-r+EPS),Math.floor(z+r-EPS))||solid(Math.floor(x+r-EPS),Math.floor(z+r-EPS))}
+// If a position ended up overlapping a wall (positions are rounded when saved and synced), move it to the nearest free spot.
+function unstick(p){if(!hit(p.x,p.z,PR))return;for(let d=.05;d<=1.5;d+=.05)for(let a=0;a<16;a++){const nx=p.x+Math.cos(a*Math.PI/8)*d,nz=p.z+Math.sin(a*Math.PI/8)*d;if(!hit(nx,nz,PR)){p.x=nx;p.z=nz;return}}}
+// Move in small steps, each axis on its own, so the player slides along walls instead of stopping.
+function movePlayer(p,dx,dz){const n=Math.max(1,Math.ceil(Math.max(Math.abs(dx),Math.abs(dz))/.1));for(let i=0;i<n;i++){if(!hit(p.x+dx/n,p.z,PR))p.x+=dx/n;if(!hit(p.x,p.z+dz/n,PR))p.z+=dz/n}}
 function bfs(fx,fz,tx,tz){const sc=Math.floor(fx),sr=Math.floor(fz),ec=Math.floor(tx),er=Math.floor(tz);
  if(sc===ec&&sr===er)return[[tx,tz]];const key=(c,r)=>c+r*100,prev=new Map([[key(sc,sr),-1]]),q=[[sc,sr]];
  while(q.length){const[c,r]=q.shift();if(c===ec&&r===er)break;
@@ -377,17 +384,17 @@ function bfs(fx,fz,tx,tz){const sc=Math.floor(fx),sr=Math.floor(fz),ec=Math.floo
  if(!prev.has(key(ec,er)))return null;const out=[];let k=key(ec,er);while(k!==key(sc,sr)){out.unshift([k%100+.5,Math.floor(k/100)+.5]);k=prev.get(k)}return out}
 
 // ================= world =================
-function freshWorld(ph,own,lv){if(lv!==undefined&&lv!==LV)loadLevel(lv);return{ph,lv:LV,t:0,et:0,sus:0,al:0,se:0,ever:0,ncd:0,
+function freshWorld(ph,own,lv){if(lv!==undefined&&lv!==LV)loadLevel(lv);return{ph,lv:LV,wid:Math.random().toString(36).slice(2,8),t:0,et:0,sus:0,al:0,se:0,ever:0,ncd:0,
  g:PATROLS.map(p=>({x:p[0][0]+.5,z:p[0][1]+.5,a:0,st:0,wi:0,mode:0,route:null,wait:0,rt:0})),
  m:SPAWN.map(s=>({x:s[0],z:s[1],a:-Math.PI/2,c:[],k:0,in:0})),
  lo:lootDefs.map(()=>0),dr:doorDefs.map(()=>0),own:own||[null,null,null,null],bk:0,nz:null,ev:{id:0,txt:''},res:'',sc:0}}
 function ev(txt){W.ev={id:W.ev.id+1,txt}}
-function pack(){return{ph:W.ph,lv:W.lv,t:+W.t.toFixed(2),su:r2(W.sus),al:+W.al.toFixed(1),se:+W.se.toFixed(1),ev2:W.ever,
+function pack(){return{ph:W.ph,lv:W.lv,wid:W.wid,t:+W.t.toFixed(2),su:r2(W.sus),al:+W.al.toFixed(1),se:+W.se.toFixed(1),ev2:W.ever,
  g:W.g.map(g=>[r2(g.x),r2(g.z),r2(g.a),g.st]),m:W.m.map(q=>[r2(q.x),r2(q.z),r2(q.a),q.c,q.k,q.in]),et:+(W.et||0).toFixed(2),
  lo:W.lo.join(''),dr:W.dr.join(''),own:W.own,bk:W.bk,nz:W.nz?[r2(W.nz.x),r2(W.nz.z),r2(W.nz.t)]:0,ev:W.ev,res:W.res,sc:W.sc}}
 function unpack(w){if(!w||typeof w!=='object')return;
  const lv=clamp(w.lv|0,0,LEVELS.length-1);if(!W||lv!==LV){const own=W?W.own:null,evx=W?W.ev:null;W=freshWorld('lobby',own,lv);if(evx)W.ev=evx}
- W.ph=['lobby','heist','escape','win','lose'].includes(w.ph)?w.ph:'lobby';W.et=num(w.et);W.t=num(w.t);W.sus=num(w.su);W.al=num(w.al);W.se=num(w.se);W.ever=w.ev2?1:0;
+ W.ph=['lobby','heist','escape','win','lose'].includes(w.ph)?w.ph:'lobby';W.wid=String(w.wid||'').slice(0,12);W.et=num(w.et);W.t=num(w.t);W.sus=num(w.su);W.al=num(w.al);W.se=num(w.se);W.ever=w.ev2?1:0;
  if(Array.isArray(w.g))w.g.forEach((a,i)=>{const g=W.g[i];if(g&&Array.isArray(a)){g.x=num(a[0]);g.z=num(a[1]);g.a=num(a[2]);g.st=a[3]|0}});
  if(Array.isArray(w.m))w.m.forEach((a,i)=>{const q=W.m[i];if(q&&Array.isArray(a)){q.x=num(a[0]);q.z=num(a[1]);q.a=num(a[2]);q.c=Array.isArray(a[3])?a[3].map(n=>n|0).filter(n=>n>=0&&n<lootDefs.length).slice(0,2):[];q.k=a[4]?1:0;q.in=a[5]?1:0}});
  if(typeof w.lo==='string')W.lo=lootDefs.map((_,i)=>clamp(+w.lo[i]||0,0,2));
@@ -449,7 +456,7 @@ function hostTick(dt,demo){
   for(const p of sorted){const k=p.pr.want;if(Number.isInteger(k)&&k>=0&&k<4&&!own[k]&&!own.includes(p.peer))own[k]=p.peer}
   W.own=own;
   if(W.ph==='heist')own.forEach((o,k)=>{if(!o)return;const p=list.find(q=>q.peer===o),me=p&&p.pr.me;
-   if(Array.isArray(me)&&me[0]===k&&!W.m[k].k&&!W.m[k].in){W.m[k].x=clamp(num(me[1]),1,WD-1);W.m[k].z=clamp(num(me[2]),1,H-1);W.m[k].a=num(me[3])}})}
+   if(Array.isArray(me)&&me[0]===k&&me[4]===W.wid&&!W.m[k].k&&!W.m[k].in){W.m[k].x=clamp(num(me[1]),1,WD-1);W.m[k].z=clamp(num(me[2]),1,H-1);W.m[k].a=num(me[3])}})}
  if(W.ph==='escape'){W.et+=dt;if(W.et>=5.6)W.ph='win';return}
  if(W.al<=0&&W.g.some(g=>g.st===2))W.g.forEach(g=>{if(g.st===2)g.st=0});
  if(W.ph!=='heist')return;
@@ -651,7 +658,8 @@ function findInteract(){const k=L.k,m=W.m[k];if(m.k)return{txt:'You were caught!
  return best}
 function localTick(dt){if(!net)myPres.acts=myPres.acts.filter(a=>performance.now()-a.ts<1500);else myPres.acts=myPres.acts.filter(a=>performance.now()-a.ts<1500);
  const k=myMember();
- if(k!==L.k){const was=L.k;L.k=k;if(k>=0){const m=W.m[k];L.x=m.x;L.z=m.z;L.a=m.a;if(W.ph==='heist'&&was>=0){L.glide=.7;toast('You are now the '+ROLES[k].n)}}L.hold=0}
+ // A new member, or a new or restarted heist (new world id): take the position from the world.
+ if(k!==L.k||W.wid!==L.wid){const was=L.k,same=W.wid===L.wid;L.k=k;L.wid=W.wid;if(k>=0){const m=W.m[k];L.x=m.x;L.z=m.z;L.a=m.a;if(!m.k&&!m.in)unstick(L);if(W.ph==='heist'&&was>=0&&same&&was!==k){L.glide=.7;toast('You are now the '+ROLES[k].n)}}L.hold=0;L.wasIn=0}
  if(W.ph==='heist'){
   if(swapPressed||padCycle){const dir=padCycle<0?3:1,cur=Math.max(0,myPres.want);let found=false;for(let s=1;s<=4;s++){const n=(cur+s*dir)%4;if(!W.own[n]){myPres.want=n;found=true;break}}if(!found)toast('Every crew member is taken')}
   if(pickMember>=0)trySwitch(pickMember)}
@@ -666,10 +674,10 @@ function localTick(dt){if(!net)myPres.acts=myPres.acts.filter(a=>performance.now
  qPressed=false;
  if(m.k){L.x=m.x;L.z=m.z}
  else if(m.in){L.x=van.x;L.z=van.z;L.wasIn=1}
- else{if(L.wasIn){L.wasIn=0;L.x=van.x+1.4;L.z=van.z}}
+ else{if(L.wasIn){L.wasIn=0;L.x=van.x+1.4;L.z=van.z}unstick(L)}
  if(!m.k&&!m.in&&vl>.1){const sp=(k===3?4.2:3)*(m.c.length&&k!==3?.85:1)*(L.dash>0?2.2:1)*Math.min(1,vl);const nx=vx/vl,nz=vz/vl;
-  const dx=nx*sp*dt,dz=nz*sp*dt;if(!hit(L.x+dx,L.z,.28))L.x+=dx;if(!hit(L.x,L.z+dz,.28))L.z+=dz;L.a+=wrap(Math.atan2(nz,nx)-L.a)*Math.min(1,dt*14)}
- myPres.me=[k,r2(L.x),r2(L.z),r2(L.a)];
+  movePlayer(L,nx*sp*dt,nz*sp*dt);L.a+=wrap(Math.atan2(nz,nx)-L.a)*Math.min(1,dt*14)}
+ myPres.me=[k,r2(L.x),r2(L.z),r2(L.a),L.wid];
  const it=findInteract(),held=keys.KeyE||touchE||pad.a;
  if(it&&it.t&&held&&!L.lock){L.hold+=dt;if(L.hold>=it.dur){pushAct({t:it.t,i:it.i});L.hold=0;L.lock=true}}else L.hold=0;
  if(!held)L.lock=false;return it}
@@ -797,7 +805,7 @@ function frame(now){requestAnimationFrame(frame);const dt=Math.min(.05,(now-last
  if(toastT>0){toastT-=dt;if(toastT<=0)$('toast').style.opacity=0}
  renderScene(dt,now)}
 function memberPos(k){if(k===L.k&&W.ph==='heist')return L;const o=W.own[k];
- if(o&&net&&o!==myPeer){const p=peerList().find(q=>q.peer===o),me=p&&p.pr.me;if(Array.isArray(me)&&me[0]===k&&!W.m[k].k)return{x:num(me[1]),z:num(me[2]),a:num(me[3])}}return W.m[k]}
+ if(o&&net&&o!==myPeer){const p=peerList().find(q=>q.peer===o),me=p&&p.pr.me;if(Array.isArray(me)&&me[0]===k&&me[4]===W.wid&&!W.m[k].k)return{x:num(me[1]),z:num(me[2]),a:num(me[3])}}return W.m[k]}
 function renderScene(dt,now){const w=W||demoW||freshWorld('heist'),t=now/1000,lerp=Math.min(1,dt*12);
  const playing=inGame&&W&&W.ph!=='lobby';
  // camera first, so labels line up with this frame
