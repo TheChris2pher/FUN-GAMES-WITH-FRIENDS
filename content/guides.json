@@ -189,5 +189,26 @@
       ["h2", "Tips to get away clean"],
       ["p", "Plan before you hack. Get the Safecracker to open the vault door first, put the Hacker at the terminal and move whoever will grab the prize next to the lasers, then hack. Use the Lookout's noisemaker to pull the guard away from the vault door while the Safecracker works. Bank extra loot as you go, because loot that is still in a bag when someone is caught goes back to where it was. Finally, everyone has to climb into the van: each player holds E at the van to get in, and when the whole crew is aboard the garage door rolls up and you drive away. Crew members nobody is playing ride along by themselves, but anyone still caught is left behind."]
     ]
+  },
+  {
+    "slug": "loamline-tips",
+    "game": "loamline",
+    "title": "Loamline tips: bigger air, cleaner landings and riding with friends",
+    "desc": "How kickers, tricks, landings and crew codes work in Loamline, with tips for each trail and for riding on a keyboard, a phone or a controller.",
+    "date": "2026-12-26",
+    "read": 3,
+    "body": [
+      ["p", "Loamline is a downhill mountain-bike game you can ride alone or with friends. Each run goes 2.4 km down a forest trail with kickers, checkpoints and a finish gate. This guide explains how jumps and tricks work and how to ride together."],
+      ["h2", "Speed and the trail"],
+      ["p", "Gravity does most of the work: the trail always runs downhill. Pedal to get going and to hold speed on flatter parts. Stay on the brown dirt line, because grass and rocks slow you down a lot. Trees and large rocks beside the trail end your run if you hit them fast."],
+      ["h2", "Kickers and air time"],
+      ["p", "Kickers are the light brown ramps on the trail. Hit them fast and straight to fly far. Once you are high enough, steering spins the bike and pedal or brake flip it forwards or backwards. A full 360 spin scores 500 points and a flip 800, and long air time adds a bonus."],
+      ["h2", "Landing"],
+      ["p", "Land with the bike pointing the way you are flying and the wheels down. Let go of the controls before you touch down and the bike straightens itself. Landing assist, on by default, makes this more forgiving. Each clean landing in a row raises your combo, up to five times the points."],
+      ["h2", "Riding with friends"],
+      ["p", "Everyone on the same trail sees each other live. To ride with just your friends, type the same crew code, or press Copy invite link and send it. Your friends open the link, pick the same trail and drop in."],
+      ["h2", "Phone and controller"],
+      ["p", "On a phone, drag on the left half of the screen to steer and use the Pedal, Brake and Hop buttons on the right. Auto pedal is on by default, so you only have to steer. On a controller, RT pedals, LT brakes, A hops and the left stick steers and does tricks in the air."]
+    ]
   }
 ]

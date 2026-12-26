@@ -658,5 +658,90 @@
     "added": "2026-12-25",
     "icon": "🕵️",
     "thumb": "heist-crew-thumb.webp"
+  },
+  {
+    "slug": "loamline",
+    "title": "LOAMLINE",
+    "genre": "Sports",
+    "tags": [
+      "Multiplayer",
+      "3D",
+      "Sports",
+      "Bikes",
+      "Stunts"
+    ],
+    "accent": "#ff5a36",
+    "short": "A downhill mountain-bike game for you and your friends. Drop into a forest trail, hit kickers, spin and flip in the air and race each other to the finish.",
+    "description": [
+      "Loamline is a downhill mountain-bike game seen from behind your rider. Every trail is built from the same seed for everyone, so you and your friends ride the same corners, jumps and ponds at the same time and see each other on the trail with name tags.",
+      "There are three trails, each with its own time of day and look: Pine Gully on a golden afternoon with big kickers, Ember Ridge at dusk with glowing lanterns and fireflies, and Frost Hollow on a misty morning with reflecting ponds. A run is 2.4 km long with a checkpoint every 400 metres and a finish gate.",
+      "Ride over a kicker and you fly. In the air you can spin and flip, and if you land straight the trick scores points. Clean landings in a row raise your combo up to five times. Land sideways, crash into a tree or come down too hard and you bail, then start again just behind where you fell."
+    ],
+    "features": [
+      "Ride together online: everyone on the same trail sees each other live",
+      "Crew codes and an invite link to ride with just your friends",
+      "Three trails: golden afternoon, lantern-lit dusk and misty dawn",
+      "Kickers, spins, flips and a combo multiplier for clean landings",
+      "Checkpoints, a finish gate and your best score on each trail",
+      "Landing assist and auto pedal to make it easy to pick up",
+      "Reflecting ponds, glowing lanterns, light shafts through the trees and film-style colour looks",
+      "Keyboard, touch with an on-screen stick, or a game controller with rumble"
+    ],
+    "controls": [
+      [
+        "Pedal and brake",
+        "W and S or the arrow keys, the Pedal and Brake buttons, or RT and LT"
+      ],
+      [
+        "Steer",
+        "A and D or the arrow keys, drag on the left of the screen, or the left stick"
+      ],
+      [
+        "Hop",
+        "Hold and release Space, the Hop button, or A"
+      ],
+      [
+        "Spin and flip in the air",
+        "A and D to spin, W and S to flip; drag in the air; or the left stick"
+      ],
+      [
+        "Back to the trail",
+        "R, or B on a controller"
+      ],
+      [
+        "Menu and pause",
+        "Esc or P, the Menu button, or Start"
+      ],
+      [
+        "Play with friends",
+        "Type the same crew code, or press Copy invite link and send it"
+      ]
+    ],
+    "tips": [
+      "Keep pedalling into a kicker. The faster you hit it, the longer you stay in the air and the more time you have to spin or flip.",
+      "Let go of the steering before you land. The bike straightens itself towards the way you are flying, so a clean landing is easier than it looks.",
+      "Stay on the dirt trail. Grass and rocks slow you down a lot, and the trees beside the trail end your run."
+    ],
+    "playUrl": "https://chris2pr.com/play/loamline/",
+    "orientation": "landscape",
+    "cover": "loamline-cover.webp",
+    "og": "loamline-og.jpg",
+    "screenshots": [
+      [
+        "loamline-ember.webp",
+        "Ember Ridge at dusk, with lanterns along the trail"
+      ],
+      [
+        "loamline-frost.webp",
+        "A reflecting pond on the misty Frost Hollow trail"
+      ],
+      [
+        "loamline-menu.webp",
+        "Pick a trail, your name and a crew code"
+      ]
+    ],
+    "added": "2026-12-26",
+    "icon": "🚵",
+    "thumb": "loamline-thumb.webp"
   }
 ]
