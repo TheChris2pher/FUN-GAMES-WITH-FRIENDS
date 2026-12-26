@@ -193,22 +193,22 @@
   {
     "slug": "loamline-tips",
     "game": "loamline",
-    "title": "Loamline tips: bigger air, cleaner landings and riding with friends",
-    "desc": "How kickers, tricks, landings and crew codes work in Loamline, with tips for each trail and for riding on a keyboard, a phone or a controller.",
+    "title": "Loamline tips: win races, use boost and shove your rivals",
+    "desc": "How races, boost pads, orbs, shoves, tricks and crew codes work in Loamline, with tips for winning on a keyboard, a phone or a controller.",
     "date": "2026-12-26",
     "read": 3,
     "body": [
-      ["p", "Loamline is a downhill mountain-bike game you can ride alone or with friends. Each run goes 2.4 km down a forest trail with kickers, checkpoints and a finish gate. This guide explains how jumps and tricks work and how to ride together."],
-      ["h2", "Speed and the trail"],
-      ["p", "Gravity does most of the work: the trail always runs downhill. Pedal to get going and to hold speed on flatter parts. Stay on the brown dirt line, because grass and rocks slow you down a lot. Trees and large rocks beside the trail end your run if you hit them fast."],
-      ["h2", "Kickers and air time"],
-      ["p", "Kickers are the light brown ramps on the trail. Hit them fast and straight to fly far. Once you are high enough, steering spins the bike and pedal or brake flip it forwards or backwards. A full 360 spin scores 500 points and a flip 800, and long air time adds a bonus."],
-      ["h2", "Landing"],
-      ["p", "Land with the bike pointing the way you are flying and the wheels down. Let go of the controls before you touch down and the bike straightens itself. Landing assist, on by default, makes this more forgiving. Each clean landing in a row raises your combo, up to five times the points."],
-      ["h2", "Riding with friends"],
-      ["p", "Everyone on the same trail sees each other live. To ride with just your friends, type the same crew code, or press Copy invite link and send it. Your friends open the link, pick the same trail and drop in."],
+      ["p", "Loamline is a downhill mountain-bike race for you and your friends. Everyone lines up at the start, and the first rider to cross the finish 2.4 km below wins. The race then ends for everyone. This guide explains how to win."],
+      ["h2", "Starting a race"],
+      ["p", "Pick Race in the menu and press Join race. Everyone with the same trail and crew code joins the same lobby. Press Ready; when everyone is ready the countdown starts by itself, or the host can press Start. Nobody can move until the countdown reaches GO."],
+      ["h2", "Boost pads and the boost meter"],
+      ["p", "The glowing blue arrows on the trail are boost pads: ride over one and you shoot forward. Blue orbs along the trail fill your boost meter, and the orbs floating above the jumps fill it more. Clean tricks add boost too. Hold Shift, X or the Boost button to use it."],
+      ["h2", "Shoving"],
+      ["p", "Ride up next to a rival and press Q, Y or the Shove button. They lose half their speed and wobble off their line. If they are in the air when you shove them, they bail. After a shove you have to wait a moment before the next one, and a rider who was just shoved cannot be shoved again straight away."],
+      ["h2", "Air, tricks and landing"],
+      ["p", "Kickers throw you into the air. Steer to spin and pedal or brake to flip, then let go before you land so the bike straightens itself. Each clean landing raises your combo and adds boost. A bad landing costs you a few seconds, so in a close race a clean jump beats a risky trick."],
       ["h2", "Phone and controller"],
-      ["p", "On a phone, drag on the left half of the screen to steer and use the Pedal, Brake and Hop buttons on the right. Auto pedal is on by default, so you only have to steer. On a controller, RT pedals, LT brakes, A hops and the left stick steers and does tricks in the air."]
+      ["p", "On a phone, drag on the left half of the screen to steer and use the buttons on the right: Pedal, Brake, Hop, Boost and Shove. Auto pedal is on by default. On a controller, RT pedals, LT brakes, A hops, X boosts, Y shoves and the left stick steers."]
     ]
   }
 ]

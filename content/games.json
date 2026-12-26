@@ -667,24 +667,24 @@
       "Multiplayer",
       "3D",
       "Sports",
-      "Bikes",
-      "Stunts"
+      "Racing",
+      "Battle"
     ],
     "accent": "#ff5a36",
-    "short": "A downhill mountain-bike game for you and your friends. Drop into a forest trail, hit kickers, spin and flip in the air and race each other to the finish.",
+    "short": "A downhill mountain-bike race and battle for you and your friends. Grab boosts, shove rivals off their line, spin and flip off kickers, and be first to the finish.",
     "description": [
       "Loamline is a downhill mountain-bike game seen from behind your rider. Every trail is built from the same seed for everyone, so you and your friends ride the same corners, jumps and ponds at the same time and see each other on the trail with name tags.",
-      "There are three trails, each with its own time of day and look: Pine Gully on a golden afternoon with big kickers, Ember Ridge at dusk with glowing lanterns and fireflies, and Frost Hollow on a misty morning with reflecting ponds. A run is 2.4 km long with a checkpoint every 400 metres and a finish gate.",
-      "Ride over a kicker and you fly. In the air you can spin and flip, and if you land straight the trick scores points. Clean landings in a row raise your combo up to five times. Land sideways, crash into a tree or come down too hard and you bail, then start again just behind where you fell."
+      "In Race mode everyone lines up at the start, presses Ready and waits for the 3-2-1 countdown. The first rider to cross the finish wins and the race ends for everyone, with a ranking of who finished and how far the others got. Press Rematch to go again. Free ride lets you explore the trail on your own.",
+      "It is a battle as well as a race. Glowing boost pads on the trail throw you forward, and orbs along the way and above the jumps fill your boost meter, as do clean tricks. Ride up next to a rival and shove them: they slow down, and if they are in the air they bail. There are three trails: Pine Gully on a golden afternoon, Ember Ridge at dusk with lanterns and fireflies, and Frost Hollow on a misty morning with reflecting ponds."
     ],
     "features": [
-      "Ride together online: everyone on the same trail sees each other live",
-      "Crew codes and an invite link to ride with just your friends",
+      "Race mode: ready up, 3-2-1 countdown, and the first rider to the finish wins",
+      "Game over for everyone when someone wins, with a ranking and a Rematch button",
+      "Boost pads on the trail and a boost meter you fill with orbs and tricks",
+      "Shove riders next to you: they slow down, or bail if they are in the air",
+      "Crew codes and an invite link to race just your friends",
       "Three trails: golden afternoon, lantern-lit dusk and misty dawn",
-      "Kickers, spins, flips and a combo multiplier for clean landings",
-      "Checkpoints, a finish gate and your best score on each trail",
-      "Landing assist and auto pedal to make it easy to pick up",
-      "Reflecting ponds, glowing lanterns, light shafts through the trees and film-style colour looks",
+      "Kickers, spins, flips, a combo multiplier, landing assist and auto pedal",
       "Keyboard, touch with an on-screen stick, or a game controller with rumble"
     ],
     "controls": [
@@ -701,8 +701,20 @@
         "Hold and release Space, the Hop button, or A"
       ],
       [
+        "Boost",
+        "Shift or E, the Boost button, or X"
+      ],
+      [
+        "Shove a rider next to you",
+        "Q, the Shove button, or Y"
+      ],
+      [
         "Spin and flip in the air",
         "A and D to spin, W and S to flip; drag in the air; or the left stick"
+      ],
+      [
+        "Ready and start the race",
+        "Space and Enter, the Ready and Start buttons, or A and Start"
       ],
       [
         "Back to the trail",
@@ -711,16 +723,12 @@
       [
         "Menu and pause",
         "Esc or P, the Menu button, or Start"
-      ],
-      [
-        "Play with friends",
-        "Type the same crew code, or press Copy invite link and send it"
       ]
     ],
     "tips": [
-      "Keep pedalling into a kicker. The faster you hit it, the longer you stay in the air and the more time you have to spin or flip.",
-      "Let go of the steering before you land. The bike straightens itself towards the way you are flying, so a clean landing is easier than it looks.",
-      "Stay on the dirt trail. Grass and rocks slow you down a lot, and the trees beside the trail end your run."
+      "Save your boost for the straight after a corner, or use it right before a kicker to fly further.",
+      "Grab the orbs above the jumps. They fill more of your boost meter than the ones on the trail.",
+      "Shove a rival just as they take off from a kicker: if they are in the air, they bail. Keep your distance when someone rides up beside you."
     ],
     "playUrl": "https://chris2pr.com/play/loamline/",
     "orientation": "landscape",
