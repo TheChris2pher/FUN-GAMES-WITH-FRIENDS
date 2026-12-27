@@ -1,0 +1,11 @@
+Doodlemat credits
+
+Word meanings: WordNet 3.1, Copyright Princeton University, https://wordnet.princeton.edu/. Easy words have their own simple meanings.
+Word levels were sorted with SUBTLEX-US word frequencies (subtlex-word-frequencies, ISC).
+
+Auto draw pictures, simplified to lines and flat colors:
+- OpenMoji, https://openmoji.org/, CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/ . The simplified versions in words-data.js are shared under the same license.
+- game-icons.net, by Lorc, Delapouite and contributors, https://game-icons.net/, CC BY 3.0, https://creativecommons.org/licenses/by/3.0/
+- Tabler Icons (MIT), Lucide (ISC), Material Design Icons by Pictogrammers (Apache 2.0)
+
+Font: Jua, SIL Open Font License (JUA-FONT-LICENSE.txt).

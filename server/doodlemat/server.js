@@ -6,7 +6,6 @@ const crypto = require('node:crypto');
 const express = require('express');
 const { Server } = require('socket.io');
 const { Room } = require('./game/room');
-const { languages } = require('./game/words');
 const { publicRooms } = require('./game/config');
 
 const PORT = Number(process.env.PORT) || 3000;
@@ -27,13 +26,13 @@ const io = new Server(server, {
 const rooms = new Map();        // code -> Room
 const sockets = new Map();      // player id -> socket
 
-function makeRoom(isPublic, lang) {
+function makeRoom(isPublic, level) {
   if (rooms.size >= MAX_ROOMS) return null;
   const alphabet = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
   let code;
   do code = Array.from({ length: 6 }, () => alphabet[crypto.randomInt(alphabet.length)]).join(''); while (rooms.has(code));
   const room = new Room({
-    code, isPublic, lang,
+    code, isPublic, level,
     send: (id, event, data) => sockets.get(id)?.emit(event, data),
     onRemoved: id => {
       const s = sockets.get(id);
@@ -87,12 +86,11 @@ io.on('connection', socket => {
 
     const token = cleanId(req.token), device = cleanId(req.device);
     let room;
-    if (req.action === 'create') room = makeRoom(false, req.lang);
+    if (req.action === 'create') room = makeRoom(false, req.level);
     else if (req.action === 'play') {
       if (!publicRooms) return reply({ error: 'Public rooms are turned off.' });
-      const lang = languages.some(l => l.id === req.lang) ? req.lang : 'en';
-      room = [...rooms.values()].filter(r => r.isPublic && r.settings.lang === lang && !r.isFull && !r.banned.has(device))
-        .sort((a, b) => b.players.size - a.players.size)[0] || makeRoom(true, lang);
+      room = [...rooms.values()].filter(r => r.isPublic && !r.isFull && !r.banned.has(device))
+        .sort((a, b) => b.players.size - a.players.size)[0] || makeRoom(true, 'easy');
     } else {
       room = rooms.get(String(req.code).toUpperCase());
       if (!room) return reply({ error: 'There is no room with that code. Check the code, or create your own room.', gone: true });

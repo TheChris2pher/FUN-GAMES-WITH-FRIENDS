@@ -39,6 +39,7 @@
     <button class="btn" id="publicBtn" type="button" hidden>Play with anyone</button>
     <button class="btn" id="localBtn" type="button">Play on one screen</button>
   </form>
+  <p class="credits">Meanings from <a href="https://wordnet.princeton.edu/" target="_blank" rel="noopener">WordNet</a>. Auto draw pictures from <a href="https://openmoji.org/" target="_blank" rel="noopener">OpenMoji</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>), <a href="https://game-icons.net/" target="_blank" rel="noopener">game-icons.net</a> (<a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">CC BY 3.0</a>), Tabler, Lucide and Material Design Icons, simplified for drawing.</p>
 </main>
 
 <main id="room" hidden>
@@ -63,6 +64,10 @@
       </div>
       <button class="icon" id="saveBtn" type="button" aria-label="Save drawing as an image" title="Save drawing" hidden><svg viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg></button>
       <div id="overlay" hidden></div>
+    </div>
+    <div id="help" hidden>
+      <button class="btn" id="autoBtn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L15 9M13 7l4 4M18 3v4M16 5h4M7 4v3M5.500 5.500h3M19 13v3M17.500 14.500h3"/></svg><span>Draw it for me</span></button>
+      <p id="meaning"></p>
     </div>
     <div id="tools" hidden>
       <div id="colors" role="group" aria-label="Colors"></div>

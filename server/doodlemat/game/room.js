@@ -1,17 +1,17 @@
 'use strict';
 const crypto = require('node:crypto');
-const { getWords, languages } = require('./words');
+const { lexicon, LEVELS } = require('./words');
 
 const MODES = ['normal', 'hidden', 'combination'];
 const DEFAULTS = {
-  lang: 'en', maxPlayers: 8, drawTime: 80, rounds: 3, mode: 'normal',
+  level: 'easy', maxPlayers: 8, drawTime: 80, rounds: 3, mode: 'normal',
   wordCount: 3, hints: 2, customWords: '', onlyCustom: false
 };
 const RANGES = { maxPlayers: [2, 20], drawTime: [15, 240], rounds: [2, 10], wordCount: [1, 5], hints: [0, 5] };
 const MIN_CUSTOM_ONLY = 10;
 
 // How long each pause lasts, in milliseconds.
-const PAUSES = { roundStart: 2500, choosing: 15000, turnEnd: 6000, gameOver: 12000, publicStart: 4000, reconnect: 15000 };
+const PAUSES = { roundStart: 2500, choosing: 20000, turnEnd: 6000, gameOver: 12000, publicStart: 4000, reconnect: 15000 };
 
 const BOARD = { colors: 24, minSize: 2, maxSize: 60, maxOps: 40000, maxNumbers: 600000 };
 
@@ -51,7 +51,7 @@ function cleanSettings(current, patch) {
     const n = Math.round(Number(patch[key]));
     if (key in patch && Number.isFinite(n)) next[key] = Math.min(hi, Math.max(lo, n));
   }
-  if (languages.some(l => l.id === patch.lang)) next.lang = patch.lang;
+  if (LEVELS.some(l => l.id === patch.level)) next.level = patch.level;
   if (MODES.includes(patch.mode)) next.mode = patch.mode;
   if (typeof patch.customWords === 'string') next.customWords = patch.customWords.slice(0, 20000);
   if (typeof patch.onlyCustom === 'boolean') next.onlyCustom = patch.onlyCustom;
@@ -64,6 +64,7 @@ const int = (v, lo, hi) => Number.isInteger(v) && v >= lo && v <= hi;
 //   [0, first, color, size, x, y, x, y, ...]  part of a line (first = 1 starts a new line)
 //   [1, color, x, y]                          fill
 //   [2]                                       clear
+//   [3, first, color, [x, y, ...], ...]       filled shape, used by auto draw
 function validOp(op) {
   if (!Array.isArray(op)) return false;
   if (op[0] === 0) {
@@ -73,14 +74,20 @@ function validOp(op) {
     return true;
   }
   if (op[0] === 1) return op.length === 4 && int(op[1], 0, BOARD.colors - 1) && int(op[2], 0, 799) && int(op[3], 0, 599);
+  if (op[0] === 3) {
+    if (op.length < 4 || op.length > 63 || !int(op[1], 0, 1) || !int(op[2], 0, BOARD.colors - 1)) return false;
+    return op.slice(3).every(c => Array.isArray(c) && c.length >= 6 && c.length <= 1400 && c.length % 2 === 0 && c.every(v => int(v, -400, 1200)));
+  }
   return op[0] === 2 && op.length === 1;
 }
 
+const opSize = op => (op[0] === 3 ? op.slice(3).reduce((n, c) => n + c.length, 3) : op.length);
+
 class Room {
   /** send(playerId, event, data) delivers to one player; onEmpty(room) runs when the last player is gone. */
-  constructor({ code, isPublic = false, lang = 'en', send, onEmpty = () => {}, onRemoved = () => {} }) {
+  constructor({ code, isPublic = false, level = 'easy', send, onEmpty = () => {}, onRemoved = () => {} }) {
     Object.assign(this, { code, isPublic, send, onEmpty, onRemoved });
-    this.settings = cleanSettings(DEFAULTS, { lang });
+    this.settings = cleanSettings(DEFAULTS, { level });
     this.players = new Map();
     this.banned = new Set();
     this.hostId = null;
@@ -94,7 +101,7 @@ class Room {
 
   resetTurn() {
     this.drawerId = null; this.word = null; this.answers = []; this.mask = null; this.choices = null;
-    this.ops = []; this.opNumbers = 0; this.turnPoints = new Map(); this.rated = new Set();
+    this.help = null; this.ops = []; this.opNumbers = 0; this.turnPoints = new Map(); this.rated = new Set();
     this.result = null;
   }
 
@@ -172,11 +179,18 @@ class Room {
     const info = {
       phase: this.phase, round: this.round, rounds: this.settings.rounds, drawerId: this.drawerId,
       total: this.phaseMs || 0, remaining: this.phaseEnds ? Math.max(0, this.phaseEnds - Date.now()) : 0,
-      mask: this.mask, mode: this.settings.mode, result: this.result
+      mask: this.mask, mode: this.settings.mode, result: this.result, level: this.levelName()
     };
-    if (this.phase === 'choosing' && p.id === this.drawerId) info.choices = this.choices;
+    if (this.phase === 'choosing' && p.id === this.drawerId) info.choices = this.choices.map(words => words.map(word => ({ word, meaning: lexicon.meaning(word) })));
     if (this.phase === 'drawing' && this.knowsWord(p)) info.word = this.word;
+    if (this.phase === 'drawing' && p.id === this.drawerId) info.help = this.help;
     return info;
+  }
+  /** The level of this round, in words, for the start-of-round card. */
+  levelName() {
+    if (this.settings.onlyCustom) return '';
+    const i = lexicon.levelFor(this.settings.level, Math.max(1, this.round), this.settings.rounds);
+    return i < 0 ? 'Mixed' : LEVELS[i].label;
   }
   snapshot(p) {
     return {
@@ -242,8 +256,7 @@ class Room {
   startGame() {
     this.round = 0;
     this.used.clear();
-    const custom = parseCustom(this.settings.customWords);
-    this.pool = this.settings.onlyCustom ? custom : [...new Set([...custom, ...getWords(this.settings.lang)])];
+    this.custom = parseCustom(this.settings.customWords);
     for (const p of this.players.values()) { p.score = 0; p.drawnRound = 0; p.guessed = false; }
     this.nextRound();
   }
@@ -270,11 +283,16 @@ class Room {
   drawWords() {
     const perChoice = this.settings.mode === 'combination' ? 2 : 1;
     const need = this.settings.wordCount * perChoice;
-    let fresh = this.pool.filter(w => !this.used.has(w));
-    if (fresh.length < need) { this.used.clear(); fresh = [...this.pool]; }
-    const got = [];
-    while (got.length < need && fresh.length) got.push(...fresh.splice(crypto.randomInt(fresh.length), 1));
-    got.forEach(w => this.used.add(w));
+    const { onlyCustom, level, rounds } = this.settings;
+    let custom = this.custom.filter(w => !this.used.has(w));
+    if (onlyCustom && custom.length < need) { this.used.clear(); custom = [...this.custom]; }
+    const list = lexicon.levelFor(level, this.round, rounds), got = [];
+    while (got.length < need) {
+      // Half of the choices are custom words until they run out.
+      const own = custom.length && (onlyCustom || crypto.randomInt(2));
+      const w = own ? custom.splice(crypto.randomInt(custom.length), 1)[0] : lexicon.pick(list, this.used, n => crypto.randomInt(n));
+      this.used.add(w); got.push(w);
+    }
     const choices = [];
     for (let i = 0; i < got.length; i += perChoice) choices.push(got.slice(i, i + perChoice));
     return choices;
@@ -286,6 +304,7 @@ class Room {
 
   beginDrawing(parts) {
     this.word = parts.join(' + ');
+    this.help = parts.map(w => lexicon.help(w));
     this.answers = [normalize(parts.join('')), normalize([...parts].reverse().join(''))];
     this.choices = null;
     this.mask = this.settings.mode === 'hidden' ? null : [...this.word].map(ch => (isLetter(ch) ? '_' : ch));
@@ -320,7 +339,7 @@ class Room {
       p.score += gain;
       points.push({ id: p.id, gain });
     }
-    this.result = { word: this.word, reason, points: points.sort((a, b) => b.gain - a.gain) };
+    this.result = { word: this.word, meaning: this.help?.length === 1 ? this.help[0].meaning : '', reason, points: points.sort((a, b) => b.gain - a.gain) };
     this.sync();
     this.setPhase('turnEnd', PAUSES.turnEnd, () => this.nextTurn());
   }
@@ -346,7 +365,7 @@ class Room {
     const good = [];
     for (const op of ops) {
       if (!validOp(op) || this.ops.length >= BOARD.maxOps || this.opNumbers > BOARD.maxNumbers) continue;
-      this.ops.push(op); this.opNumbers += op.length; good.push(op);
+      this.ops.push(op); this.opNumbers += opSize(op); good.push(op);
     }
     if (good.length) this.broadcast('draw', good, p => p.id !== id);
   }
@@ -354,7 +373,7 @@ class Room {
   undo(id) {
     if (this.phase !== 'drawing' || id !== this.drawerId || !this.ops.length) return;
     let op;
-    do { op = this.ops.pop(); this.opNumbers -= op.length; } while (this.ops.length && op[0] === 0 && op[1] === 0);
+    do { op = this.ops.pop(); this.opNumbers -= opSize(op); } while (this.ops.length && (op[0] === 0 || op[0] === 3) && op[1] === 0);
     this.broadcast('undo', null, p => p.id !== id);
   }
 

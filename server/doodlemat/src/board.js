@@ -25,7 +25,7 @@ export class Board {
   undo() {
     if (!this.ops.length) return;
     let op;
-    do op = this.ops.pop(); while (this.ops.length && op[0] === 0 && op[1] === 0);
+    do op = this.ops.pop(); while (this.ops.length && (op[0] === 0 || op[0] === 3) && op[1] === 0);
     this.repaint();
   }
   wipe() { this.px.fill(0); this.rgba.fill(RGBA[0]); this.touch(0, 0, W - 1, H - 1); }
@@ -33,6 +33,7 @@ export class Board {
   paint(op) {
     if (op[0] === 2) this.wipe();
     else if (op[0] === 1) this.fill(op[2], op[3], op[1]);
+    else if (op[0] === 3) this.shape(op.slice(3), op[2]);
     else {
       if (op.length === 6) this.segment(op[4], op[5], op[4], op[5], op[3] / 2, op[2]);
       for (let i = 4; i + 3 < op.length; i += 2) this.segment(op[i], op[i + 1], op[i + 2], op[i + 3], op[3] / 2, op[2]);
@@ -50,6 +51,30 @@ export class Board {
       if (ex * ex + ey * ey <= rr) { this.px[i] = color; this.rgba[i] = c; }
     }
     this.touch(l, t, R, b);
+  }
+
+  // Fills a shape made of closed outlines; an outline inside another one makes a hole.
+  shape(outlines, color) {
+    let top = H, bottom = 0;
+    const edges = [];
+    for (const o of outlines) for (let i = 0, n = o.length; i < n; i += 2) {
+      const x0 = o[i], y0 = o[i + 1], x1 = o[(i + 2) % n], y1 = o[(i + 3) % n];
+      if (y0 === y1) continue;
+      edges.push(y0 < y1 ? [x0, y0, x1, y1] : [x1, y1, x0, y0]);
+      top = Math.min(top, y0, y1); bottom = Math.max(bottom, y0, y1);
+    }
+    top = Math.max(0, top); bottom = Math.min(H, bottom);
+    if (top >= bottom) return;
+    for (let y = top; y < bottom; y++) {
+      const m = y + 0.5, xs = [];
+      for (const [x0, y0, x1, y1] of edges) if (m > y0 && m < y1) xs.push(x0 + (m - y0) * (x1 - x0) / (y1 - y0));
+      xs.sort((a, b) => a - b);
+      for (let k = 0; k + 1 < xs.length; k += 2) {
+        const from = Math.max(0, Math.ceil(xs[k] - 0.5)), to = Math.min(W - 1, Math.floor(xs[k + 1] - 0.5));
+        for (let x = from, i = y * W + from; x <= to; x++, i++) { this.px[i] = color; this.rgba[i] = RGBA[color]; }
+      }
+    }
+    this.touch(0, top, W - 1, bottom - 1);
   }
 
   fill(x, y, color) {

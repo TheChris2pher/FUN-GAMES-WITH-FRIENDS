@@ -3,7 +3,8 @@ import { avatarSVG, randomAvatar, COUNTS } from './avatar.js';
 import { play, setSound } from './sound.js';
 import { io } from 'socket.io-client';
 import config from '../game/config.js';
-import words from '../game/words.js';
+import { Lexicon, LEVELS } from '../game/lexicon.js';
+import { plan } from './autodraw.js';
 
 const $ = id => document.getElementById(id);
 const el = (tag, props = {}, ...kids) => {
@@ -30,7 +31,12 @@ const token = tab('token') || newId(); tab('token', token);
 const away = location.protocol === 'file:' || /(^|\.)chris2pr\.com$/.test(location.hostname);
 const socket = io(away ? config.server : undefined, { autoConnect: false, timeout: 60000, reconnectionDelayMax: 3000 });
 const emit = (event, ...args) => (S?.local ? localGame[event]?.(...args) : socket.emit(event, ...args));
-const languages = words.languages;
+let lexicon = null;
+// The word list is big, so it is only loaded for one-screen mode. Online, the server sends what is needed.
+const loadWords = () => (lexicon ? Promise.resolve() : new Promise((ok, fail) => {
+  const s = el('script', { src: 'words-data.js?v=__WORDS_VERSION__', onerror: fail, onload: () => { lexicon = new Lexicon(globalThis.DOODLEMAT_WORDS); ok(); } });
+  document.head.append(s);
+}));
 let S = null;                 // the room as this player sees it; null on the home screen
 let deadline = 0, lastTick = 0;
 const muted = new Set();
@@ -61,6 +67,7 @@ function showHome(error) {
   $('room').hidden = true; $('home').hidden = false; $('offline').hidden = true;
   if ($('playerDialog').open) $('playerDialog').close();
   const code = inviteCode();
+  $('localBtn').disabled = false;
   $('createBtn').textContent = code ? "Join your friend's room" : 'Create room';
   $('codeRow').hidden = $('localBtn').hidden = !!code;
   $('publicBtn').hidden = !!code || !config.publicRooms;
@@ -82,7 +89,7 @@ function join(req) {
 }
 function sendJoin() {
   const req = pending;
-  socket.timeout(10000).emit('join', { name: $('name').value, avatar, token, device, lang: local('lang') || 'en', ...req }, (err, res) => {
+  socket.timeout(10000).emit('join', { name: $('name').value, avatar, token, device, level: local('level') || 'easy', ...req }, (err, res) => {
     if (pending !== req) { if (!err && res.snapshot) socket.emit('leave'); return; }
     if (err) return showHome("The server didn't answer. Check your connection and try again.");
     if (!res.snapshot) {
@@ -218,6 +225,7 @@ function setState(st, quiet) {
   $('stage').classList.toggle('lobby', st.phase === 'lobby');
   $('board').classList.toggle('live', drawing());
   $('tools').hidden = !drawing();
+  stopAuto(); renderHelp();
   $('saveBtn').hidden = st.phase !== 'turnEnd' || !board.ops.length;
   renderTools(); renderPlayers(); renderWord(); renderRating(); renderOverlay(); updateInput();
   if (S.local) renderLocalPanel();
@@ -283,15 +291,17 @@ function renderOverlay() {
   let kids = null;
   if (st.phase === 'lobby') return S.local ? renderLocalSetup() : renderLobby();
   if (st.phase === 'pass') kids = passCard();
-  if (st.phase === 'roundStart') kids = [el('h2', { textContent: `Round ${st.round}` })];
+  if (st.phase === 'roundStart') kids = [el('h2', { textContent: `Round ${st.round}` }), st.level ? el('p', { textContent: `${st.level} words` }) : null];
   if (st.phase === 'choosing') {
     if (st.choices) kids = [el('h2', { textContent: S.settings.mode === 'combination' ? 'Choose two words to draw together' : 'Choose a word to draw' }),
-      el('div', { className: 'choices' }, ...st.choices.map((c, i) => el('button', { className: 'btn primary', type: 'button', textContent: c.join(' + '), onclick: () => emit('choose', i) })))];
+      el('div', { className: 'choices' }, ...st.choices.map((c, i) => el('div', { className: 'choice' },
+        el('button', { className: 'btn primary', type: 'button', textContent: c.map(x => x.word).join(' + '), onclick: () => emit('choose', i) }),
+        ...c.filter(x => x.meaning).map(x => el('span', { textContent: (c.length > 1 ? `${x.word}: ` : '') + x.meaning })))))];
     else kids = [face(S.players.find(p => p.id === st.drawerId)?.avatar, 'bigface'), el('h2', { textContent: `${nameOf(st.drawerId)} is choosing a word` })];
   }
   if (st.phase === 'turnEnd') {
     const why = { allGuessed: 'Everyone guessed it!', time: "Time's up!", drawerLeft: 'The drawer left.' }[st.result.reason] ?? st.result.reason;
-    kids = [el('p', { textContent: why }), el('h2', { textContent: st.result.word }),
+    kids = [el('p', { textContent: why }), el('h2', { textContent: st.result.word }), st.result.meaning ? el('p', { className: 'note', textContent: st.result.meaning }) : null,
       el('ul', { className: 'gains' }, ...st.result.points.map(g => el('li', {}, el('span', { textContent: nameOf(g.id) }),
         el('span', { className: g.gain ? 'up' : 'zero', textContent: g.gain ? `+${g.gain}` : '0' })))), S.local ? nextButton('Next turn', nextLocalTurn) : null];
   }
@@ -307,7 +317,7 @@ function renderOverlay() {
 }
 
 const OPTIONS = [
-  ['lang', 'Word language', null],
+  ['level', 'Word level', LEVELS.map(l => l.id), id => LEVELS.find(l => l.id === id).label],
   ['maxPlayers', 'Players', Array.from({ length: 19 }, (_, i) => i + 2)],
   ['drawTime', 'Draw time', [15, 20, 30, 40, 50, 60, 70, 80, 90, 100, 120, 150, 180, 210, 240], v => `${v} sec`],
   ['rounds', 'Rounds', [2, 3, 4, 5, 6, 7, 8, 9, 10]],
@@ -330,9 +340,9 @@ function renderLobby() {
   }
   // Someone is typing custom words: leave the form alone.
   if (document.activeElement?.id === 'customWords' && box.contains(document.activeElement)) return;
-  const host = isHost(), s = S.settings, change = patch => { if (patch.lang) local('lang', patch.lang); socket.emit('settings', patch); };
+  const host = isHost(), s = S.settings, change = patch => { if (patch.level) local('level', patch.level); socket.emit('settings', patch); };
   const row = ([key, label, values, fmt = String]) => {
-    const list = key === 'lang' ? languages.map(l => [l.id, l.label]) : values.map(v => [v, fmt(v)]);
+    const list = values.map(v => [v, fmt(v)]);
     return el('label', {}, label, el('select', { disabled: !host, onchange: e => change({ [key]: e.target.value }) }, ...list.map(([v, t]) => new Option(t, v, false, v === s[key]))));
   };
   const custom = el('textarea', { id: 'customWords', disabled: !host, value: s.customWords, maxLength: 20000, placeholder: host ? 'Separate words with commas, like: my cat, Friday pizza, our teacher' : s.customCount ? `${s.customCount} added. Only the host can see them.` : 'None added', onchange: e => change({ customWords: e.target.value }) });
@@ -358,12 +368,40 @@ function renderLobby() {
     error, host ? start : el('p', { textContent: `${nameOf(S.hostId)} can change the settings and start the game.` })));
 }
 
+/* ---------- Help for the drawer: meaning and auto draw ---------- */
+let autoTimer = null;
+function helpText() {
+  return (S.state.help || []).map(h => [S.state.help.length > 1 ? `${h.word}:` : '', h.meaning, h.like ? `(Picture shows: ${h.like})` : ''].filter(Boolean).join(' ')).join('; ');
+}
+function renderHelp() {
+  $('help').hidden = !drawing();
+  if (!drawing()) return;
+  const can = (S.state.help || []).some(h => h.lines);
+  $('autoBtn').disabled = !can || !!autoTimer;
+  $('autoBtn').querySelector('span').textContent = autoTimer ? 'Drawing' : 'Draw it for me';
+  // On one screen everybody can read this line, so the meaning only shows while the drawer holds the word.
+  $('meaning').textContent = S.local ? "Don't know how to draw it? Press the button." : can ? helpText() : 'Custom words have no picture or meaning.';
+}
+function stopAuto() { clearInterval(autoTimer); autoTimer = null; }
+$('autoBtn').onclick = () => {
+  if (!drawing() || autoTimer || pen.busy()) return;
+  pen.flush();
+  const steps = plan(S.state.help, !board.ops.length);
+  autoTimer = setInterval(() => {
+    const step = steps.shift();
+    if (!step || !drawing()) { stopAuto(); renderHelp(); return; }
+    for (const op of step) board.apply(op);
+    emit('draw', step);
+  }, 60);
+  renderHelp();
+};
+
 /* ---------- Drawing tools ---------- */
 const tool = { kind: 'brush', color: 12, size: 8 };
 const SIZES = [4, 8, 16, 28, 44];
-const pen = attachPen(board, () => (drawing() ? tool : null), ops => emit('draw', ops));
-const undo = () => { if (!drawing() || pen.busy() || !board.ops.length) return; pen.flush(); board.undo(); emit('undo'); };
-const clear = () => { if (!drawing() || pen.busy() || !board.ops.length) return; pen.flush(); board.apply([2]); emit('draw', [[2]]); };
+const pen = attachPen(board, () => (drawing() && !autoTimer ? tool : null), ops => emit('draw', ops));
+const undo = () => { if (!drawing() || autoTimer || pen.busy() || !board.ops.length) return; pen.flush(); board.undo(); emit('undo'); };
+const clear = () => { if (!drawing() || autoTimer || pen.busy() || !board.ops.length) return; pen.flush(); board.apply([2]); emit('draw', [[2]]); };
 const ICONS = {
   brush: '<svg viewBox="0 0 24 24"><path d="M4 20l1-4L16.500 4.500 19.500 7.500 8 19z"/></svg>',
   erase: '<svg viewBox="0 0 24 24"><path d="M9 20l-5-5L14 5l6 6-9 9zM9 10l6 6M9 20h11"/></svg>',
@@ -465,10 +503,13 @@ $('soundBtn').onclick = () => { soundOn = !soundOn; local('sound', soundOn); ren
 renderSound();
 /* ---------- One screen: pass the device around, guess out loud ---------- */
 let localTimer;
-const localSetup = { lang: 'en', drawTime: 60, rounds: 2, ...local('localSetup') };
+const localSetup = { level: 'easy', drawTime: 60, rounds: 2, ...local('localSetup') };
 const seat = (name, look) => ({ id: newId(), name, avatar: look, score: 0, guessed: false, connected: true });
-function openLocal() {
+async function openLocal() {
   stopJoining(); socket.disconnect();
+  $('localBtn').disabled = true;
+  try { await loadWords(); } catch { return showHome('The word list did not load. Check your connection and try again. If you opened a file, keep words-data.js next to index.html.'); }
+  $('localBtn').disabled = false;
   local('name', $('name').value.trim());
   S = { local: true, you: null, hostId: null, settings: localSetup, state: { phase: 'lobby' }, players: [seat($('name').value.trim() || 'Player 1', avatar), seat('Player 2', randomAvatar())] };
   $('home').hidden = true; $('room').hidden = false; $('chat').hidden = true; $('localPanel').hidden = false;
@@ -494,11 +535,11 @@ function renderLocalSetup() {
     x.setAttribute('aria-label', `Remove ${p.name}`);
     names.append(el('div', {}, input, x));
   });
-  const pickOne = (key, label, options) => el('label', {}, label, el('select', { onchange: e => { localSetup[key] = key === 'lang' ? e.target.value : +e.target.value; local('localSetup', localSetup); } },
+  const pickOne = (key, label, options) => el('label', {}, label, el('select', { onchange: e => { localSetup[key] = key === 'level' ? e.target.value : +e.target.value; local('localSetup', localSetup); } },
     ...options.map(([v, t]) => new Option(t, v, false, v === localSetup[key]))));
   box.replaceChildren(el('div', { className: 'inner' }, el('h2', { textContent: "Who's playing?" }), names,
     S.players.length < 10 ? el('button', { type: 'button', className: 'btn', textContent: 'Add a player', onclick: () => { S.players.push(seat(`Player ${S.players.length + 1}`, randomAvatar())); redraw(); } }) : null,
-    el('div', { className: 'settings' }, pickOne('lang', 'Word language', languages.map(l => [l.id, l.label])), pickOne('drawTime', 'Draw time', [30, 45, 60, 90, 120].map(v => [v, `${v} sec`])), pickOne('rounds', 'Rounds', [1, 2, 3, 4, 5].map(v => [v, v]))),
+    el('div', { className: 'settings' }, pickOne('level', 'Word level', LEVELS.map(l => [l.id, l.label])), pickOne('drawTime', 'Draw time', [30, 45, 60, 90, 120].map(v => [v, `${v} sec`])), pickOne('rounds', 'Rounds', [1, 2, 3, 4, 5].map(v => [v, v]))),
     nextButton('Start game', () => { S.players.forEach(p => { p.score = 0; }); S.used = new Set(); S.round = 1; S.turn = 0; passTurn(); })));
 }
 function passTurn() { S.you = null; board.load([]); localPhase({ phase: 'pass', drawerId: drawerNow().id }); }
@@ -507,17 +548,18 @@ function passCard() {
   return [face(p.avatar, 'bigface'), el('h2', { textContent: `Pass the screen to ${p.name}` }), el('p', { textContent: 'Everyone else, look away while the word is picked.' }), nextButton('Show my words', showChoices)];
 }
 function showChoices() {
-  let list = words.getWords(localSetup.lang).filter(w => !S.used.has(w));
-  const choices = [];
-  while (choices.length < 3) choices.push(list.splice(Math.floor(Math.random() * list.length), 1));
-  choices.forEach(c => S.used.add(c[0]));
+  const list = lexicon.levelFor(localSetup.level, S.round, localSetup.rounds), choices = [];
+  while (choices.length < 3) {
+    const word = lexicon.pick(list, S.used, n => Math.floor(Math.random() * n));
+    S.used.add(word); choices.push([{ word, meaning: lexicon.meaning(word) }]);
+  }
   S.you = drawerNow().id;
   localPhase({ phase: 'choosing', drawerId: S.you, choices });
 }
 const localGame = {
   choose(i) {
-    const word = S.state.choices[i][0];
-    localPhase({ phase: 'drawing', drawerId: S.you, word, mask: [...word].map(c => (/[\p{L}\p{N}]/u.test(c) ? '_' : c)) }, localSetup.drawTime * 1000, () => endLocalTurn());
+    const { word } = S.state.choices[i][0];
+    localPhase({ phase: 'drawing', drawerId: S.you, word, help: [lexicon.help(word)], mask: [...word].map(c => (/[\p{L}\p{N}]/u.test(c) ? '_' : c)) }, localSetup.drawTime * 1000, () => endLocalTurn());
   }
 };
 function endLocalTurn(winner) {
@@ -528,7 +570,7 @@ function endLocalTurn(winner) {
     winner.score += pts;
   }
   const points = S.players.map(p => ({ id: p.id, gain: gain.get(p) || 0 })).sort((a, b) => b.gain - a.gain);
-  localPhase({ phase: 'turnEnd', drawerId: d.id, result: { word, reason: winner ? `${winner.name} guessed it!` : "Time's up!", points } });
+  localPhase({ phase: 'turnEnd', drawerId: d.id, result: { word, meaning: lexicon.meaning(word), reason: winner ? `${winner.name} guessed it!` : "Time's up!", points } });
 }
 function nextLocalTurn() {
   if (++S.turn >= S.players.length) { S.turn = 0; S.round++; }
@@ -546,6 +588,7 @@ function renderLocalPanel() {
 function renderPeek(show) {
   $('wordLabel').textContent = show ? 'Draw this' : 'Drawer: hold to see the word';
   $('word').removeAttribute('aria-label');
+  $('meaning').textContent = show ? helpText() : "Don't know how to draw it? Press the button.";
   if (show) $('word').textContent = S.state.word;
   else $('word').replaceChildren(...S.state.mask.map(c => el('span', { textContent: c === ' ' ? '\u00a0' : c })));
 }
