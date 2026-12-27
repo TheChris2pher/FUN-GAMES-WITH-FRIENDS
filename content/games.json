@@ -23,9 +23,9 @@
       "6 vehicles and 6 characters",
       "8 tracks plus a battle arena",
       "Dynamic weather and time of day",
-        "Ultra graphics: reflections, glowing lights and sun rays",
-        "Real 3D car models and roadside scenery",
-        "Accounts that save your progress and garage",
+      "Ultra graphics: reflections, glowing lights and sun rays",
+      "Real 3D car models and roadside scenery",
+      "Accounts that save your progress and garage",
       "Career, Time Trial and Free Roam",
       "Keyboard, gamepad and touch controls"
     ],
@@ -436,16 +436,18 @@
     "short": "One player draws a word and everyone else races to guess it. Make a room for up to 20 friends, or pass one phone around.",
     "description": [
       "Doodlemat is a drawing and guessing party game. When it is your turn, you pick a word and draw it. Everyone else types guesses, and the faster you get it, the more points you earn. Only players who guess the word score.",
-      "To play online, create a room and send the six-character code or the invite link. Friends join from their own phone or computer. The host sets the draw time, rounds, word choices, hints and language, and can add custom words that only the host can see.",
-      "In the same place? Choose Play on one screen. Pass the device to the drawer, shout your guesses, and tap whoever got it right. No connection is needed once the page is open."
+      "There are over 11,000 English words in four levels, from Easy for beginners to Expert. The player who draws sees the meaning of each word, so you can learn new words while you play. If you don't know how to draw a word, press Draw it for me and the game draws it.",
+      "To play online, create a room and send the six-character code or the invite link. Friends join from their own phone or computer. The host sets the word level, draw time, rounds, word choices and hints, and can add custom words that only the host can see.",
+      "In the same place? Choose Play on one screen. Pass the device to the drawer, shout your guesses, and tap whoever got it right."
     ],
     "features": [
       "Online rooms for 2 to 20 players with a share code and invite link",
+      "Over 11,000 English words in four levels, Easy to Expert",
+      "The meaning of every word for the player who draws",
+      "Draw it for me: the game draws the word when you are stuck",
       "One-screen mode for parties and family",
-      "Over 1,000 words in English and Korean, plus your own custom words",
       "Three modes: Normal, Hidden and Combination",
-      "24 colors, five brush sizes, fill, eraser and undo",
-      "Build your own avatar"
+      "24 colors, five brush sizes, fill, eraser and undo"
     ],
     "controls": [
       [
@@ -465,6 +467,10 @@
         "1 to 5 or tap a dot"
       ],
       [
+        "Stuck on a word",
+        "Press Draw it for me"
+      ],
+      [
         "Guess",
         "Type in the chat box and press Enter"
       ],
@@ -476,7 +482,7 @@
     "tips": [
       "Guess early and often. Wrong guesses cost nothing, and you are told when one is close.",
       "When you draw, start with the big shape and add the detail that gives it away.",
-      "Use fill for large areas so you have more time for the important parts."
+      "New to English? Start on Easy, or pick Easy to Expert to get harder words each round."
     ],
     "playUrl": "https://chris2pr.com/play/doodlemat/",
     "orientation": "any",
@@ -489,7 +495,11 @@
       ],
       [
         "doodlemat-draw.webp",
-        "Your turn to draw"
+        "The meaning and the auto draw button for the player who draws"
+      ],
+      [
+        "doodlemat-choose.webp",
+        "Each word comes with a simple meaning"
       ],
       [
         "doodlemat-room.webp",
