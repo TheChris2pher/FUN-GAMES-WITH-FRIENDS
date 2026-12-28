@@ -210,5 +210,63 @@
       ["h2", "Phone and controller"],
       ["p", "On a phone, drag on the left half of the screen to steer and use the buttons on the right: Pedal, Brake, Hop, Boost and Shove. Auto pedal is on by default. On a controller, RT pedals, LT brakes, A hops, X boosts, Y shoves and the left stick steers."]
     ]
+  },
+  {
+    "slug": "sinking-island-tips",
+    "game": "sinking-island",
+    "title": "How to win at Sinking Island",
+    "desc": "When to stop early, how to cut off a rival and why saving a Jump can win the last turn.",
+    "date": "2026-12-28",
+    "read": 2,
+    "body": [
+      [
+        "p",
+        "You roll a six. Three hops away is a chest, and just beyond it is a patch of grass with only one way in. Do you spend all six hops? Usually, the best move is to grab the chest and stop. The extra steps could leave you on the wrong side of the water."
+      ],
+      [
+        "h2",
+        "Start a match with friends"
+      ],
+      [
+        "p",
+        "Choose New game with the people icon. Set Total players to four and Human players to two for a match with a friend and two bots. Enter names if you like, start the game and pass the device when the next name appears. For a two-person duel, set both numbers to two."
+      ],
+      [
+        "h2",
+        "Count exits before you hop"
+      ],
+      [
+        "p",
+        "A roll is the most you can move. You must make one hop if you can. After that you can end your turn early. Before you tap a tile, count the open neighbors it will have once your current tile sinks. Two exits give you a backup if a rival blocks one."
+      ],
+      [
+        "h2",
+        "Turn a bridge into a trap"
+      ],
+      [
+        "p",
+        "Look for a single tile connecting two groups of land. If you cross that tile and leave it, the bridge disappears. Try to finish on the larger side. If a rival is already on the small side, every hop costs them a piece of their remaining space."
+      ],
+      [
+        "h2",
+        "Keep an escape in reserve"
+      ],
+      [
+        "p",
+        "A chest gives you one power. Opening another replaces it. Jump lets you land two spaces away for the cost of one hop, even across water. If you are surrounded when your turn begins, a saved Jump can keep you in the game as long as a landing spot is free."
+      ],
+      [
+        "p",
+        "Smash sinks an unoccupied tile without costing a hop. If an opponent has only one way out, remove that tile before moving. You can also destroy a chest that someone else is about to reach."
+      ],
+      [
+        "h2",
+        "Watch the tide"
+      ],
+      [
+        "p",
+        "Enable High Tide in New game to sink extra empty coastal tiles after each round. The coast changes as holes open in the board. A narrow strip that looks safe now could disappear before your next roll. Stay near a cluster of open tiles."
+      ]
+    ]
   }
 ]

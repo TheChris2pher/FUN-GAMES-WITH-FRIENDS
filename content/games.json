@@ -766,5 +766,81 @@
     "added": "2026-12-26",
     "icon": "🚵",
     "thumb": "loamline-thumb.webp"
+  },
+  {
+    "slug": "sinking-island",
+    "title": "Sinking Island",
+    "genre": "Board game",
+    "tags": [
+      "Multiplayer",
+      "Local",
+      "Strategy",
+      "Dice",
+      "Solo",
+      "Party",
+      "Survival"
+    ],
+    "accent": "#22d3c5",
+    "short": "Roll the die and hop across an island that sinks behind you. Trap your friends on one shared screen or take on the bots.",
+    "description": [
+      "The fox is one hop from a treasure chest. The trouble is, getting there means sinking the only bridge back. Every step in Sinking Island leaves open water behind you. If your turn starts with no way out, you sink too. The last player on the island wins.",
+      "Roll for a movement limit, then choose your route one tile at a time. You can stop after your first hop. A six gives you room to cross the island or the chance to take a single step and leave a rival stranded.",
+      "The first match puts you up against three bots. For a game with friends, open New game, set the total and the number of human players, and pass the device after each turn. Bots fill any remaining seats. There are no online rooms in this game."
+    ],
+    "features": [
+      "Solo play against bots or 2 to 8 players sharing one screen",
+      "Three board sizes based on player count, with 37, 61 or 91 tiles",
+      "Jump across gaps or use Smash to cut off a rival",
+      "Optional High Tide mode sinks extra coastal tiles after each round",
+      "Touch, mouse and keyboard controls"
+    ],
+    "controls": [
+      [
+        "Roll",
+        "Press Roll Dice or Space"
+      ],
+      [
+        "Hop",
+        "Tap a glowing tile or use Q and W for the upper pair, A and D for left and right, and Z and X for the lower pair"
+      ],
+      [
+        "Use a power",
+        "After rolling, tap Jump or Smash, or press F. Choose a highlighted target."
+      ],
+      [
+        "Stop early",
+        "After a hop, choose End Turn or press Space"
+      ],
+      [
+        "Pause",
+        "Tap the pause button or press Esc"
+      ]
+    ],
+    "tips": [
+      "Look for two exits before crossing a narrow bridge. Your starting tile disappears as soon as you leave.",
+      "If a rival has only one open neighbor, Smash can remove it. Check whether they have Jump first.",
+      "Turn on High Tide in New game for a shorter match."
+    ],
+    "playUrl": "https://chris2pr.com/play/sinking-island/",
+    "orientation": "any",
+    "cover": "sinking-island-cover.webp",
+    "og": "sinking-island-og.jpg",
+    "screenshots": [
+      [
+        "sinking-island-board.webp",
+        "Four rivals and five treasure chests on a fresh island"
+      ],
+      [
+        "sinking-island-path.webp",
+        "The fox can reach the glowing tiles in one hop"
+      ],
+      [
+        "sinking-island-jump.webp",
+        "Blue tiles show where Jump can take the fox across a gap"
+      ]
+    ],
+    "added": "2026-12-28",
+    "icon": "🏝️",
+    "thumb": "sinking-island-thumb.webp"
   }
 ]
