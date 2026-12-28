@@ -1,0 +1,60 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Sinking Island</title><link rel="icon" href="data:,">
+<style>
+@font-face{font-family:N;src:url(n.ttf)}*{box-sizing:border-box;user-select:none;-webkit-tap-highlight-color:transparent}body{margin:0;background:#099bd3;color:white;font:700 16px N,Arial,sans-serif;overscroll-behavior:none;touch-action:manipulation}
+body,main,#sea,#play,#sky{position:absolute;inset:0;overflow:hidden;width:100%;height:100%}#play{touch-action:none}#sea,#sky{pointer-events:none}
+button,input{font:inherit;color:inherit;border:none}button{cursor:pointer;padding:0;display:flex;justify-content:center;align-items:center;gap:8px;transition:filter .16s,transform .16s;white-space:nowrap}button:enabled:hover{filter:brightness(1.1);transform:translateY(-2px)}button:enabled:active{transform:translateY(2px) scale(.97)}button:focus-visible,input:focus-visible{outline:3px solid #fff481;outline-offset:3px}
+svg{width:1.27em;height:1.27em;fill:currentColor;flex:none}
+:root{--ink:#092f55;--sun:#ffde3c;--edge:clamp(14px,2.2vw,40px);--top:clamp(16px,3.2vh,32px)}
+#logo{position:absolute;top:calc(var(--top) - 5px);left:var(--edge);width:clamp(158px,16.3vw,285px);transform:rotate(-6deg);pointer-events:none}
+.glass,#status,nav button,#dock,.panel,.person,.minor{background:linear-gradient(#104b74f7,#072f58f7);border:2px solid #66d7efc9;box-shadow:0 4px 0 #04325599,0 7px 15px #00457947,inset 0 2px 0 #ffffff18}
+nav,#status,#dock,.person,.line,.row{display:flex;align-items:center}#status,nav{position:absolute;top:var(--top);height:48px;gap:10px}#status{left:50%;transform:translateX(-50%);border-radius:34px;padding:0 20px;white-space:nowrap;gap:10px;font-size:18px;letter-spacing:.1px;-webkit-text-stroke:.5px}
+#status i{height:21px;width:2px;background:#80cce55c;margin:0 6px;border-radius:2px}#status svg{color:#ffe354}#status canvas{width:28px;margin-right:-3px}
+nav{right:var(--edge)}nav button,.round{width:47px;height:47px;border-radius:50%;font-size:19px}nav #setup{width:auto;padding:0 16px;border-radius:28px;font-size:16px;-webkit-text-stroke:.45px}
+#roster{position:absolute;left:var(--edge);top:49%;transform:translateY(-50%);display:grid;gap:13px;pointer-events:none}
+.person{border-radius:40px;height:55px;gap:8px;padding-right:14px;width:clamp(152px,12vw,188px);font-size:18px;-webkit-text-stroke:.5px;border-color:#69cdefa3;transition:.25s}
+.face{display:block;width:58px;height:58px;border-radius:100%;background:var(--c);border:3px solid #eaffff;box-shadow:0 3px 0 #09285066,inset 0 3px #ffffff4d;object-fit:cover;flex:none}
+.person .face{margin-left:-4px}.person span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}.person svg{width:20px;color:#92d4ed}
+.person.current{border-color:#ffeb6d;background:linear-gradient(#fff991,#ffcf31);color:var(--ink);box-shadow:0 4px 0 #e9911a,0 6px 14px #00457955;transform:translateX(6px)}.current .face{border-color:#ffe253}.current svg{color:#af6a0e}.out{opacity:.6;filter:grayscale(.65)}.out span{text-decoration:line-through}
+#dock{position:absolute;bottom:var(--top);left:50%;transform:translateX(-50%);border-radius:29px;padding:11px 13px 13px;gap:14px;max-width:97vw;min-height:88px;border:3px solid #80e5f5}
+.copy{min-width:158px;flex:1 0 auto}.copy strong{display:block;font-size:24px;line-height:1.2;-webkit-text-stroke:.95px;white-space:nowrap;letter-spacing:.3px}.copy small{font-size:15px;color:#afe8fa;white-space:nowrap}
+.sun,.minor{border-radius:18px;min-height:54px;padding:0 20px;font-size:19px;-webkit-text-stroke:.55px}
+.sun{color:#103257;background:linear-gradient(#ffed70,#ffcd20 80%);box-shadow:inset 0 3px 0 #fff8a6,0 5px 0 #e98712,0 7px 0 #051e45;border:2px solid #ffdf40;letter-spacing:.2px;margin-bottom:4px}
+#roll{min-width:180px;height:60px;font-size:23px;-webkit-text-stroke:1px;gap:12px}
+.die{width:34px;height:34px;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);border-radius:9px;padding:4px;background:white;box-shadow:0 3px 0 #bdd5ee,0 4px 3px #00274c60;transform:rotate(-14deg);flex:none}.die b{background:var(--ink);border-radius:50%;margin:1px}.tumble{animation:spin .32s linear infinite}@keyframes spin{to{transform:rotate(346deg)}}
+#roll:disabled{background:#22567c;color:#d6faff;box-shadow:inset 0 2px #236595;border-color:#427ca3}
+#ability{background:linear-gradient(#b170ff,#6830cb);box-shadow:0 3px #451a85;min-height:56px;color:white;border-color:#e1c6ff;padding:0 12px;font-size:16px;flex-direction:column;gap:0}
+#ability.on{color:#ffe264;border-color:#fff283}#ability:disabled{filter:saturate(.4)}
+#toast{pointer-events:none;position:absolute;bottom:calc(var(--top) + 108px);left:50%;border-radius:24px;background:#072f56f0;box-shadow:0 4px 0 #06274644;white-space:nowrap;padding:8px 20px;transform:translate(-50%,8px);opacity:0;transition:.2s;font-size:18px;-webkit-text-stroke:.4px}#toast.show{opacity:1;transform:translate(-50%,0)}
+#shade{position:absolute;inset:0;background:#02244b94;backdrop-filter:blur(5px);display:grid;place-items:center;padding:13px}
+.panel{width:min(420px,96vw);max-height:94dvh;overflow:auto;padding:24px;border-radius:30px;text-align:center;border:3px solid #95f2fd;position:relative;animation:pop .22s ease-out}
+@keyframes pop{from{transform:scale(.85);opacity:0}}
+.panel h1{font-size:32px;margin:0 0 14px;text-shadow:0 3px #052347;-webkit-text-stroke:1px;color:#ffdf46}.panel p{margin:10px 0 18px;color:#bdecfa}.close{position:absolute;right:14px;top:14px;width:38px;height:38px;border-radius:50%;background:#00203c77;font-size:18px}
+.line,.row{justify-content:space-between;gap:10px;margin:12px 0}.line{text-align:left;line-height:1.4}.line svg{width:36px;height:36px;color:var(--sun);margin-right:6px}.line div{flex:1}.line b{color:#ffde45}
+.row{background:#00294f99;border-radius:19px;padding:7px 10px 7px 17px;font-size:18px}.row button{border-radius:12px;width:39px;height:38px;background:#176594}.row button:disabled{opacity:.35}.row span{flex:1;text-align:left}.row strong{min-width:24px}
+.panel>.sun,.panel>.minor{width:100%;margin-top:15px}.names{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.names label{display:flex;gap:4px;align-items:center}.names .face{width:38px;height:38px;border-width:2px}input{width:100%;min-width:0;border-radius:12px;background:#012445aa;padding:9px;user-select:text}.victor{width:124px;height:124px;margin:0 auto 10px}.hint{color:#a7e5fc;font-size:14px}.panel .boardrow{display:flex;justify-content:space-between;align-items:center;gap:14px;margin:7px 0}.boardrow .face{width:34px;height:34px;border-width:1px}.boardrow span{flex:1;text-align:left}
+[hidden]{display:none!important}
+@media(min-width:901px){#roster.many{gap:7px}.many .person{height:clamp(33px,6.2vh,50px);font-size:16px}.many .face{width:clamp(35px,6.5vh,52px);height:clamp(35px,6.5vh,52px)}}
+@media(max-width:1050px){nav #setup{font-size:0;gap:0;width:47px;padding:0}nav #setup svg{width:23px;height:23px}}
+@media(max-width:900px),(max-height:580px){
+#status{padding:0 13px;font-size:15px;gap:6px;height:40px}#status canvas{width:23px}nav{gap:6px;height:40px}nav button,nav #setup{width:39px;height:39px;font-size:16px}nav #setup{font-size:0;padding:0;gap:0}#logo{width:132px}
+#roster{gap:8px;left:13px}.person{width:49px;height:49px;padding:0;gap:0}.person .face{margin:-2px;width:49px;height:49px}.person span,.person svg{display:none}.person.current .face{box-shadow:0 0 0 3px #ffb309}.many .person,.many .face{width:34px;height:34px}
+#dock{min-height:68px;padding:8px 10px 10px;gap:10px;border-radius:24px}.copy strong{font-size:20px}.copy small{font-size:14px}.copy{min-width:122px}#dock .face{width:48px;height:48px}#roll{min-width:140px;height:49px;min-height:48px;font-size:19px;padding:0 14px}#ability{min-height:45px;padding:0 9px;font-size:14px}.die{width:29px;height:29px;padding:3px}#toast{bottom:100px;font-size:16px}}
+@media(max-width:650px) and (orientation:portrait){
+#logo{width:130px}#status{top:98px;left:12px;transform:none;height:36px;font-size:14px;padding:0 10px;gap:4px}#status i{margin:0 2px}#status canvas{width:19px}
+#roster{left:auto;right:13px;top:100px;transform:none;display:flex;gap:6px;flex-wrap:wrap;justify-content:end;max-width:calc(100% - 213px)}.person,.person .face{width:33px;height:33px}.person .face{border-width:2px}.person.current{transform:translateY(-3px)}.many .person,.many .face{width:26px;height:26px}
+#dock{width:calc(100% - 18px);gap:8px;padding:9px 9px 11px;bottom:max(13px,env(safe-area-inset-bottom))}#dock .face{width:42px;height:42px}.copy{min-width:0;flex:1}.copy small{font-size:13px}.copy strong{font-size:18px}#roll{min-width:112px;gap:7px;padding:0 9px;font-size:17px}#ability{position:absolute;bottom:calc(100% + 10px);left:5px;flex-direction:row;gap:5px}#toast{bottom:148px;font-size:14px}}
+@media(max-height:580px) and (orientation:landscape){#logo{width:106px}#roster{top:58%;gap:5px;display:grid;grid-template-columns:repeat(2,1fr)}.person,.person .face{width:35px;height:35px}#status,nav{top:7px;height:34px}#dock{bottom:7px;min-height:55px;padding:5px 7px}#dock .face{width:38px;height:38px}#roll{min-height:38px;height:39px}#toast{bottom:74px}nav button,nav #setup{width:35px;height:35px}}
+@media(max-width:365px){#dock .face{display:none}#logo{width:106px}#roster{gap:4px}.person,.person .face{width:26px;height:26px}nav{gap:4px}}
+#tide[aria-pressed=true]{color:#07385d;background:#ffda36}.copy strong{overflow:hidden;text-overflow:ellipsis} @media(max-width:365px) and (orientation:portrait){#status{padding:0 6px;font-size:13px;gap:3px}#roster{max-width:calc(100% - 191px)}}
+@media(max-width:550px) and (orientation:landscape){#logo{width:83px}#status{left:43%;gap:3px;font-size:13px;padding:0 6px}nav{right:7px;gap:3px}nav button,nav #setup{width:29px;height:29px}}
+</style></head><body><main>
+<canvas id="sea"></canvas><canvas id="sky"></canvas><canvas id="play" aria-label="Island board. Roll and choose a highlighted neighboring tile."></canvas>
+<canvas id="logo" width="630" height="350" aria-label="Sinking Island"></canvas>
+<div id="status"><span id="flag"></span><span id="round"></span><i></i><canvas id="tile" width="112" height="112"></canvas><span id="left"></span></div>
+<nav><button id="setup" title="New game" aria-label="New game"></button><button id="audio" title="Sound"></button><button id="help" title="How to play" aria-label="How to play"></button><button id="pause" title="Pause" aria-label="Pause"></button></nav>
+<div id="roster"></div>
+<div id="dock"><canvas class="face" id="portrait" width="160" height="160"></canvas><div class="copy" aria-live="polite"><strong id="what"></strong><small id="how"></small></div><button class="minor" id="ability" hidden></button><button class="sun" id="roll"></button></div>
+<div id="toast" role="status"></div><div id="shade" hidden><section class="panel" id="modal" role="dialog" aria-modal="true"></section></div>
+</main><script src="art.js"></script><script src="game.js"></script></body></html>
