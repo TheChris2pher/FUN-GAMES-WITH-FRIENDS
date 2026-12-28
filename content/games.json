@@ -842,5 +842,104 @@
     "added": "2026-12-28",
     "icon": "🏝️",
     "thumb": "sinking-island-thumb.webp"
+  },
+  {
+    "slug": "stickman-blitzknuckle",
+    "title": "Stickman: Blitzknuckle",
+    "genre": "Fighting",
+    "tags": [
+      "Multiplayer",
+      "Local",
+      "Solo",
+      "Controller",
+      "Touch",
+      "1v1"
+    ],
+    "accent": "#46f5ff",
+    "short": "Dodge a kick, land a punch and decide when to spend your super. Take on the CPU or a friend on the same screen.",
+    "description": [
+      "Two fighters meet on a rooftop with 100 HP each and 75 seconds on the clock. A knockout ends the round. If time runs out, the fighter with more health wins. Equal health means a draw.",
+      "Punches land quickly at close range. A kick reaches farther, but if you miss, your rival has time to step in. Every 15 seconds of fight time you can choose between a ranged Blast and a rushing Dash. Using either empties your meter.",
+      "Start with Solo vs CPU or choose 2 Players for a local duel. Connect two controllers, share a keyboard, or have one player use a controller and the other use the Player 2 keys. Both players use the same screen."
+    ],
+    "features": [
+      "Solo fights on Easy, Normal, Hard or Expert",
+      "Local two-player matches on a shared screen",
+      "Equal starting health, move damage and charge times for both fighters",
+      "A shared charge for two different super moves",
+      "Gamepad, keyboard and multi-touch controls"
+    ],
+    "controls": [
+      [
+        "Connect",
+        "Press Play, then tap a controller button and release it"
+      ],
+      [
+        "Menu",
+        "Up / Down changes mode, Left / Right changes difficulty, A or ✕ starts"
+      ],
+      [
+        "Move",
+        "Left stick or D-pad • P1 A / D • P2 ← / →"
+      ],
+      [
+        "Jump",
+        "A or ✕ • P1 W • P2 ↑"
+      ],
+      [
+        "Block",
+        "Hold LT or L2 • P1 S • P2 ↓"
+      ],
+      [
+        "Punch",
+        "X or □ • P1 J • P2 N"
+      ],
+      [
+        "Kick",
+        "B or ○ • P1 K • P2 M"
+      ],
+      [
+        "Blast",
+        "Y or △ • P1 U • P2 O"
+      ],
+      [
+        "Dash",
+        "RB or R1 • P1 I • P2 P"
+      ],
+      [
+        "Pause",
+        "Menu / Options or Esc"
+      ],
+      [
+        "Touch",
+        "Hold a direction with one thumb and tap an attack with the other"
+      ]
+    ],
+    "tips": [
+      "Block a punch to avoid its damage. A blocked kick still costs 1 HP.",
+      "Jump over a distant Blast and close the gap as you land.",
+      "On Expert, bait a kick just outside its reach. Step in with a punch as the opponent recovers."
+    ],
+    "playUrl": "https://chris2pr.com/play/stickman-blitzknuckle/",
+    "orientation": "any",
+    "cover": "stickman-blitzknuckle-cover.webp",
+    "og": "stickman-blitzknuckle-og.jpg",
+    "screenshots": [
+      [
+        "stickman-blitzknuckle-guard.webp",
+        "Red lands a kick against Blue’s guard for one point of damage"
+      ],
+      [
+        "stickman-blitzknuckle-counter.webp",
+        "Blue connects with a quick punch at close range"
+      ],
+      [
+        "stickman-blitzknuckle-blast.webp",
+        "Blue launches an energy blast while Red still has a full charge"
+      ]
+    ],
+    "added": "2026-12-29",
+    "icon": "🥊",
+    "thumb": "stickman-blitzknuckle-thumb.webp"
   }
 ]

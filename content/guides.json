@@ -268,5 +268,55 @@
         "Enable High Tide in New game to sink extra empty coastal tiles after each round. The coast changes as holes open in the board. A narrow strip that looks safe now could disappear before your next roll. Stay near a cluster of open tiles."
       ]
     ]
+  },
+  {
+    "slug": "stickman-blitzknuckle-tips",
+    "game": "stickman-blitzknuckle",
+    "title": "How to beat Expert in Stickman: Blitzknuckle",
+    "desc": "Find the edge of kick range, punish a missed attack and choose between Blast and Dash.",
+    "date": "2026-12-29",
+    "read": 2,
+    "body": [
+      [
+        "p",
+        "Try a round with one goal. Make the CPU miss its first kick and land a punch before it can block. That exchange teaches you how to fight Expert, where the CPU reacts faster but still has exactly the same 100 HP and moves as you."
+      ],
+      [
+        "h2",
+        "Find the gap between a punch and a kick"
+      ],
+      [
+        "p",
+        "Start on Normal. Walk toward the other fighter until your kick connects, then try a punch from the same distance. It falls short. Remember that gap. Back out of it when you see a kick start, then step forward during the recovery. A punch deals 3 damage and a kick deals 5."
+      ],
+      [
+        "h2",
+        "Release block before you counter"
+      ],
+      [
+        "p",
+        "Hold block on the ground to stop a punch. A blocked kick costs 1 HP, so an opponent can still finish a very close round through your guard. Release block and throw a quick punch as soon as the kick lands if you are close enough. If you were pushed back, take a step first."
+      ],
+      [
+        "h2",
+        "Spend your charge on a target you can hit"
+      ],
+      [
+        "p",
+        "Watch both meters as the timer reaches 60. With 15 seconds of fighting behind you, both players have their first super. A Blast deals 19 damage if it connects, but your rival can jump over it. Try firing just before they land. A Dash deals 16 and closes a short gap quickly. Save it for a missed attack when your opponent is still within reach."
+      ],
+      [
+        "p",
+        "Both moves draw from one meter. If your opponent spends their charge first, you have a window to move in without worrying about another super. Blocking either super costs 4 HP."
+      ],
+      [
+        "h2",
+        "Set up a local rematch"
+      ],
+      [
+        "p",
+        "Choose 2 Players in the menu. Press a button on each controller in turn and check the P1 and P2 labels. If you have just one controller, give the other player the arrow keys, N and M for attacks and O and P for supers. Switch sides after a round and see who can land the first counter."
+      ]
+    ]
   }
 ]

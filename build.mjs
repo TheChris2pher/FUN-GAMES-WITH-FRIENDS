@@ -109,7 +109,7 @@ const byNew = games.map((g, i) => ({ g, i })).sort((a, b) => (b.g.added || '').l
 const latest = byNew[0]?.added;
 const isNew = (g) => latest && g.added && (new Date(latest) - new Date(g.added)) / dayMs <= 1;
 const genres = [...games.reduce((m, g) => m.set(g.genre, (m.get(g.genre) || 0) + 1), new Map())].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
-const GICON = { 'Racing': '🏎️', 'Trivia': '🧠', 'Party': '🎉', 'Board game': '♟️', 'Drawing and guessing': '✏️', 'Puzzle': '🧩', 'Action': '💥', 'Sports': '⚽', 'Shooting': '🎯', 'Strategy': '🏰', 'Word': '🔤', 'Social deduction': '🕵️', 'Stealth': '🥷' };
+const GICON = { 'Fighting': '🥊', 'Racing': '🏎️', 'Trivia': '🧠', 'Party': '🎉', 'Board game': '♟️', 'Drawing and guessing': '✏️', 'Puzzle': '🧩', 'Action': '💥', 'Sports': '⚽', 'Shooting': '🎯', 'Strategy': '🏰', 'Word': '🔤', 'Social deduction': '🕵️', 'Stealth': '🥷' };
 const genreIcon = (n) => GICON[n] || '🎮';
 const genreUrl = (genre, root) => `${root || './'}?genre=${encodeURIComponent(genre)}#games`;
 const thumbOf = (g, root, cls = 'thumb') => g.thumb ? `<img class="${cls}" src="${root}assets/img/${g.thumb}" alt="${esc(g.title)} poster" width="1280" height="720" loading="lazy">` : `<span class="art" aria-hidden="true"><span class="ico">${g.icon || '🎮'}</span><span class="nm">${esc(g.title)}</span></span>`;
@@ -158,7 +158,7 @@ ${guides.length ? `<section class="prow" id="row-guides" aria-labelledby="gd-h">
 <div class="panel"><h2 id="how-h">How to play with friends</h2>
 <div class="cols"><ul class="list" style="--acc:var(--a)">
 <li>Open a game and press Play. Every game runs in your browser, so there is nothing to install.</li>
-<li>In Sinking Island, share one device and take turns. In online games, one player creates a room and shares the room code. Friends type the code on their own phone or computer to join.</li>
+<li>Fight side by side in Stickman: Blitzknuckle or take turns in Sinking Island on one device. In online games, one player creates a room and shares the room code. Friends type the code on their own phone or computer to join.</li>
 <li>No friends online? Most games have a solo or AI mode so you can practise first.</li></ul>
 <div><p>Fun Games With Friends is a small home for games made by ${esc(site.owner)}, a self-taught game developer from ${esc(site.country)}. Each game page has the controls, tips and screenshots, so you know what to expect before you press Play.</p>
 <a class="btn ghost" href="about.html">About the creator</a></div></div></div>
@@ -217,7 +217,7 @@ const doc = (h, inner, ads = true) => `<article class="doc wrap"><h1>${h}</h1>${
 const updated = '21 December 2026';
 out['about.html'] = page({ root: '', path: 'about.html', title: `About – ${site.name}${brand}`, desc: `About ${site.name} and its creator ${site.owner}.`, current: 'about', body: doc('About', `
 <p>${esc(site.name)} is a home for free browser games made by <b>${esc(site.owner)}</b>, a self-taught game and web developer from ${esc(site.country)}.</p>
-<p>The idea is simple: games you can open in a browser and play with your friends straight away. No downloads, no installs and no accounts needed to start. Play Sinking Island on one shared screen or use room codes in online games to play on separate devices.</p>
+<p>The idea is simple: games you can open in a browser and play with your friends straight away. No downloads, no installs and no accounts needed to start. Play Stickman: Blitzknuckle or Sinking Island on one shared screen or use room codes in online games to play on separate devices.</p>
 <h2>The games</h2><ul>${games.map((g) => `<li><a href="games/${g.slug}/">${esc(g.title)}</a>: ${esc(g.short)}</li>`).join('')}</ul>
 <p>New games are added as they are made. Have an idea for a game, or found a bug? <a href="contact.html">Get in touch</a>.</p>
 <h2>How the site is funded</h2><p>The games are free to play. The site may show ads to cover server costs and support new games. Ads are kept outside the game area so they do not get in the way of playing.</p>`) });
@@ -277,7 +277,7 @@ const faqs = [
   ['Are the games free?', `Yes. Every game on ${site.name} is free to play in your browser. There is nothing to buy.`],
   ['Do I need to download or install anything?', 'No. The games run in your web browser on a phone, tablet or computer. Chrome, Edge, Firefox and Safari all work.'],
   ['Do I need an account?', 'No account is needed to start playing. In multiplayer games you only type a nickname.'],
-  ['How do I play with friends?', 'For Sinking Island, choose New game and set the number of human players sharing your device. For online play, open a game such as QuizRush, create a room and send the room code to your friends. They open the same game on their own device, type the code and join your room.'],
+  ['How do I play with friends?', 'For Stickman: Blitzknuckle, choose 2 Players and use two controllers or share the keyboard. For Sinking Island, choose New game and set the number of human players sharing your device. For online play, open a game such as QuizRush, create a room and send the room code to your friends. They open the same game on their own device, type the code and join your room.'],
   ['How many people can play together?', 'QuizRush rooms hold up to 12 players. ACHOTA DRIVES online races hold up to 5 players, and you can also race against AI rivals.'],
   ['Why does a game take a while to load the first time?', 'The game servers go to sleep when nobody is playing. The first player wakes them up, which can take up to a minute. After that the game loads quickly.'],
   ['Can I play on my phone?', 'Yes. ACHOTA DRIVES shows on-screen buttons on phones and tablets, and QuizRush works with taps. For racing, turn your phone sideways.'],
