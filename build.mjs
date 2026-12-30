@@ -183,12 +183,16 @@ for (const g of games) {
 <div class="gh"><div><a class="genre" href="${genreUrl(g.genre, root)}" title="More ${esc(g.genre)} games">${esc(g.genre)}</a><h1>${esc(g.title)}</h1><p>${esc(g.short)}</p></div><div class="tags">${g.tags.map((t) => `<span class="tag">${esc(t)}</span>`).join('')}</div></div></div></section>
 <div class="wrap" style="--acc:${g.accent}">
 <div class="layout"><div>
-<div class="pframe"><div class="player${tall ? ' tall' : ''}" id="player" data-src="${esc(g.playUrl)}" data-title="${esc(g.title)}">
+${g.external ? `<div class="pframe"><div class="player"><a class="start" href="${esc(g.playUrl)}" target="_blank" rel="noopener noreferrer" aria-label="Play ${esc(g.title)} in a new tab" style="align-items:end;padding:0 0 5%;text-decoration:none">
+<img src="${root}assets/img/${esc(g.cover)}" alt="" width="1280" height="720" style="opacity:1">
+<strong class="btn" style="position:relative;background:#ffe650;color:#180f34;border-radius:14px;padding:12px 25px;box-shadow:0 5px 0 #ee8032,0 9px 25px #09051f99;font-size:clamp(15px,2vw,21px);text-shadow:none"><span aria-hidden="true">▶</span> Play Jhapad Jatra ↗</strong></a></div></div>
+<div class="bar"><span>Opens in a new tab · Guest play available</span></div>
+<section class="panel" aria-label="Creator links" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;margin-top:16px;padding:18px"><strong>Follow ${esc(site.owner)}</strong><div style="display:flex;flex-wrap:wrap;gap:8px">${Object.entries(g.channels).map(([label,href]) => `<a class="btn ghost" style="padding:9px 13px;font-size:.94rem" href="${esc(href)}" target="_blank" rel="noopener noreferrer"><span aria-hidden="true" style="color:${({Instagram:"#ff76b4",YouTube:"#ff6668",Facebook:"#73aaff"})[label]}">●</span> ${esc(label)} ↗</a>`).join("")}</div></section>` : `<div class="pframe"><div class="player${tall ? ' tall' : ''}" id="player" data-src="${esc(g.playUrl)}" data-title="${esc(g.title)}">
 <button class="start" type="button" aria-label="Play ${esc(g.title)}"><img src="${root}assets/img/${g.cover}" alt="" width="1280" height="720">
 <span class="in"><span class="playbig" aria-hidden="true">▶</span><strong>Play ${esc(g.title)}</strong><small>Free · runs in your browser</small></span></button>
 </div></div>
 <div class="bar"><span id="status" role="status">Press Play to start. The first load can take up to a minute.</span>
-<span class="acts"><button class="btn ghost" id="fullscreen" type="button">⛶ Fullscreen</button><a class="btn ghost" href="${esc(g.playUrl)}" target="_blank" rel="noopener">Open in new tab ↗</a></span></div>
+<span class="acts"><button class="btn ghost" id="fullscreen" type="button">⛶ Fullscreen</button><a class="btn ghost" href="${esc(g.playUrl)}" target="_blank" rel="noopener">Open in new tab ↗</a></span></div>`}
 <section class="panel rv" aria-labelledby="about-h"><h2 id="about-h">About ${esc(g.title)}</h2>${g.description.map((p) => `<p>${esc(p)}</p>`).join('')}</section>
 ${adUnit('bottom')}
 <div class="cols">
@@ -208,7 +212,7 @@ ${others.length ? '' : '<p class="pill">More games coming soon</p>'}
 </div></div>`;
   out[`games/${g.slug}/index.html`] = page({
     root, path: `games/${g.slug}/`, title: `${g.title} – ${site.name}${brand}`, desc: `${g.short} Play ${g.title} free in your browser on ${site.name}.`, image: g.og, body, current: 'games', scene: true,
-    jsonld: { '@context': 'https://schema.org', '@type': 'VideoGame', name: g.title, description: g.short, genre: g.genre, url: base + `games/${g.slug}/`, image: base + 'assets/img/' + g.og, playMode: 'MultiPlayer', gamePlatform: 'Web browser', applicationCategory: 'Game', operatingSystem: 'Any', author: { '@type': 'Person', name: site.owner }, offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' } },
+    jsonld: { '@context': 'https://schema.org', '@type': 'VideoGame', name: g.title, description: g.short, genre: g.genre, url: base + `games/${g.slug}/`, image: base + 'assets/img/' + g.og, playMode: g.tags.includes('Multiplayer') ? 'MultiPlayer' : 'SinglePlayer', gamePlatform: 'Web browser', applicationCategory: 'Game', operatingSystem: 'Any', author: { '@type': 'Person', name: site.owner }, offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' } },
   });
 }
 
@@ -226,10 +230,11 @@ out['contact.html'] = page({ root: '', path: 'contact.html', title: `Contact –
 <p><b>Email:</b> <a href="mailto:${esc(site.email)}">${esc(site.email)}</a></p>
 <p>When you report a bug, please include the game name, your device and browser, and what happened. A screenshot helps a lot.</p>`, false) });
 out['privacy.html'] = page({ root: '', path: 'privacy.html', title: `Privacy Policy – ${site.name}${brand}`, desc: `Privacy Policy of ${site.name}.`, body: doc('Privacy Policy', `
-<p class="upd">Last updated: ${updated}</p>
+<p class="upd">Last updated: 31 December 2026</p>
 <p>This Privacy Policy explains what information is collected when you visit ${esc(site.name)} (the "Site") and play the games on it, and how it is used. The Site is run by ${esc(site.owner)} (${esc(site.country)}). Contact: <a href="mailto:${esc(site.email)}">${esc(site.email)}</a>.</p>
 <h2>Information you give</h2>
 <p>The games do not require an account. In multiplayer games you choose a nickname, which is shown to the other players in your room. Do not use your real full name or other personal details as a nickname. If a game offers an optional account, the username and game progress you choose are stored on that game's server.</p>
+<p>Jhapad Jatra stores guest progress on its game server. A recovery code saved in the browser lets you restore it. Keep the code private. Linking it to your signed-in account retires the guest code. The game records activity such as session duration, mode, rival and country when available. If you post your score, your nickname and qualifying score can appear on the leaderboards. The creator can message leading players in the game. Replies and badges are stored with the account.</p>
 <h2>Information collected automatically</h2>
 <p>Like most websites, the hosting providers of the Site and of the game servers may record technical data such as IP address, browser type and the pages requested, in order to deliver the pages and keep the service secure. The games store small amounts of data in your browser (local storage), such as your settings, progress and the room you joined, so that a refresh does not lose your game. You can clear this in your browser settings.</p>
 <h2>Advertising and cookies</h2>

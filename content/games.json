@@ -941,5 +941,105 @@
     "added": "2026-12-29",
     "icon": "🥊",
     "thumb": "stickman-blitzknuckle-thumb.webp"
+  },
+  {
+    "slug": "jhapad-jatra",
+    "title": "Jhapad Jatra (झापड जात्रा)",
+    "genre": "Fighting",
+    "tags": [
+      "Solo",
+      "3D",
+      "Arcade",
+      "Controller",
+      "Touch"
+    ],
+    "accent": "#ffe650",
+    "short": "Pick a rival and race the clock in a Nepali arcade parody. How many knockouts can you score in 60 seconds?",
+    "description": [
+      "Pick Solo to face the same rival for up to three rounds, or Mixed to switch after each knockout. A KO wins the round. In Time Rush, the clock keeps ticking as each rival gets back up.",
+      "Choose Play as guest to start without an account. Copy the recovery code and keep it private. You can use it to restore your saved KOs on another device.",
+      "Want to compete? Sign in, link your guest save if needed and post your saved KOs under a nickname. Open the leaderboard to see how many more KOs you need for the overall and character rankings."
+    ],
+    "features": [
+      "Four 3D rivals in a first-person arena",
+      "Solo and Mixed matches from one to three rounds",
+      "Time Rush challenges of 30, 60 or 90 seconds",
+      "Unlimited play with a save after every online KO",
+      "Overall and character leaderboards"
+    ],
+    "controls": [
+      [
+        "Choose rival",
+        "← / → or D-pad"
+      ],
+      [
+        "Mode",
+        "R or X in the menu"
+      ],
+      [
+        "Rounds or time",
+        "↑ / ↓ or LB / RB"
+      ],
+      [
+        "Start",
+        "Space or A"
+      ],
+      [
+        "Slap",
+        "J or X"
+      ],
+      [
+        "Punch",
+        "K or A"
+      ],
+      [
+        "Kick",
+        "L or B"
+      ],
+      [
+        "Pause",
+        "Esc or Start"
+      ],
+      [
+        "Finish Unlimited",
+        "F or Y"
+      ],
+      [
+        "Touch",
+        "Tap the on-screen controls"
+      ]
+    ],
+    "tips": [
+      "Each rival has 300 HP. A slap takes 15 HP, a punch takes 20 and a kick takes 30. Mix them to finish the round.",
+      "Watch for the gold button. That move shortens the wait before your next hit.",
+      "Finish a ranked Time Rush without pausing. Resuming after a pause switches it to practice."
+    ],
+    "playUrl": "https://slap-rush-arcade-2pr.sageturaco33.chatgpt.site/",
+    "orientation": "any",
+    "cover": "jhapad-jatra-cover.webp",
+    "og": "jhapad-jatra-cover.webp",
+    "screenshots": [
+      [
+        "jhapad-jatra-cover.webp",
+        "The four rivals in Jhapad Jatra"
+      ],
+      [
+        "jhapad-jatra-mixed.webp",
+        "Mixed mode switches rivals between rounds"
+      ],
+      [
+        "jhapad-jatra-rush.webp",
+        "A 60-second Time Rush challenge"
+      ]
+    ],
+    "added": "2026-12-31",
+    "icon": "🥊",
+    "thumb": "jhapad-jatra-cover.webp",
+    "channels": {
+      "Instagram": "https://www.instagram.com/chris2pra",
+      "YouTube": "https://www.youtube.com/@chrisexplainedwrong",
+      "Facebook": "https://www.facebook.com/share/14zPyXD6p38/"
+    },
+    "external": true
   }
 ]
