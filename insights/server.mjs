@@ -62,6 +62,18 @@ async function report(from,to){
   const live=await sql('SELECT DISTINCT visitor,kind,label FROM activity WHERE seen > $1 AND live=1',[t-45000])
   return summarize(stream(),live,start,end)
 }
+let ranking,expires=0
+async function trending(){
+  const now=Date.now()
+  if(!ranking||expires<now){
+    expires=now+60000
+    ranking=sql(`SELECT label FROM activity WHERE kind='play' AND started >= $1
+      GROUP BY label ORDER BY count(*) DESC, max(started) DESC, label ASC`,[now-86400000])
+      .then(rows=>rows.map(row=>row.label).filter(slug=>Object.hasOwn(games,slug)))
+      .catch(error=>{expires=0;throw error})
+  }
+  return ranking
+}
 const server=http.createServer(async(req,res)=>{
   res.setHeader('Cache-Control','no-store')
   res.setHeader('X-Content-Type-Options','nosniff')
@@ -70,6 +82,12 @@ const server=http.createServer(async(req,res)=>{
   const send=(status,data)=>{res.writeHead(status,{'Content-Type':'application/json'});res.end(data===undefined?'':JSON.stringify(data))}
   try{
     const url=new URL(req.url,'http://localhost'),path=url.pathname
+    if(path==='/trending'&&req.method==='GET'){
+      const slugs=await trending()
+      res.setHeader('Access-Control-Allow-Origin','*')
+      res.setHeader('Cache-Control','public, max-age=60')
+      return send(200,{slugs})
+    }
     if(path==='/health')return send(200,{ready:true})
     if(req.method==='GET'&&['/','/admin','/admin/'].includes(path)&&path!=='/'){res.writeHead(302,{Location:'/'});return res.end()}
     if(req.method==='GET'&&(path==='/'||files.has(path))){
