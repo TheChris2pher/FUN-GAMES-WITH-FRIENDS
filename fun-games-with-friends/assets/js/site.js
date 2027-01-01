@@ -1,4 +1,4 @@
-// Fun Games With Friends: page behaviour (ads + game player). No tracking of its own.
+// Fun Games With Friends: page behaviour (ads + game player). Optional measurements live in insights.js.
 (function () {
   // Ad units are only written into pages once an AdSense client id is set in content/site.json.
   document.querySelectorAll('ins.adsbygoogle').forEach(function () {

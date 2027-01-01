@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script defer data-game="chess" src="https://chris2pr.com/fun-games-with-friends/assets/js/insights.js?v=1"></script>
 <title>Chess</title>
 <meta name="claude:search" content="Free online chess on a walnut and maple board. Play bots rated from 100 to 3000, play a friend with a room code, get a quick match with a random player, or pass and play on one screen. Includes chess clocks, draw offers, rematches, a move list and PGN copy.">
 <meta name="description" content="Play chess free in your browser: bots from 100 to 3000 Elo, online games with friends by room code, quick match with random players, or two players on one screen.">
@@ -627,6 +628,7 @@ function status() {
   }
   return ['', ''];
 }
+window.fgwfPlayState = () => S.view === 'game' && !result() ? 'on' : 'off';
 function render() {
   drawBoard();
   const top = S.flip ? 'w' : 'b';

@@ -5,6 +5,7 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta name="description" content="Heist Crew 3D: a free online co-op stealth heist game for 1 to 4 friends. Sneak past guards, kill the lasers, crack the vault and escape, across four jobs from Easy to Expert.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<script defer data-game="heist-crew" src="https://chris2pr.com/fun-games-with-friends/assets/js/insights.js?v=1"></script>
 <title>Heist Crew 3D</title>
 <meta name="claude:search" content="Heist Crew 3D is an online co-op stealth game for 1 to 4 players, seen through a rotating third-person 3D camera. Players pick roles (Hacker, Safecracker, Lookout, Runner) and pull off heists across four maps of rising difficulty: a museum, a bank, a casino and a jewel tower, sneaking past guards, cameras and lasers to crack the vault. Plays with keyboard, touch or gamepad; similar to Monaco or Payday.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -779,6 +780,7 @@ function renderEnd(){const win=W.ph==='win';$('eTitle').textContent=win?'Clean g
 // ================= main loop =================
 let demoW=null,last=performance.now(),orbit=0,lastW=null;
 const camPos=new THREE.Vector3(),camLook=new THREE.Vector3(),tmp=new THREE.Vector3();
+window.fgwfPlayState = () => inGame && W?.ph==='heist' ? paused||howto?'hold':'on' : 'off';
 function frame(now){requestAnimationFrame(frame);const dt=Math.min(.05,(now-last)/1000);last=now;
  pollPad();
  let it=null;

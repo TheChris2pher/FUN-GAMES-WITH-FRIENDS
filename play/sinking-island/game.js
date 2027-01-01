@@ -42,7 +42,9 @@ function resize(){
  for(let a of board){a.x=cx+(a.q+.5*a.r)*unit;a.y=cy+a.r*unit*ratio*.866025}
  needCache=true;ocean();drawLogo();c=ctx($('tile'));c.clearRect(0,0,112,112);at(56,47,1,0,.89);c.drawImage(tiles[3],-56,-54,112,128);pop()
 }
+let hasRolled=false;
 function start(){
+ hasRolled=false;
  modal='';$('dock').inert=false;document.querySelector('nav').inert=false;$('shade').hidden=true;round=1;turn=0;winner=null;aim=false;timer=null;events=[];watch=false;rolled=steps=0;hover=-1;toastEnd=0;stats=[];phase='roll'
  board=[];let radius=config.total<4?3:config.total>6?5:4
  for(let r=-radius;r<=radius;r++)for(let q=-radius;q<=radius;q++)if(Math.abs(q+r)<=radius)board.push({q,r,skin:number(20),id:board.length})
@@ -90,7 +92,7 @@ function update(){
 }
 function roll(){
  if(phase!=='roll')return
- phase='rolling';let count=auto()?3:7
+ hasRolled=true;phase='rolling';let count=auto()?3:7
  function spin(){rolled=1+number(6);sfx('roll');update()
  if(--count)later(62,spin);else later(85,()=>{phase='move';steps=rolled;aim=!neigh(now().pos).length&&now().item==='Jump';update();if(auto())later(175,robot)})}
  spin()
@@ -317,6 +319,7 @@ function drawGame(t){
  }
 }
 let frame=0,skyTime=0
+window.fgwfPlayState = () => !hasRolled||watch||phase==='won'||modal==='lost'?'off':modal?'hold':'on';
 function tick(t){
  let elapsed=Math.min(220,t-last);last=t
  if(!modal){

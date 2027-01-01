@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<script defer data-game="loamline" src="https://chris2pr.com/fun-games-with-friends/assets/js/insights.js?v=1"></script>
 <title>Loamline | Fun Games With Friends</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta name="description" content="Loamline is a free multiplayer downhill mountain-bike game in your browser. Ride procedurally generated forest trails, hit kickers, spin and flip, and race your friends live.">
@@ -1302,6 +1303,7 @@ function resize() {
 }
 addEventListener('resize', resize);
 let last = performance.now(), acc = 0, clock = 0, lobT = 0;
+window.fgwfPlayState = () => mode==='ride'?'on':mode==='menu'&&R.running?'hold':'off';
 function frame(now) {
   requestAnimationFrame(frame);
   const dt = Math.min(0.05, (now - last) / 1000); last = now; clock += dt;

@@ -737,6 +737,7 @@ function setQuality(q) {
   resize();
 }
 if (quality === 0) setQuality(0);
+window.fgwfPlayState = () => mode === 'game' && ['play','meet'].includes(G?.ph) ? 'on' : 'off';
 function frame() {
   requestAnimationFrame(frame);
   try { step(); } catch (e) { console.error(e); }
