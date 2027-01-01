@@ -78,74 +78,115 @@
     clr.addEventListener('click', function () { q.value = ''; clr.hidden = true; q.dispatchEvent(new Event('input')); q.focus(); });
   }
   if (grid && q) (function () {
-    var form = q.form, sort = document.getElementById('gsort');
-    var chips = [].slice.call(document.querySelectorAll('#gchips .chip'));
-    var cards = [].slice.call(grid.querySelectorAll('.gcard2'));
-    var soon = document.getElementById('gsoon'), empty = document.getElementById('gempty'), emptyQ = document.getElementById('gemptyq');
-    var count = document.getElementById('gcount'), back = document.getElementById('gback'), title = document.getElementById('games-h');
-    var sideLinks = [].slice.call(document.querySelectorAll('[data-genre-link]'));
-    var total = cards.length, genre = '', tag = '';
-    var norm = function (s) { return String(s || '').toLowerCase().replace(/&/g, ' and ').replace(/[^a-z0-9\u0900-\u097f]+/g, ' ').trim(); };
-
-    function setGenre(g) {
-      genre = g;
-      chips.forEach(function (c) { var on = c.getAttribute('data-genre') === g; c.classList.toggle('on', on); c.setAttribute('aria-pressed', on ? 'true' : 'false'); });
-      sideLinks.forEach(function (a) { a.classList.toggle('on', a.getAttribute('data-genre-link') === g); });
+    const el=id=>document.getElementById(id)
+    const cards=Array.from(grid.querySelectorAll('.gcard2'))
+    const genreLinks=Array.from(document.querySelectorAll('[data-genre-link]'))
+    const tabs=Array.from(document.querySelectorAll('[data-view]'))
+    const params=new URLSearchParams(location.search)
+    const sort=el('gsort'), empty=el('gempty'), back=el('gback')
+    let genre=genreLinks.some(a=>a.dataset.genreLink===params.get('genre'))?params.get('genre'):''
+    let view=location.hash==='#row-new'?'new':params.get('view')||'home'
+    if(params.get('tag')==='Multiplayer')view='multi'
+    if(!['new','trending','multi'].includes(view))view='home'
+    const labels={home:'Home',new:'New games',trending:'Trending games',multi:'Multiplayer'}
+    const norm=s=>s.toLowerCase().replace(/&/g,' and ').replace(/[^a-z0-9\u0900-\u097f]+/g,' ').trim()
+    const fresh=(c,now)=>now>=Number(c.dataset.upload)&&now-Number(c.dataset.upload)<72*3600000
+    let ranking=[],state='loading',busy=false,expiry
+    const defaultSort=()=>view==='trending'?'trend':'new'
+    sort.value=defaultSort()
+    q.value=params.get('q')||''
+    if(genre)el('genres').open=true
+    function apply(save=true){
+      const words=norm(q.value).split(' ').filter(Boolean), now=Date.now()
+      let shown=0,next=Infinity
+      const rank=c=>ranking.indexOf(c.dataset.slug)
+      cards.forEach(c=>{
+        const isNew=fresh(c,now)
+        const uploaded=Number(c.dataset.upload)
+        if(uploaded>now)next=Math.min(next,uploaded)
+        if(isNew)next=Math.min(next,uploaded+72*3600000)
+        const r=rank(c)
+        const badge=c.querySelector('.new-b')
+        badge.hidden=!(isNew||view==='trending'&&r>=0)
+        badge.textContent=view==='trending'?'#'+(r+1):'New'
+        const matches=view==='home'||view==='new'&&isNew||view==='trending'&&r>=0||view==='multi'&&c.dataset.multi==='true'
+        c.hidden=!(matches&&(!genre||c.dataset.genre===genre)&&words.every(w=>c.dataset.find.includes(w)))
+        if(!c.hidden)shown++
+      })
+      clearTimeout(expiry)
+      if(Number.isFinite(next))expiry=setTimeout(()=>apply(false),Math.min(2147483000,Math.max(50,next-now+5)))
+      cards.slice().sort((a,b)=>{
+        if(sort.value==='az')return a.dataset.name.localeCompare(b.dataset.name)
+        if(sort.value==='trend'){
+          const offset=(rank(a)<0?Infinity:rank(a))-(rank(b)<0?Infinity:rank(b))
+          if(offset)return offset
+        }
+        return b.dataset.upload-a.dataset.upload||Number(a.dataset.order)-Number(b.dataset.order)
+      }).forEach(c=>grid.append(c))
+      const filtered=!!(words.length||genre||view!=='home')
+      document.body.classList.toggle('filtering',filtered)
+      clr.hidden=!q.value;back.hidden=!filtered
+      empty.hidden=shown>0
+      el('gemptyq').textContent=words.length||genre?'No matching games. Try a different search.':
+        view==='new'?'No games were added in the last 72 hours.':
+        state==='loading'?'Checking recent plays…':state==='failed'?'Rankings are unavailable right now.':'No recorded plays in the last 24 hours.'
+      el('games-h').textContent=words.length?'Results for “'+q.value.trim()+'”':genre||labels[view]
+      el('gcount').textContent=shown+' game'+(shown===1?'':'s')
+      el('period').textContent=view==='new'?'Last 72 hours':view==='trending'?'Most played in the last 24 hours':''
+      sort.parentElement.hidden=view==='trending'
+      sort.querySelector('option[value="trend"]').hidden=view!=='home'
+      tabs.forEach(a=>{
+        const on=a.dataset.view===view&&!genre
+        if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')
+      })
+      genreLinks.forEach(a=>a.classList.toggle('on',a.dataset.genreLink===genre))
+      if(save){
+        const u=new URL(location.href)
+        for(const [k,v] of Object.entries({q:q.value.trim(),genre,view:view==='home'?'':view,tag:''})){
+          if(v)u.searchParams.set(k,v);else u.searchParams.delete(k)
+        }
+        u.hash='';history.replaceState(null,'',u)
+      }
     }
-    function apply(save, jump) {
-      var words = norm(q.value).split(' ').filter(Boolean), shown = 0, t = norm(tag);
-      cards.forEach(function (c) {
-        var hay = c.getAttribute('data-find');
-        var ok = (!genre || c.getAttribute('data-genre') === genre) && (!t || hay.indexOf(t) !== -1) && words.every(function (w) { return hay.indexOf(w) !== -1; });
-        c.hidden = !ok; if (ok) shown++;
-      });
-      var filtering = !!(words.length || genre || tag);
-      document.body.classList.toggle('filtering', filtering);
-      if (soon) soon.hidden = filtering;
-      clr.hidden = !q.value; back.hidden = !filtering;
-      empty.hidden = shown > 0;
-      emptyQ.textContent = [q.value.trim() ? '“' + q.value.trim() + '”' : '', genre ? 'in ' + genre : '', tag ? '(' + tag + ')' : ''].filter(Boolean).join(' ');
-      title.textContent = q.value.trim() ? 'Results for “' + q.value.trim() + '”' : genre ? genre + ' games' : tag ? tag + ' games' : 'All games';
-      count.textContent = filtering ? shown + ' of ' + total + ' games' : total + ' games';
-      if (save !== false) try {
-        var u = new URL(location.href);
-        q.value.trim() ? u.searchParams.set('q', q.value.trim()) : u.searchParams.delete('q');
-        genre ? u.searchParams.set('genre', genre) : u.searchParams.delete('genre');
-        tag ? u.searchParams.set('tag', tag) : u.searchParams.delete('tag');
-        history.replaceState(null, '', u.pathname + u.search + (filtering ? '#games' : ''));
-      } catch (e) {}
-      if (jump) { var top = document.getElementById('games').getBoundingClientRect().top + scrollY - 76; if (Math.abs(scrollY - top) > 40) scrollTo({ top: top, behavior: reduce ? 'auto' : 'smooth' }); }
+    function choose(v,g=''){
+      q.value='';genre=g;view=v;sort.value=defaultSort();apply()
+      window.scrollTo({top:0,behavior:reduce?'auto':'smooth'})
+      if(v==='trending')refresh()
     }
-    function reset() { q.value = ''; tag = ''; setGenre(''); apply(true); }
-    function order() {
-      var az = sort.value === 'az';
-      cards.slice().sort(function (a, b) {
-        return az ? a.getAttribute('data-name').localeCompare(b.getAttribute('data-name')) : (+a.getAttribute('data-order')) - (+b.getAttribute('data-order'));
-      }).forEach(function (c) { grid.insertBefore(c, soon); });
+    tabs.forEach(a=>a.addEventListener('click',e=>{
+      if(e.ctrlKey||e.metaKey||e.shiftKey)return
+      e.preventDefault();choose(a.dataset.view)
+    }))
+    genreLinks.forEach(a=>a.addEventListener('click',e=>{
+      if(e.ctrlKey||e.metaKey||e.shiftKey)return
+      e.preventDefault();choose('home',a.dataset.genreLink)
+    }))
+    q.addEventListener('input',()=>{apply();if(scrollY>150)window.scrollTo(0,0)})
+    q.addEventListener('keydown',e=>{if(e.key==='Escape')choose('home')})
+    q.form.addEventListener('submit',e=>{e.preventDefault();apply();q.blur();window.scrollTo(0,0)})
+    sort.addEventListener('change',()=>{apply();if(sort.value==='trend')refresh()})
+    back.onclick=el('greset').onclick=()=>choose('home')
+    async function refresh(){
+      if(busy||document.hidden)return
+      busy=true
+      try{
+        const res=await fetch('https://fgwf-metrics-fgkm.onrender.com/trending',{credentials:'omit',referrerPolicy:'no-referrer'})
+        if(!res.ok)throw Error()
+        const result=await res.json()
+        if(!Array.isArray(result.slugs))throw Error()
+        ranking=result.slugs;state='ok'
+      }catch{state='failed';ranking=[]}
+      finally{busy=false;if(view==='trending'||sort.value==='trend')apply(false)}
     }
-    var typed = false;
-    q.addEventListener('input', function () { apply(true, !typed); typed = !!q.value; });
-    q.addEventListener('keydown', function (e) { if (e.key === 'Escape') { q.value = ''; typed = false; apply(); } });
-    if (form) form.addEventListener('submit', function (e) { e.preventDefault(); apply(true, true); q.blur(); });
-    sort.addEventListener('change', order);
-    chips.forEach(function (c) { c.addEventListener('click', function () { setGenre(c.getAttribute('data-genre')); apply(); }); });
-    sideLinks.forEach(function (a) { a.addEventListener('click', function (e) { e.preventDefault(); tag = ''; setGenre(a.getAttribute('data-genre-link')); apply(true, true); }); });
-    document.querySelectorAll('.sidenav a[href*="tag="]').forEach(function (a) { a.addEventListener('click', function (e) { e.preventDefault(); tag = new URL(a.href).searchParams.get('tag') || ''; setGenre(''); apply(true, true); }); });
-    document.querySelectorAll('a.more[href*="?"]').forEach(function (a) { a.addEventListener('click', function (e) {
-      var u = new URL(a.href); e.preventDefault(); q.value = ''; tag = u.searchParams.get('tag') || ''; setGenre(u.searchParams.get('genre') || ''); apply(true, true); }); });
-    back.addEventListener('click', reset);
-    document.getElementById('greset').addEventListener('click', function () { reset(); q.focus(); });
-    document.querySelectorAll('.sidenav a[data-home], .sidenav a[href="./#games"], .sidenav a[href$="#row-new"]').forEach(function (a) { a.addEventListener('click', function () { if (document.body.classList.contains('filtering')) reset(); }); });
-
-    try {
-      var p = new URLSearchParams(location.search), pg = p.get('genre') || '';
-      if (p.get('q')) q.value = p.get('q');
-      tag = p.get('tag') || '';
-      if (pg && chips.some(function (c) { return c.getAttribute('data-genre') === pg; })) setGenre(pg);
-      if (q.value || genre || tag) { apply(false); setTimeout(function () { apply(false, true); }, 60); }
-    } catch (e) {}
+    function sync(){
+      if(document.hidden)return
+      apply(false)
+      if(view==='trending'||sort.value==='trend')refresh()
+    }
+    document.addEventListener('visibilitychange',sync)
+    setInterval(()=>{if(view==='trending'||sort.value==='trend')refresh()},60000)
+    sync()
   })();
-
   var player = document.getElementById('player');
   if (!player) return;
   var url = player.getAttribute('data-src');

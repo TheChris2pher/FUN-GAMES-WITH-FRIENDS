@@ -309,3 +309,22 @@ body.filtering .home #games{padding-top:6px}
 @media(hover:none){.tov{opacity:0}}
 .track .rv,.feat .rv{opacity:1;translate:none}
 .menu{flex:none}.menu span{width:100%}.tsearch{min-width:0}.logo{flex:none}
+
+/* Unified catalogue */
+.genre-fold{margin-top:10px}
+.genre-fold summary{cursor:pointer;display:flex;align-items:center;justify-content:space-between;margin:0;padding:11px 12px;border-radius:12px;color:#cfd5f7;font-size:.94rem;font-weight:700;list-style:none}
+.genre-fold summary::-webkit-details-marker{display:none}
+.genre-fold summary:after{content:'';width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);margin-right:5px}
+.genre-fold[open] summary:after{transform:rotate(225deg)}
+.genre-fold summary:hover,.genre-fold[open] summary{background:#ffffff0d;color:white}
+.genre-fold a{font-size:.86rem;padding:7px 10px}
+.home .browse{display:flex;gap:20px;align-items:center;border-bottom:1px solid var(--line);overflow:auto;scrollbar-width:none}
+.browse a{white-space:nowrap;padding:12px 2px;font-size:.94rem;color:var(--mut);border-bottom:3px solid transparent;text-decoration:none;font-weight:700}
+.browse a:hover{color:white}.browse [aria-current]{border-color:var(--a);color:var(--a)}
+.home #games,body.filtering .home #games{padding-top:16px}
+.home #games .shead{justify-content:flex-start;align-items:center;flex-wrap:wrap;gap:10px}
+.home #games .rctl{margin-left:auto}
+.home #games .shead h2{font-size:1.2rem}
+.home #games [hidden]{display:none!important}
+.home .sort select{max-width:158px}
+@media(max-width:620px){.home .browse{gap:12px;flex-wrap:wrap;row-gap:0}.browse a{font-size:.8rem;padding:8px 0}.home #games .shead h2{font-size:1rem}.home .sort>span{display:none}.home #games .shead{gap:6px}.home .sort select{font-size:.8rem}}

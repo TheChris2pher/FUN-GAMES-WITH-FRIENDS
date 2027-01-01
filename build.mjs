@@ -72,12 +72,13 @@ ${jsonld ? `<script type="application/ld+json">${JSON.stringify(jsonld)}</script
 </nav></div></header>
 <div class="shell">
 <aside class="sidenav" id="side" aria-label="Games menu"><nav>
-<a href="${root || './'}" data-home${current === 'games' && !path ? ' aria-current="page"' : ''}><span class="ic" aria-hidden="true">🏠</span>Home</a>
-<a href="${root || './'}#row-new"><span class="ic" aria-hidden="true">✨</span>New games</a>
-<a href="${root || './'}?tag=Multiplayer#games"><span class="ic" aria-hidden="true">👥</span>Multiplayer</a>
-<a href="${root || './'}#games"><span class="ic" aria-hidden="true">🎮</span>All games<small>${games.length}</small></a>
-<p class="sh">Genres</p>
+<a href="${root || './'}" data-home data-view="home"${current === 'games' && !path ? ' aria-current="page"' : ''}><span class="ic" aria-hidden="true">🏠</span>Home</a>
+<a data-view="trending" href="${root || './'}?view=trending"><span class="ic" aria-hidden="true">🔥</span>Trending games</a>
+<a data-view="new" href="${root || './'}?view=new"><span class="ic" aria-hidden="true">✨</span>New games</a>
+<a data-view="multi" href="${root || './'}?view=multi"><span class="ic" aria-hidden="true">👥</span>Multiplayer</a>
+<details class="genre-fold" id="genres"><summary>Genres</summary>
 ${genres.map(([n, c]) => `<a href="${genreUrl(n, root)}" data-genre-link="${esc(n)}"><span class="ic" aria-hidden="true">${genreIcon(n)}</span>${esc(n)}<small>${c}</small></a>`).join('\n')}
+</details>
 <p class="sh">More</p>
 <a href="${root}guides/"${current === 'guides' ? ' aria-current="page"' : ''}><span class="ic" aria-hidden="true">📖</span>Guides</a>
 <a href="${root}faq.html"><span class="ic" aria-hidden="true">❓</span>FAQ</a>
@@ -104,29 +105,29 @@ ${scene ? `<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/thr
 }
 
 const norm = (s) => String(s ?? '').toLowerCase().replace(/&/g, ' and ').replace(/[^a-z0-9\u0900-\u097f]+/g, ' ').trim();
-const dayMs = 864e5;
-// Newest first: later "added" date first; same date, the one listed later in games.json first.
-const byNew = games.map((g, i) => ({ g, i })).sort((a, b) => (b.g.added || '').localeCompare(a.g.added || '') || b.i - a.i).map((x) => x.g);
-const latest = byNew[0]?.added;
-const isNew = (g) => latest && g.added && (new Date(latest) - new Date(g.added)) / dayMs <= 1;
+// New entries get a stable upload instant. A date is the fallback for migrated games.
+const uploaded = g => Date.parse(g.uploadedAt || g.added);
+let changed=false;
+for(const g of games) {
+  if(!g.uploadedAt) {
+    g.uploadedAt = g.added && (g.added.includes('T') || Date.parse(g.added) < Date.now()-86400000) ? new Date(g.added).toISOString() : new Date().toISOString();
+    g.added ||= g.uploadedAt.slice(0,10);
+    changed=true;
+  }
+  if (!Number.isFinite(uploaded(g))) throw Error('Missing upload time: '+g.slug)
+}
+if(changed) writeFileSync('content/games.json',JSON.stringify(games,null,2)+'\n')
+const byNew = games.slice().reverse().sort((a,b)=>uploaded(b)-uploaded(a));
 const genres = [...games.reduce((m, g) => m.set(g.genre, (m.get(g.genre) || 0) + 1), new Map())].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
 const GICON = { 'Fighting': '🥊', 'Racing': '🏎️', 'Trivia': '🧠', 'Party': '🎉', 'Board game': '♟️', 'Drawing and guessing': '✏️', 'Puzzle': '🧩', 'Action': '💥', 'Sports': '⚽', 'Shooting': '🎯', 'Strategy': '🏰', 'Word': '🔤', 'Social deduction': '🕵️', 'Stealth': '🥷' };
 const genreIcon = (n) => GICON[n] || '🎮';
 const genreUrl = (genre, root) => `${root || './'}?genre=${encodeURIComponent(genre)}#games`;
 const thumbOf = (g, root, cls = 'thumb') => g.thumb ? `<img class="${cls}" src="${root}assets/img/${g.thumb}" alt="${esc(g.title)} poster" width="1280" height="720" loading="lazy">` : `<span class="art" aria-hidden="true"><span class="ico">${g.icon || '🎮'}</span><span class="nm">${esc(g.title)}</span></span>`;
 
-// Compact card for the searchable "All games" grid.
-const card = (g, root) => `<a class="card gcard2 tilt" data-tilt="8" href="${root}games/${g.slug}/" style="--acc:${g.accent}" data-name="${esc(norm(g.title))}" data-genre="${esc(g.genre)}" data-find="${esc(norm([g.title, g.genre, ...g.tags].join(' ')))}" data-added="${esc(g.added || '')}" data-order="${byNew.indexOf(g)}">
-<span class="tw">${thumbOf(g, root)}<span class="glare" aria-hidden="true"></span><span class="badge genre-b">${esc(g.genre)}</span>${isNew(g) ? '<span class="badge new-b">New</span>' : ''}</span>
+// Compact card for the searchable homepage grid.
+const card = (g, root) => `<a class="card gcard2 tilt" data-slug="${g.slug}" data-upload="${uploaded(g)}" data-multi="${g.tags.includes('Multiplayer')}" data-tilt="8" href="${root}games/${g.slug}/" style="--acc:${g.accent}" data-name="${esc(norm(g.title))}" data-genre="${esc(g.genre)}" data-find="${esc(norm([g.title, g.genre, ...g.tags].join(' ')))}" data-added="${esc(g.added || '')}" data-order="${byNew.indexOf(g)}">
+<span class="tw">${thumbOf(g, root)}<span class="glare" aria-hidden="true"></span><span class="badge genre-b">${esc(g.genre)}</span><span class="badge new-b" hidden>New</span></span>
 <div class="body"><h3>${esc(g.title)}</h3><p>${esc(g.short)}</p><div class="tags">${g.tags.filter((t) => t !== g.genre).slice(0, 3).map((t) => `<span class="tag">${esc(t)}</span>`).join('')}</div><span class="play">▶ Play</span></div></a>`;
-
-// Portal tiles: big featured tiles and small tiles in scrolling rows.
-const tile = (g, big = false) => `<a class="tile${big ? ' big' : ''}" href="games/${g.slug}/" style="--acc:${g.accent}">
-<span class="tim">${big && g.cover ? `<img src="assets/img/${g.cover}" alt="" width="1280" height="720"${big ? '' : ' loading="lazy"'}>` : thumbOf(g, '')}${isNew(g) ? '<span class="badge new-b">New</span>' : ''}<span class="tov"><b>${esc(g.title)}</b>${big ? `<small>${esc(g.short)}</small>` : ''}<span class="tplay">▶ Play</span></span></span>
-${big ? '' : `<span class="tcap"><b>${esc(g.title)}</b><small>${esc(g.genre)}</small></span>`}</a>`;
-const row = (id, title, list, more) => list.length ? `<section class="prow" id="${id}" aria-labelledby="${id}-h">
-<div class="shead"><h2 id="${id}-h">${title}</h2><span class="rctl">${more ? `<a class="more" href="${more}">View all</a>` : ''}<button type="button" class="arr" data-dir="-1" aria-label="Scroll ${esc(title.replace(/<[^>]+>/g, ''))} left" hidden>‹</button><button type="button" class="arr" data-dir="1" aria-label="Scroll ${esc(title.replace(/<[^>]+>/g, ''))} right" hidden>›</button></span></div>
-<div class="track">${list.map((g) => tile(g)).join('')}</div></section>` : '';
 
 // ---------- guides helpers ----------
 const gameOf = (d) => games.find((g) => g.slug === d.game);
@@ -134,26 +135,19 @@ const guideCard = (d, root) => { const g = gameOf(d); return `<a class="gcard ti
 const block = ([t, v]) => t === 'h2' ? `<h2>${esc(v)}</h2>` : t === 'ul' ? `<ul>${v.map((i) => `<li>${esc(i)}</li>`).join('')}</ul>` : `<p>${esc(v)}</p>`;
 
 // ---------- home ----------
-const multi = byNew.filter((g) => g.tags.includes('Multiplayer'));
+
 const home = `<div class="wrap home">
 <section class="intro"><h1>Fun Games <em>With Friends</em></h1><p>${esc(site.tagline)}. Free, no download, no sign-up, on a phone or computer.</p></section>
-<section class="feat" aria-label="Featured games">${byNew.slice(0, 3).map((g) => tile(g, true)).join('')}</section>
-${adUnit('top')}
-<div id="rows">
-${row('row-new', 'New games', byNew, '#games')}
-${multi.length && multi.length < games.length ? row('row-multi', '👥 Play with friends', multi, '?tag=Multiplayer#games') : ''}
-${genres.filter(([, c]) => c >= 2).map(([n]) => row('row-' + norm(n).replace(/ /g, '-'), `${genreIcon(n)} ${esc(n)} games`, byNew.filter((g) => g.genre === n), genreUrl(n, ''))).join('')}
-</div>
+<nav class="browse" aria-label="Game collections"><a href="./" data-view="home" aria-current="page">Home</a><a href="?view=trending" data-view="trending">Trending games</a><a href="?view=new" data-view="new">New games</a><a href="?view=multi" data-view="multi">Multiplayer</a></nav>
 <section class="sec" id="games" aria-labelledby="games-h">
-<div class="shead"><h2 id="games-h">All games</h2><span class="rctl"><span class="count" id="gcount" aria-live="polite">${games.length} games</span><button type="button" class="more linkish" id="gback" hidden>✕ Clear filters</button></span></div>
-<div class="finder">
-<div class="chips" id="gchips" role="group" aria-label="Filter games by genre"><button type="button" class="chip on" data-genre="" aria-pressed="true">All <span>${games.length}</span></button>${genres.map(([n, c]) => `<button type="button" class="chip" data-genre="${esc(n)}" aria-pressed="false">${genreIcon(n)} ${esc(n)} <span>${c}</span></button>`).join('')}</div>
-<label class="sort"><span>Sort</span><select id="gsort" aria-label="Sort games"><option value="new">Newest first</option><option value="az">Name A–Z</option></select></label>
+<div class="shead"><h2 id="games-h">Home</h2><span id="period" class="count"></span><span class="rctl"><span class="count" id="gcount" aria-live="polite">${games.length} games</span><button type="button" class="more linkish" id="gback" hidden>✕ Clear filters</button></span>
+<label class="sort"><span>Sort</span><select id="gsort" aria-label="Sort games"><option value="new">Newest first</option><option value="trend">Trending first</option><option value="az">Name A–Z</option></select></label>
 </div>
 <div class="grid games" id="ggrid">${byNew.map((g) => card(g, '')).join('\n')}
-<div class="card soon" id="gsoon"><p><b style="color:var(--tx)">More games coming soon</b><br>New games are added here as they are made.</p></div></div>
-<div class="empty" id="gempty" hidden><p>No games found for <b id="gemptyq"></b>.</p><button type="button" class="btn ghost" id="greset">Show all games</button></div>
+</div>
+<div class="empty" id="gempty" hidden><p id="gemptyq"></p><button type="button" class="btn ghost" id="greset">Back to home</button></div>
 </section>
+${adUnit('top')}
 ${guides.length ? `<section class="prow" id="row-guides" aria-labelledby="gd-h"><div class="shead"><h2 id="gd-h">📖 Guides and tips</h2><span class="rctl"><a class="more" href="guides/">View all</a><button type="button" class="arr" data-dir="-1" aria-label="Scroll guides left" hidden>‹</button><button type="button" class="arr" data-dir="1" aria-label="Scroll guides right" hidden>›</button></span></div><div class="track gtrack">${guides.slice().reverse().map((d) => guideCard(d, '')).join('')}</div></section>` : ''}
 <section class="sec" aria-labelledby="how-h">
 <div class="panel"><h2 id="how-h">How to play with friends</h2>
