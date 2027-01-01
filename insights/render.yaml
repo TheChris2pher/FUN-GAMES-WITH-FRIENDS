@@ -1,0 +1,23 @@
+databases:
+  - name: fgwf-metrics-db
+    region: singapore
+    plan: free
+    ipAllowList: []
+services:
+  - type: web
+    name: fgwf-metrics
+    runtime: node
+    region: singapore
+    plan: free
+    rootDir: insights
+    branch: insights-service
+    buildCommand: npm install --omit=dev
+    startCommand: node server.mjs
+    healthCheckPath: /health
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: fgwf-metrics-db
+          property: connectionString
+      - key: ADMIN_KEY
+        generateValue: true

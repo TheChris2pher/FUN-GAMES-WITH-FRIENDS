@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Game insights · Fun Games With Friends</title>
+<link rel="stylesheet" href="/admin.css"><script src="/admin.js" defer></script></head>
+<body><header><div class="brand"><i>F</i> Fun Games With Friends</div><span id="status">Private analytics</span><button id="logout" hidden>Sign out</button></header>
+<form id="login" hidden><small>OWNER ACCESS</small><h1>Game insights</h1><p>Enter the admin key from your Render environment.</p><label>Admin key<input id="key" type="password" autocomplete="current-password" required></label><button class="primary">Open dashboard →</button><div role="alert" id="error"></div></form>
+<main hidden><div class="top"><div><small>OVERVIEW &nbsp; / &nbsp; KOREA TIME</small><h1>Game insights</h1></div>
+<div class="actions"><select aria-label="Period" id="range"><option value="1">Today</option><option selected value="7">Last 7 days</option><option value="30">Last 30 days</option><option value="0">Custom dates</option></select><button id="refresh">Refresh</button><button id="csv" class="primary">↓ Export CSV</button></div></div>
+<div id="custom" hidden><label>From <input type="date" id="from"></label> <label>To <input type="date" id="to"></label></div>
+<p id="note" role="status"></p>
+<div id="data"></div>
+<footer>Opted-in browsers only. Live counts cover the last 45 seconds across all dates. Returns are repeat visits in the selected period after 30 minutes away. A play starts during gameplay, including direct game visits. Time counts the visible play state, which can include idle time. Averages include ongoing plays and are grouped by start date in KST. Page time excludes separate game windows. Each browser can appear in several breakdowns. Country is approximate using GeoLite data by <a href="https://www.maxmind.com/">MaxMind</a>. Export regularly. The free test database expires after 30 days.</footer></main></body></html>
