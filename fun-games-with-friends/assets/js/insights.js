@@ -68,12 +68,12 @@
   function promptStats(){
     if(document.getElementById('fgwf-stats'))return
     const box=document.createElement('aside');box.id='fgwf-stats'
-    box.style.cssText='position:fixed;left:12px;bottom:12px;z-index:2147483647;box-sizing:border-box;width:min(350px,calc(100vw - 24px));padding:16px;border:1px solid #625887;background:#171329;color:white;border-radius:16px;font:14px/1.45 system-ui;text-align:left;box-shadow:0 10px 40px #0005'
-    box.innerHTML='<strong style="font-size:16px">Share game stats?</strong><div style="margin:6px 0 12px">Allow a 30-day browser ID to measure visits, approximate country and playtime? You can play either way. <a style="color:#c3b8ff" href="https://chris2pr.com/fun-games-with-friends/privacy.html" target="_blank" rel="noopener">Privacy</a></div>'
+    box.style.cssText='position:fixed;left:12px;bottom:12px;z-index:2147483647;box-sizing:border-box;width:min(350px,calc(100vw - 24px));padding:16px;border:3px solid #12275a;background:#fff;color:#12275a;border-radius:16px;font:14px/1.45 system-ui;text-align:left;box-shadow:0 10px 40px #0005'
+    box.innerHTML='<strong style="font-size:16px">Share game stats?</strong><div style="margin:6px 0 12px">Allow a 30-day browser ID to measure visits, approximate country and playtime? You can play either way. <a style="color:#084f97" href="https://chris2pr.com/fun-games-with-friends/privacy.html" target="_blank" rel="noopener">Privacy</a></div>'
     for(const yes of [false,true]){
       const button=document.createElement('button')
       button.textContent=yes?'Allow stats':'No thanks'
-      button.style.cssText='position:static;display:inline-block;background:#332957;color:white;cursor:pointer;border:1px solid #9782dc;border-radius:9px;font:600 14px system-ui;width:47%;padding:9px 0;margin-right:2%'
+      button.style.cssText='position:static;display:inline-block;background:#d9f2ff;color:#12275a;cursor:pointer;border:2px solid #12275a;border-radius:9px;font:600 14px system-ui;width:47%;padding:9px 0;margin-right:2%'
       button.onclick=()=>{
         if(!yes) {send(page,false,true);send(play,false,true)}
         write('fgwf_stats',yes?'yes':'no')

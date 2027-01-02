@@ -1,8 +1,8 @@
 {
-  "name": "Fun Games With Friends",
-  "short": "FGWF",
+  "name": "chris2pr games",
+  "short": "C2PG",
   "tagline": "Free browser games to play with your friends",
-  "description": "Fun Games With Friends: free browser games by Krishna Sapkota. Race in ACHOTA DRIVES, battle your friends in QuizRush multiplayer trivia, flip shopping carts down mountains in Cart Rush, hide from the flashlight in Flashlight Hide & Seek, play chess against bots or friends, and draw and guess in Doodlemat. No download, no sign-up.",
+  "description": "Free browser games to play with your friends, made by Krishna Sapkota. Racing, trivia, chess, drawing, hide and seek, heists and more. No download, no sign-up, on a phone or computer.",
   "url": "https://chris2pr.com/fun-games-with-friends/",
   "owner": "Krishna Sapkota",
   "email": "sapkotakrishna005@gmail.com",
@@ -19,5 +19,7 @@
     "_help": "Put your ca-pub-... id in client and each ad unit's slot id below, then run node build.mjs. Banners: top, bottom, article (in-article in guides), multiplex (related-content grid); side (300x600) is kept for future pages but is not used next to the game player. Anchor and vignette ads: turn on Auto ads for the site in AdSense. Games: the same client id goes into each game's ads.js (H5 Games Ads)."
   },
   "searchConsole": "",
-  "brand": "chris2pr"
+  "brand": "",
+  "contactEndpoint": "",
+  "_contactHelp": "Optional. Leave empty and the contact form opens Gmail with the message filled in. Put a form service address here (for example a Formspree link) and the form sends straight to your inbox instead."
 }

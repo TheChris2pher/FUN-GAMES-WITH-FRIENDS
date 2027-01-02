@@ -1,0 +1,2 @@
+fern.glb ("fern_02") and rocks.glb ("rock_moss_set_01") are from Poly Haven (https://polyhaven.com), CC0 1.0.
+pine.glb and the textures in ../../tex: made for chris2pr games.

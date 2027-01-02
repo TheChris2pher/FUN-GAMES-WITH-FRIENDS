@@ -1,6 +1,6 @@
 # Doodlemat
 
-A drawing and guessing game for the browser, part of [Fun Games With Friends](https://chris2pr.com/).
+A drawing and guessing game for the browser, part of [chris2pr games](https://chris2pr.com/).
 
 - **Game page:** https://chris2pr.com/play/doodlemat/ (`play/doodlemat/` in the website repository)
 - **Online rooms:** https://fgwf-doodlemat.onrender.com (this folder, on Render)

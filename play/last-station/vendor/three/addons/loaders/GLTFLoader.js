@@ -2544,7 +2544,7 @@ class GLTFParser {
 
 		} else {
 
-			this.textureLoader = new ImageBitmapLoader( this.options.manager );
+			this.textureLoader = new TextureLoader( this.options.manager ); // changed: plain images also work under strict page security rules
 
 		}
 

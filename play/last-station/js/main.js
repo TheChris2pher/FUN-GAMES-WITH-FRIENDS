@@ -1,7 +1,7 @@
 // Last Station: game loop, multiplayer (room presence), host logic and UI.
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
-import { buildWorld, CARS, STATIONS, TEAM, FIRE_SPOTS, BELL, VALVE, VENTS, carX, jointX, leverPos, L } from './world.js';
+import { buildWorld, loadKit, CARS, STATIONS, TEAM, FIRE_SPOTS, BELL, VALVE, VENTS, carX, jointX, leverPos, L } from './world.js';
 import { makeChar, makeDowned, LOOK_OPTS, randomLook, cleanLook, TOP, loadPeople } from './chars.js';
 import { openTask, closeTask, taskOpen } from './tasks.js';
 import { initPad } from './pad.js';
@@ -27,6 +27,7 @@ const scene = new THREE.Scene();
 const pmrem = new THREE.PMREMGenerator(renderer);
 scene.environment = pmrem.fromScene(new RoomEnvironment(), .04).texture;
 const camera = new THREE.PerspectiveCamera(50, 1, .1, 900);
+await loadKit();
 const world = buildWorld(scene);
 function resize() { const w = innerWidth, h = innerHeight; renderer.setSize(w, h, false); canvas.style.width = w + 'px'; canvas.style.height = h + 'px'; camera.aspect = w / h; camera.updateProjectionMatrix(); }
 addEventListener('resize', resize); resize();
@@ -335,6 +336,7 @@ function placeTag(t, x, y, z, visible) {
 let mode = 'menu';
 function renderOpts() {
   $('opts').innerHTML = LOOK_OPTS.map((o, i) => {
+    if (o[1] < 2) return '';
     const v = me.look[i], label = o[2] === 'color' ? `<i style="background:${o[3][v]}"></i>${v + 1}/${o[1]}` : esc(o[3][v]);
     return `<div class="opt"><b>${o[0]}</b><button class="arrow" data-i="${i}" data-d="-1" aria-label="${o[0]} aghi">‹</button><span>${label}</span><button class="arrow" data-i="${i}" data-d="1" aria-label="${o[0]} pachhi">›</button></div>`;
   }).join('');
@@ -842,8 +844,10 @@ function step() {
     camera.position.set(camX + (Math.random() - .5) * shake, (narrow ? 9.5 : 7.2) + (Math.random() - .5) * shake, camZ * .35 + (narrow ? 7.2 : 6.2));
     camera.lookAt(camX, .6, camZ * .6 - .3);
   }
+  if (window.__cam) { const c = window.__cam; camera.position.set(c[0], c[1], c[2]); camera.lookAt(c[3], c[4], c[5]); }
   world.update(t, dt, { speed: curSpeed, boil: G?.ph === 'play' && G.sab?.t === 'boil', ring: G?.ph === 'meet' ? 1 : 0, dark: curDark, fx: me.x, fz: me.z, torch: mySab() ? 14 : 9, torchR: mySab() ? 12 : 5.5 });
   if (mode === 'game' && AC && !muted && curSpeed > .05) { chugT -= dt * curSpeed; if (chugT <= 0) { chugT = .42; noiseBurst(.06, .035, 420); setTimeout(() => noiseBurst(.05, .025, 380), 120); } }
+  if (!window.__cam) world.cull(camera.position.x);
   renderer.render(scene, camera);
 }
 let curSpeed = .7, curDark = 0, stepT = 0;
@@ -860,10 +864,10 @@ function animFor(pr, peer) {
 }
 function lerpAngle(a, b, k) { let d = ((b - a + Math.PI) % (Math.PI * 2)) - Math.PI; if (d < -Math.PI) d += Math.PI * 2; return a + d * k; }
 
-if (window.__test) window.__ls = { me, act, state: () => G, peer: () => myPeer, sendPos: () => sendPos(true), avatars, openTask: (d) => openTask(d, () => { window.__done = (window.__done || 0) + 1; }, sfx) };
+if (window.__test) window.__ls = { renderer, me, act, state: () => G, peer: () => myPeer, sendPos: () => sendPos(true), avatars, openTask: (d) => openTask(d, () => { window.__done = (window.__done || 0) + 1; }, sfx) };
 (async () => {
   try {
-    await loadPeople('models/person.glb', (l, t) => { $('bootMsg').textContent = 'Boarding the passengers… ' + (t ? Math.round(l / t * 100) + '%' : Math.round(l / 1024) + ' KB'); });
+    await loadPeople('models/people/', (l, t) => { $('bootMsg').textContent = 'Boarding the passengers… ' + (t ? Math.round(l / t * 100) + '%' : Math.round(l / 1024) + ' KB'); });
     rebuildMe();
   } catch (e) { console.warn('Could not load the people model, using built-in characters', e); }
   showMenu();

@@ -1,4 +1,4 @@
-// Fun Games With Friends: page behaviour (ads + game player). Optional measurements live in insights.js.
+// chris2pr games: page behaviour (ads + game player). Optional measurements live in insights.js.
 (function () {
   // Ad units are only written into pages once an AdSense client id is set in content/site.json.
   document.querySelectorAll('ins.adsbygoogle').forEach(function () {
@@ -6,42 +6,6 @@
   });
 
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
-
-  // reveal on scroll
-  var rv = document.querySelectorAll('.rv');
-  if ('IntersectionObserver' in window && !reduce) {
-    var io = new IntersectionObserver(function (es) {
-      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
-    }, { threshold: 0.12 });
-    rv.forEach(function (el) { io.observe(el); });
-  } else rv.forEach(function (el) { el.classList.add('in'); });
-
-  // 3D tilt with moving glare
-  if (fine && !reduce) document.querySelectorAll('.tilt').forEach(function (el) {
-    var k = +(el.dataset.tilt || 10);
-    el.addEventListener('pointermove', function (e) {
-      var b = el.getBoundingClientRect(), x = (e.clientX - b.left) / b.width, y = (e.clientY - b.top) / b.height;
-      el.style.setProperty('--rx', ((0.5 - y) * k).toFixed(2) + 'deg');
-      el.style.setProperty('--ry', ((x - 0.5) * k).toFixed(2) + 'deg');
-      el.style.setProperty('--gx', (x * 100).toFixed(1) + '%');
-      el.style.setProperty('--gy', (y * 100).toFixed(1) + '%');
-      el.classList.add('hot');
-    });
-    el.addEventListener('pointerleave', function () { el.style.setProperty('--rx', '0deg'); el.style.setProperty('--ry', '0deg'); el.classList.remove('hot'); });
-  });
-
-  // count-up numbers
-  document.querySelectorAll('[data-count]').forEach(function (el) {
-    var end = +el.dataset.count, suf = el.dataset.suffix || '';
-    if (reduce || !('IntersectionObserver' in window)) { el.textContent = end.toLocaleString() + suf; return; }
-    var o = new IntersectionObserver(function (es) {
-      if (!es[0].isIntersecting) return; o.disconnect();
-      var t0 = performance.now();
-      (function step(now) { var p = Math.min(1, (now - t0) / 1400), v = Math.round(end * (1 - Math.pow(1 - p, 3)));
-        el.textContent = v.toLocaleString() + suf; if (p < 1) requestAnimationFrame(step); })(t0);
-    }); o.observe(el);
-  });
 
   // ---------- side menu (drawer on small screens) ----------
   var menu = document.getElementById('menu'), scrim = document.getElementById('scrim');
@@ -54,21 +18,6 @@
   if (scrim) scrim.addEventListener('click', function () { side(false); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') side(false); });
   document.querySelectorAll('.sidenav a').forEach(function (a) { a.addEventListener('click', function () { side(false); }); });
-
-  // ---------- scrolling rows with arrow buttons ----------
-  document.querySelectorAll('.prow').forEach(function (r) {
-    var t = r.querySelector('.track'), arrows = r.querySelectorAll('.arr');
-    if (!t) return;
-    function upd() {
-      var over = t.scrollWidth > t.clientWidth + 4;
-      arrows.forEach(function (b) {
-        b.hidden = !over;
-        b.disabled = b.getAttribute('data-dir') < 0 ? t.scrollLeft < 4 : t.scrollLeft + t.clientWidth > t.scrollWidth - 4;
-      });
-    }
-    arrows.forEach(function (b) { b.addEventListener('click', function () { t.scrollBy({ left: b.getAttribute('data-dir') * t.clientWidth * 0.85, behavior: reduce ? 'auto' : 'smooth' }); }); });
-    t.addEventListener('scroll', upd, { passive: true }); addEventListener('resize', upd); upd();
-  });
 
   // ---------- home: search games by name or genre ----------
   var grid = document.getElementById('ggrid');
@@ -88,7 +37,7 @@
     let view=location.hash==='#row-new'?'new':params.get('view')||'home'
     if(params.get('tag')==='Multiplayer')view='multi'
     if(!['new','trending','multi'].includes(view))view='home'
-    const labels={home:'Home',new:'New games',trending:'Trending games',multi:'Multiplayer'}
+    const labels={home:'All games',new:'New games',trending:'Trending games',multi:'Multiplayer games'}
     const norm=s=>s.toLowerCase().replace(/&/g,' and ').replace(/[^a-z0-9\u0900-\u097f]+/g,' ').trim()
     const fresh=(c,now)=>now>=Number(c.dataset.upload)&&now-Number(c.dataset.upload)<72*3600000
     let ranking=[],state='loading',busy=false,expiry
@@ -106,11 +55,11 @@
         if(uploaded>now)next=Math.min(next,uploaded)
         if(isNew)next=Math.min(next,uploaded+72*3600000)
         const r=rank(c)
-        const badge=c.querySelector('.new-b')
-        badge.hidden=!(isNew||view==='trending'&&r>=0)
-        badge.textContent=view==='trending'?'#'+(r+1):'New'
+        const badge=c.querySelector('.rank')
+        badge.hidden=!(view==='trending'&&r>=0)
+        badge.textContent='#'+(r+1)
         const matches=view==='home'||view==='new'&&isNew||view==='trending'&&r>=0||view==='multi'&&c.dataset.multi==='true'
-        c.hidden=!(matches&&(!genre||c.dataset.genre===genre)&&words.every(w=>c.dataset.find.includes(w)))
+        c.hidden=!(matches&&(!genre||c.dataset.genre===genre)&&words.every(w=>c.dataset.find.includes(w)||w.length>3&&c.dataset.find.includes(w.replace(/(e|s|er|ing)$/,''))))
         if(!c.hidden)shown++
       })
       clearTimeout(expiry)
@@ -145,7 +94,7 @@
         for(const [k,v] of Object.entries({q:q.value.trim(),genre,view:view==='home'?'':view,tag:''})){
           if(v)u.searchParams.set(k,v);else u.searchParams.delete(k)
         }
-        u.hash='';history.replaceState(null,'',u)
+        u.hash='';try{history.replaceState(null,'',u)}catch{}
       }
     }
     function choose(v,g=''){
@@ -187,6 +136,79 @@
     setInterval(()=>{if(view==='trending'||sort.value==='trend')refresh()},60000)
     sync()
   })();
+  // ---------- contact form ----------
+  (function () {
+    var form = document.getElementById('cform');
+    if (!form) return;
+    var $ = function (id) { return document.getElementById(id); };
+    var box = { name: $('c-name'), email: $('c-email'), message: $('c-msg') };
+    var status = $('c-status'), copy = $('c-copy');
+    var all = form.querySelectorAll('input,select,textarea');
+    // Keep what was typed if the page reloads in the same tab.
+    try { var old = JSON.parse(sessionStorage.getItem('contact') || '{}'); all.forEach(function (e) { if (old[e.id]) e.value = old[e.id]; }); } catch (e) {}
+    function problem(k) {
+      var v = box[k].value.trim();
+      if (k === 'name') return v ? '' : 'Enter your name.';
+      if (k === 'email') return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) ? '' : 'Enter an email address, such as name@example.com.';
+      return v.length >= 10 ? '' : 'Write a few words about your question (at least 10 characters).';
+    }
+    function show(k, text) {
+      var id = box[k].id + '-err', p = $(id);
+      if (!p && text) { p = document.createElement('p'); p.id = id; p.className = 'err'; box[k].after(p); }
+      if (p) { p.textContent = text; p.hidden = !text; }
+      box[k].setAttribute('aria-invalid', text ? 'true' : 'false');
+      if (k !== 'message') { if (text) box[k].setAttribute('aria-describedby', id); else box[k].removeAttribute('aria-describedby'); }
+    }
+    function check() {
+      var first = null;
+      Object.keys(box).forEach(function (k) { var t = problem(k); show(k, t); if (t && !first) first = box[k]; });
+      if (first) { first.focus(); status.textContent = 'Please fix the fields marked in red.'; }
+      return !first;
+    }
+    function mail() {
+      var game = $('c-game').value, d = new FormData(form);
+      return {
+        subject: '[' + form.dataset.site + '] ' + d.get('reason') + (game ? ': ' + game : ''),
+        body: d.get('message').trim() + '\n\nName: ' + d.get('name').trim() + '\nEmail: ' + d.get('email').trim() + '\nAbout: ' + d.get('reason') + (game ? '\nGame: ' + game : '')
+      };
+    }
+    form.addEventListener('input', function (e) {
+      Object.keys(box).forEach(function (k) { if (box[k] === e.target && box[k].getAttribute('aria-invalid') === 'true') show(k, problem(k)); });
+      try { var o = {}; all.forEach(function (x) { o[x.id] = x.value; }); sessionStorage.setItem('contact', JSON.stringify(o)); } catch (x) {}
+    });
+    var to = form.dataset.to, api = form.dataset.endpoint, send = $('c-send'), other = $('c-mail');
+    if (!api) {
+      send.addEventListener('click', function (e) {
+        if (!check()) return e.preventDefault();
+        var m = mail();
+        send.href = 'https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(to) + '&su=' + encodeURIComponent(m.subject) + '&body=' + encodeURIComponent(m.body);
+        status.textContent = 'Gmail is opening in a new tab. Press Send there to finish.';
+      });
+      other.addEventListener('click', function (e) {
+        if (!check()) return e.preventDefault();
+        var m = mail();
+        other.href = 'mailto:' + to + '?subject=' + encodeURIComponent(m.subject) + '&body=' + encodeURIComponent(m.body);
+        status.textContent = 'Your email app is opening. Press Send there to finish.';
+      });
+    }
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (!api) return send.click();
+      if (!check()) return;
+      var m = mail(), d = new FormData(form); d.set('subject', m.subject);
+      send.disabled = true; status.textContent = 'Sending…';
+      fetch(api, { method: 'POST', body: d, headers: { Accept: 'application/json' } }).then(function (r) {
+        if (!r.ok) throw Error();
+        form.reset(); try { sessionStorage.removeItem('contact'); } catch (x) {}
+        status.textContent = 'Message sent. I will reply by email.';
+      }).catch(function () { status.textContent = 'The message was not sent. Try again, or email ' + to + '.'; }).finally(function () { send.disabled = false; });
+    });
+    copy.addEventListener('click', function () {
+      var done = function (t) { copy.textContent = t; setTimeout(function () { copy.textContent = 'Copy email address'; }, 2500); };
+      try { navigator.clipboard.writeText(copy.dataset.copy).then(function () { done('Copied'); }, function () { done('Select the address to copy it'); }); } catch (x) { done('Select the address to copy it'); }
+    });
+  })();
+
   var player = document.getElementById('player');
   if (!player) return;
   var url = player.getAttribute('data-src');

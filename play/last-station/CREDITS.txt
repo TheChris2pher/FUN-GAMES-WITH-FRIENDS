@@ -1,6 +1,7 @@
 Last Station
 
-Game code, train, props and mini-games: original, made for Fun Games With Friends.
-People model and animations: Quaternius, Universal Animation Library, CC0 1.0 (public domain). https://quaternius.com
+Game code, steam engine, carriages, furniture, pine trees, textures and mini-games: original, made for chris2pr games.
+Passengers and their movements: Microsoft Rocketbox Avatar Library, MIT licence (models/people/CREDITS.txt).
+Fern and hillside rocks: Poly Haven, CC0 1.0 (models/env/CREDITS.txt).
 3D engine: three.js r160, MIT licence (vendor/three/LICENSE).
 Font: Baloo 2 from Google Fonts, SIL Open Font License.

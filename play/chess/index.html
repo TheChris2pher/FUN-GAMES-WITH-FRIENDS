@@ -539,7 +539,7 @@ $('pgn').addEventListener('click', e => {
   const res = r ? (r.w === 'w' ? '1-0' : r.w === 'b' ? '0-1' : '1/2-1/2') : '*';
   let t = ''; game.moves.forEach((m, k) => { t += (k % 2 ? '' : (k / 2 + 1) + '. ') + m.san + ' '; });
   const tag = (k, v) => `[${k} "${String(v).replace(/["\\]/g, '')}"]\n`;
-  copy(tag('Event', 'Fun Games With Friends') + tag('Site', 'https://chris2pr.com/fun-games-with-friends/games/chess/') + tag('Date', `${d.getFullYear()}.${z(d.getMonth() + 1)}.${z(d.getDate())}`) + tag('White', nameOf('w')) + tag('Black', nameOf('b')) + tag('Result', res) + '\n' + t + res + '\n', e.currentTarget, 'Copy PGN');
+  copy(tag('Event', 'chris2pr games') + tag('Site', 'https://chris2pr.com/fun-games-with-friends/games/chess/') + tag('Date', `${d.getFullYear()}.${z(d.getMonth() + 1)}.${z(d.getDate())}`) + tag('White', nameOf('w')) + tag('Black', nameOf('b')) + tag('Result', res) + '\n' + t + res + '\n', e.currentTarget, 'Copy PGN');
 });
 
 // in-game actions

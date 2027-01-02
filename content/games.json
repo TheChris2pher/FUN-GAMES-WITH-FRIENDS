@@ -85,7 +85,8 @@
     "added": "2026-12-16",
     "icon": "🏎️",
     "thumb": "achota-thumb.webp",
-    "uploadedAt": "2026-12-16T00:00:00.000Z"
+    "uploadedAt": "2026-12-16T00:00:00.000Z",
+    "logo": "achota-drives.webp"
   },
   {
     "slug": "quizrush",
@@ -160,7 +161,8 @@
     "added": "2026-12-21",
     "icon": "🧠",
     "thumb": "quizrush-thumb.webp",
-    "uploadedAt": "2026-12-21T00:00:00.000Z"
+    "uploadedAt": "2026-12-21T00:00:00.000Z",
+    "logo": "quizrush.svg"
   },
   {
     "slug": "cart-rush",
@@ -173,16 +175,16 @@
       "Multiplayer"
     ],
     "accent": "#dafe40",
-    "short": "Downhill shopping-cart racing with nitro, shoves and backflips on 6 mountain tracks. Race 3 bots or up to 3 friends.",
+    "short": "Downhill shopping-cart racing with nitro, shoves and backflips on 6 very different mountain tracks. Race 3 bots or up to 3 friends.",
     "description": [
-      "Cart Rush is a downhill race in a shopping cart. Steer around rocks, swinging hammers and bins, grab gold coins for nitro, and hit blue pads for a burst of speed on the way to the finish line.",
-      "There are 6 tracks. Summit Run, Ember Ridge and Frost Drop are fast road courses from Easy to Expert. Mustang Scree, Kali Gorge and Khumbu Icefall are rocky stunt courses where turquoise ramps launch you into a backflip, or a frontflip if you hold Front at takeoff. Land straight to earn up to 12 nitro.",
-      "Race 3 bots in solo mode, or create a private room and share the seven-character code so 2 to 4 friends can join. Get close to a rival and press Push to shove them off line. Coins you earn unlock new drivers and carts in the Garage, and your best time on every track is saved in your browser."
+      "Cart Rush is a downhill race in a shopping cart. Steer around rocks, swinging hammers, rolling boulders and ice, grab gold coins for nitro, and hit turbo pads for a burst of speed on the way to the finish line.",
+      "There are 6 very different tracks, from 0.9 km to 3.2 km. Summit Run is an easy ride through green hills, covered bridges and a village. Mustang Scree jumps over river canyons. Ember Ridge has rock arches, rolling boulders and side wind. Kali Gorge crosses long rope bridges. Frost Drop is an icy slalom, and Khumbu Icefall is the extreme one, with ice caves and crevasse jumps. On the three stunt tracks every ramp is a backflip, or a frontflip if you hold Front at takeoff.",
+      "Race 3 bots in solo mode, or create a private room and share the seven-character code so 2 to 4 friends can join. Get close to a rival and press Push to shove them off line. Harder tracks pay more coins. Coins unlock new drivers and carts in the Garage, and your best time on every track is saved in your browser."
     ],
     "features": [
       "Online rooms for 2–4 players",
       "Solo races against 3 bots",
-      "6 tracks, including 3 stunt courses",
+      "6 tracks, each with its own path, length, hazards and difficulty",
       "Backflips, frontflips and shoves",
       "3 drivers and 3 carts to unlock",
       "Keyboard, gamepad and touch controls"
@@ -223,7 +225,7 @@
     ],
     "tips": [
       "Follow the line of gold coins: it leads you onto the ramps and refills your nitro.",
-      "Ease off steering before you land a flip, or it becomes a rough landing.",
+      "On ice you can hardly steer, so line up before you reach it.",
       "Save Push for when a rival is right beside you. It has a few seconds of cooldown."
     ],
     "playUrl": "https://cart-rush.chris2pr.com/",
@@ -255,7 +257,8 @@
     "added": "2026-12-22",
     "icon": "🛒",
     "thumb": "cartrush-thumb.webp",
-    "uploadedAt": "2026-12-22T00:00:00.000Z"
+    "uploadedAt": "2026-12-22T00:00:00.000Z",
+    "logo": "cart-rush.svg"
   },
   {
     "slug": "flashlight-hide-and-seek",
@@ -338,7 +341,8 @@
     "added": "2026-12-22",
     "icon": "🔦",
     "thumb": "fhs-thumb.webp",
-    "uploadedAt": "2026-12-22T00:00:00.000Z"
+    "uploadedAt": "2026-12-22T00:00:00.000Z",
+    "logo": "flashlight-hide-and-seek.svg"
   },
   {
     "slug": "chess",
@@ -425,7 +429,8 @@
     ],
     "added": "2026-12-24",
     "icon": "♟️",
-    "thumb": "chess-thumb.webp"
+    "thumb": "chess-thumb.webp",
+    "logo": "chess.svg"
   },
   {
     "slug": "doodlemat",
@@ -514,7 +519,8 @@
     ],
     "added": "2026-12-24",
     "icon": "✏️",
-    "thumb": "doodlemat-thumb.webp"
+    "thumb": "doodlemat-thumb.webp",
+    "logo": "doodlemat.svg"
   },
   {
     "slug": "last-station",
@@ -540,7 +546,7 @@
       "Saboteur mode for 4 or more, co-op mode for 2 or 3, or solo practice",
       "26 missions and 13 kinds of mini-game, plus carry and two-person team missions",
       "6 sabotages, meetings with chat and voting, and a final brake together",
-      "Make your own character: skin, hair, colours, hats and glasses",
+      "10 realistic passengers to choose from, each with your own scarf colour",
       "Plays with keyboard, touch (portrait or landscape) or a game controller"
     ],
     "controls": [
@@ -594,7 +600,8 @@
     ],
     "added": "2026-12-25",
     "icon": "🚂",
-    "thumb": "last-station-thumb.webp"
+    "thumb": "last-station-thumb.webp",
+    "logo": "last-station.svg"
   },
   {
     "slug": "heist-crew",
@@ -613,7 +620,8 @@
     "description": [
       "Heist Crew 3D is a co-op stealth game seen through a third-person camera you can turn. Your crew has four roles: the Hacker shuts off lasers and cameras at a terminal, the Safecracker opens locked doors and vaults, the Lookout throws noisemakers to lure guards away, and the Runner is fastest and carries two bags of loot.",
       "There are four jobs that get harder and pay more: the Night Museum (Easy), the City Bank (Medium, double pay), the Royal Casino (Hard, 3.5 times) and the Crown Tower (Expert, 6 times). Each map has its own layout, guards, cameras, lasers and loot, and harder jobs have more guards, sharper eyes, shorter hacks and police who arrive faster.",
-      "Guards see in a cone of light. Stay out of it too long and the suspicion bar fills; fill it, trip a laser or get caught on camera and the alarm goes off, with the police on their way. A minimap, a glowing marker and a short how-to card show what to do next. Grab the main prize from the vault, bank it at the van, then everyone climbs into the van and you drive off through the garage. Pull it off without a single alarm for a ghost bonus."
+      "Guards see in a cone of light. Stay out of it too long and the suspicion bar fills; fill it, trip a laser or get caught on camera and the alarm goes off, with the police on their way. A minimap, a glowing marker and a short how-to card show what to do next. Grab the main prize from the vault, bank it at the van, then everyone climbs into the van and you drive off through the garage. Pull it off without a single alarm for a ghost bonus.",
+      "New in January 2027: realistic people. Every crew member and guard is now a detailed character who walks, runs, crouches and works a lock naturally, with a bandana in the colour of their role. The jobs also have real shadows, polished stone floors, panelled walls, a steel vault door and a proper getaway van."
     ],
     "features": [
       "Online crews of 1 to 4 players with a 4-letter code and invite link",
@@ -666,12 +674,16 @@
     "og": "heist-crew-og.jpg",
     "screenshots": [
       [
+        "heist-crew-vault.webp",
+        "The Hacker and the Safecracker at the vault as a guard walks past"
+      ],
+      [
         "heist-crew-museum.webp",
-        "Sneaking into the Night Museum past a guard's flashlight"
+        "A security guard on his round in the Night Museum"
       ],
       [
         "heist-crew-casino.webp",
-        "The Royal Casino floor, with slot machines and the getaway van"
+        "The Royal Casino at night"
       ],
       [
         "heist-crew-plan.webp",
@@ -680,7 +692,8 @@
     ],
     "added": "2026-12-25",
     "icon": "🕵️",
-    "thumb": "heist-crew-thumb.webp"
+    "thumb": "heist-crew-thumb.webp",
+    "logo": "heist-crew.webp"
   },
   {
     "slug": "loamline",
@@ -774,7 +787,8 @@
     ],
     "added": "2026-12-26",
     "icon": "🚵",
-    "thumb": "loamline-thumb.webp"
+    "thumb": "loamline-thumb.webp",
+    "logo": "loamline.svg"
   },
   {
     "slug": "sinking-island",
@@ -851,7 +865,8 @@
     ],
     "added": "2026-12-28",
     "icon": "🏝️",
-    "thumb": "sinking-island-thumb.webp"
+    "thumb": "sinking-island-thumb.webp",
+    "logo": "sinking-island.webp"
   },
   {
     "slug": "stickman-blitzknuckle",
@@ -951,6 +966,7 @@
     ],
     "added": "2026-12-29",
     "icon": "🥊",
-    "thumb": "stickman-blitzknuckle-thumb.webp"
+    "thumb": "stickman-blitzknuckle-thumb.webp",
+    "logo": "stickman-blitzknuckle.svg"
   }
 ]
